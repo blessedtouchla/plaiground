@@ -18,7 +18,11 @@ const page = html + '\n' + js;
 assert.ok(html.includes('class="song-lab-notebook on-home"'));
 assert.ok(!/class="song-lab"/.test(html));
 assert.ok(html.includes('href="/song-lab.css'));
-assert.ok(!html.includes('site.css'));
+assert.ok(html.includes('site.css?v=20261007polish'), 'song lab loads the shared menu styles');
+assert.ok(html.includes('site.js'), 'song lab loads the site menu');
+assert.ok(html.includes('plai-bubble.js') && html.includes('plai-bubble.css'), 'song lab keeps Ask Plai');
+assert.ok(html.includes('href="/style-generator"') && html.includes('>Style Generator</a>'));
+assert.ok(html.includes('href="/prompt-generator"') && html.includes('>Prompt Generator</a>'));
 assert.ok(html.includes('src="/assets/plaiground-logo.png"'));
 assert.ok(!read('site.css').includes('song-lab-notebook'));
 assert.strictEqual(fs.readdirSync(path.join(root, 'api')).filter(function (name) { return name.endsWith('.js'); }).length, 12);
@@ -35,8 +39,10 @@ assert.ok(vercel.redirects.some(function (row) {
 assert.ok(!vercel.redirects.some(function (row) { return row.source === '/spark' && /ai-lyrics-generator/.test(row.destination); }));
 
 const suno = page.match(/Suno/g) || [];
-assert.deepStrictEqual(suno, ['Suno']);
-assert.ok(html.includes('>Copy for Suno</button>'));
+assert.deepStrictEqual(suno, []);
+assert.ok(html.includes('>Copy lyrics + style</button>'));
+assert.ok(!html.includes('Copy for Suno'));
+assert.ok(!/suno/i.test(html.replace(/<script\b[\s\S]*?<\/script>/gi, '')));
 assert.ok(js.includes("'Copied.'"));
 assert.ok(!/\budio\b/i.test(page + css));
 assert.ok(!/TOKENS/.test(page));

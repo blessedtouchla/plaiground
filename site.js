@@ -63,7 +63,7 @@
   // Help & account catches anything unlisted. Nothing sits loose above the headers.
   var SIDE_GROUPS = [
     { id: "profile", label: "My profile", main: ["artists", "research", "epk", "ar"], more: ["profile", "persona", "destination", "roadmap", "my-roadmap", "already-released", "release-week"] },
-    { id: "write", label: "Create", main: ["upload", "releases", "song-lab", "song-helper", "song-helper-v3", "cover-art", "spark"], more: [] },
+    { id: "write", label: "Create", main: ["upload", "releases", "song-lab", "song-helper", "song-helper-v3", "style-generator", "prompt-generator", "cover-art", "spark"], more: [] },
     { id: "money", label: "Money", main: ["earnings", "payouts", "analytics"], more: ["charts", "royalties"] },
     { id: "rights", label: "Rights", lead: ["publishing-register", "publishing"], main: ["splits", "split-sheet", "contracts", "contracts-review"], more: ["copyright", "qualify", "claim", "contracts-fix", "contracts-create", "contracts-sub", "rights", "transparency"] },
     { id: "grow", label: "Grow", main: ["boosts", "boost"], more: [] },
@@ -173,9 +173,34 @@
       .sort(function (x, y) { return x.r - y.r; }).map(function (x) { return x.n; });
   }
 
+  var CREATE_TOOL_LINKS = [
+    { href: "/style-generator", label: "Style Generator", group: "style-generator" },
+    { href: "/prompt-generator", label: "Prompt Generator", group: "prompt-generator" }
+  ];
+  function ensureCreateToolAnchors(nav) {
+    if (!nav) return;
+    CREATE_TOOL_LINKS.forEach(function (item) {
+      var found = null;
+      Array.prototype.forEach.call(nav.querySelectorAll("a"), function (anchor) {
+        if (found) return;
+        var href = anchor.getAttribute("href") || "";
+        if (href === item.href || href === item.href + ".html") found = anchor;
+      });
+      if (found) {
+        found.textContent = item.label;
+        return;
+      }
+      var anchor = document.createElement("a");
+      anchor.setAttribute("href", item.href);
+      anchor.href = item.href;
+      anchor.textContent = item.label;
+      nav.appendChild(anchor);
+    });
+  }
   function organizeSideNav(side) {
     var nav = side && side.querySelector(".side-nav");
     if (!nav || nav.getAttribute("data-side-organized") === "1") return;
+    ensureCreateToolAnchors(nav);
     var seenKey = {}, seenLabel = {}, items = [];
     Array.prototype.slice.call(nav.children).forEach(function (node) {
       if (node.tagName === "P") { if (node.parentNode) node.parentNode.removeChild(node); return; }
@@ -1051,17 +1076,18 @@
     grow: [{ href: "/persona.html", label: "Artist Development" }, { href: "/#get-booked-form", label: "Get booked" }, { href: "/destination", label: "Route map" }, { href: "/guide", label: "Guide" }]
   };
 
+  var KEEP_PUBLIC_GROUPS = '[data-nav-group="whats-new"], [data-nav-group="song-helper"], [data-nav-group="style-generator"], [data-nav-group="prompt-generator"]';
   function regroupHomeNav(links) {
     if (!links || !links.querySelectorAll || links.getAttribute("data-home-groups") === "1") return;
     var keep = {};
-    Array.prototype.forEach.call(links.querySelectorAll('[data-nav-group="whats-new"], [data-nav-group="song-helper"]'), function (g) { keep[g.getAttribute("data-nav-group")] = g; });
+    Array.prototype.forEach.call(links.querySelectorAll(KEEP_PUBLIC_GROUPS), function (g) { keep[g.getAttribute("data-nav-group")] = g; });
     var seen = {};
     var buckets = { make: [], protect: [], out: [], grow: [] };
     Array.prototype.forEach.call(links.querySelectorAll("a"), function (a) {
-      if (a.closest && a.closest('[data-nav-group="whats-new"], [data-nav-group="song-helper"]')) return;
+      if (a.closest && a.closest(KEEP_PUBLIC_GROUPS)) return;
       var href = String(a.getAttribute("href") || "");
       var label = String(a.textContent || "").replace(/\s+/g, " ").trim();
-      if (!href || !label || /song-helper|song-lab/.test(href)) return;
+      if (!href || !label || /song-helper|song-lab|style-generator|prompt-generator/.test(href)) return;
       if (href === "/charts" || /charts\.html$/.test(href)) {
         a = document.createElement("a");
         a.setAttribute("href", "https://www.plainow.com");
@@ -1086,6 +1112,8 @@
     });
     while (links.firstChild) links.removeChild(links.firstChild);
     if (keep["song-helper"]) links.appendChild(keep["song-helper"]);
+    if (keep["style-generator"]) links.appendChild(keep["style-generator"]);
+    if (keep["prompt-generator"]) links.appendChild(keep["prompt-generator"]);
     if (keep["whats-new"]) links.appendChild(keep["whats-new"]);
     HOME_GROUPS.forEach(function (g) {
       if (!buckets[g.id].length) return;
@@ -1105,6 +1133,7 @@
       ensureWhatsNewPublic(links);
       ensureContractsPublic(links);
       regroupHomeNav(links);
+      ensureCreateToolsPublic(links);
       wirePublicNavGroups(links);
       return;
     }
@@ -1172,7 +1201,30 @@
     links.appendChild(makeNavLinkGroup("stories", "Stories", blog));
     links.setAttribute("data-nav-sections", "1");
     regroupHomeNav(links);
+    ensureCreateToolsPublic(links);
     wirePublicNavGroups(links);
+  }
+
+  function ensureCreateToolsPublic(links) {
+    if (!links || !links.querySelector) return;
+    var after = links.querySelector('[data-nav-group="song-helper"]');
+    CREATE_TOOL_LINKS.forEach(function (item) {
+      var group = links.querySelector('[data-nav-group="' + item.group + '"]');
+      if (!group) {
+        group = document.createElement("div");
+        group.className = "nav-group nav-group-link";
+        group.setAttribute("data-nav-group", item.group);
+      }
+      var anchor = group.querySelector("a") || document.createElement("a");
+      anchor.setAttribute("href", item.href);
+      anchor.href = item.href;
+      anchor.textContent = item.label;
+      if (whatsNewCurrent(item.href)) anchor.setAttribute("aria-current", "page");
+      if (!anchor.parentNode) group.appendChild(anchor);
+      if (after && after.parentNode === links) links.insertBefore(group, after.nextSibling);
+      else links.appendChild(group);
+      after = group;
+    });
   }
 
   function setupPublicBlogLink(links) {
@@ -1188,6 +1240,8 @@
       title: "Create",
       links: [
         { href: "/song-lab", label: "Song Lab" },
+        { href: "/style-generator", label: "Style Generator" },
+        { href: "/prompt-generator", label: "Prompt Generator" },
         { href: "/cover-art", label: "Cover Art" },
         { href: "/battle", label: "Battle" },
         { href: "/spark", label: "What's hot" },
@@ -1408,6 +1462,7 @@
     var grid = footer.querySelector(".footer-grid");
     if (!grid || grid.getAttribute("data-footer-journey") === "1") {
       ensureReleaseWeekLink(footer);
+      ensureCreateToolFooter(footer);
       return;
     }
     var path = String((window.location && window.location.pathname) || "");
@@ -1445,6 +1500,32 @@
     grid.appendChild(account);
     grid.setAttribute("data-footer-journey", "1");
     ensureReleaseWeekLink(footer);
+    ensureCreateToolFooter(footer);
+  }
+
+  function ensureCreateToolFooter(footer) {
+    if (!footer || !footer.querySelector) return;
+    var col = footerColumn(footer, "Create");
+    if (!col) return;
+    var song = null;
+    Array.prototype.forEach.call(col.querySelectorAll("a"), function (anchor) {
+      if (song) return;
+      var label = String(anchor.textContent || "").replace(/\s+/g, " ").trim();
+      if (label === "Song Lab" || label === "Song Helper") song = anchor;
+    });
+    var cursor = song ? song.nextSibling : null;
+    var pending = CREATE_TOOL_LINKS.slice().reverse();
+    pending.forEach(function (item) {
+      var found = col.querySelector('a[href="' + item.href + '"]');
+      if (found) return;
+      var link = document.createElement("a");
+      link.setAttribute("href", item.href);
+      link.href = item.href;
+      link.textContent = item.label;
+      if (cursor) col.insertBefore(link, cursor);
+      else col.appendChild(link);
+      cursor = link;
+    });
   }
 
   function markRoadmapLink(nav) {
