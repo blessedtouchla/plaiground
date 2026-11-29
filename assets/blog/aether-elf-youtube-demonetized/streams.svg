@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620">
+  <rect width="720" height="620" rx="28" fill="#111111"/>
+
+  <text x="36" y="64" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">SAME POST, TWO FIGURES</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="36" y="100" width="310" height="280" rx="20" fill="#1c1c24"/>
+    <text x="60" y="168" fill="#ffffff" font-size="40" font-weight="800">43 million</text>
+    <text x="60" y="220" fill="#c8c8d4" font-size="22">Creator's post</text>
+    <text x="60" y="258" fill="#c8c8d4" font-size="22">Nov 25, 2026</text>
+    <text x="60" y="320" fill="#F5C542" font-size="20">Not verified by us</text>
+    <rect x="370" y="100" width="314" height="280" rx="20" fill="#1c1c24" stroke="#FF3C8E"/>
+    <text x="394" y="168" fill="#FF3C8E" font-size="40" font-weight="800">4.3 million</text>
+    <text x="394" y="220" fill="#ffffff" font-size="22">AI Music Preneur</text>
+    <text x="394" y="258" fill="#c8c8d4" font-size="22">Nov 28, same post</text>
+    <text x="394" y="320" fill="#F5C542" font-size="20">Does not match</text>
+  </g>
+  <text x="36" y="440" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="24">The original line says "43 million."</text>
+  <text x="36" y="484" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="24">AI Music Preneur reported 4.3 million.</text>
+  <text x="36" y="540" fill="#c8c8d4" font-family="Inter, Arial, sans-serif" font-size="22">We have not checked either figure</text>
+  <text x="36" y="574" fill="#c8c8d4" font-family="Inter, Arial, sans-serif" font-size="22">against YouTube.</text>
+
+</svg>

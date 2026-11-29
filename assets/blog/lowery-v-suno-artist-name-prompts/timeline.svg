@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 780" width="720" height="780">
+  <rect width="720" height="780" rx="28" fill="#111111"/>
+
+  <text x="40" y="70" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">THE CASE, AS REPORTED</text>
+  <text x="40" y="118" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">Three dates. No merits ruling.</text>
+  <line x1="68" y1="180" x2="68" y2="700" stroke="#3a3a48" stroke-width="4"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <circle cx="68" cy="210" r="14" fill="#7D3CFF"/>
+    <text x="108" y="200" fill="#F5C542" font-size="22" font-weight="700">Aug 31, 2026</text>
+    <text x="108" y="238" fill="#ffffff" font-size="26">Suit filed, per Music Business Worldwide.</text>
+    <text x="108" y="274" fill="#c8c8d4" font-size="22">MusicRadar says late August.</text>
+    <circle cx="68" cy="390" r="14" fill="#FF3C8E"/>
+    <text x="108" y="380" fill="#F5C542" font-size="22" font-weight="700">Nov 24, 2026</text>
+    <text x="108" y="418" fill="#ffffff" font-size="26">Amended complaint adds 16 people.</text>
+    <text x="108" y="454" fill="#c8c8d4" font-size="22">The Chicks are named first.</text>
+    <circle cx="68" cy="570" r="14" fill="#F5C542"/>
+    <text x="108" y="560" fill="#F5C542" font-size="22" font-weight="700">Nov 25, 2026</text>
+    <text x="108" y="598" fill="#ffffff" font-size="26">Motion to dismiss is denied.</text>
+    <text x="108" y="634" fill="#c8c8d4" font-size="22">The case continues. Not a merits ruling.</text>
+  </g>
+
+</svg>

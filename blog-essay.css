@@ -210,3 +210,30 @@
   .essay-page .essay-sheet li { grid-template-columns: 1fr; gap: 4px; }
   .essay-page .page-hero { padding-top: calc(var(--nav-h) + 28px); }
 }
+.essay-page .essay-hero,
+.essay-page .essay-figure {
+  margin: 8px 0 28px;
+}
+.essay-page .essay-hero img,
+.essay-page .essay-figure img {
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  background: #111;
+}
+.essay-page .essay-figure img { max-width: 720px; }
+.essay-page .essay-quick {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px 4px;
+  margin: 0 0 28px;
+  max-width: 720px;
+}
+.essay-page .essay-quick ul {
+  margin: 8px 0 12px;
+  padding-left: 1.15em;
+}
+.essay-page .essay-quick li { margin: 0 0 8px; }

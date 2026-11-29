@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 820" width="720" height="820">
+  <rect width="720" height="820" rx="28" fill="#111111"/>
+
+  <text x="36" y="64" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">WHAT THE RECORD SHOWS</text>
+  <text x="36" y="112" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">The name is new.</text>
+  <line x1="64" y1="170" x2="64" y2="740" stroke="#3a3a48" stroke-width="4"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <circle cx="64" cy="210" r="12" fill="#7D3CFF"/>
+    <text x="100" y="200" fill="#F5C542" font-size="22" font-weight="700">July 15, 2025</text>
+    <text x="100" y="238" fill="#ffffff" font-size="24">Repetitious becomes inauthentic.</text>
+    <text x="100" y="274" fill="#c8c8d4" font-size="22">YouTube says it was already barred.</text>
+    <circle cx="64" cy="390" r="12" fill="#FF3C8E"/>
+    <text x="100" y="380" fill="#F5C542" font-size="22" font-weight="700">July 13, 2026</text>
+    <text x="100" y="418" fill="#ffffff" font-size="24">Tubefilter sees the new heading.</text>
+    <text x="100" y="454" fill="#c8c8d4" font-size="22">Calls it a communications fix.</text>
+    <circle cx="64" cy="570" r="12" fill="#F5C542"/>
+    <text x="100" y="560" fill="#F5C542" font-size="22" font-weight="700">July 16, 2026</text>
+    <text x="100" y="598" fill="#ffffff" font-size="24">TechCrunch: clarifications roll out.</text>
+    <text x="100" y="634" fill="#c8c8d4" font-size="22">That date is not on the changelog.</text>
+    <circle cx="64" cy="720" r="12" fill="#ffffff"/>
+    <text x="100" y="728" fill="#ffffff" font-size="24">Changelog still ends in 2025.</text>
+  </g>
+
+</svg>

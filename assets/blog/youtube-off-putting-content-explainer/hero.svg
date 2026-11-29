@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <rect width="1200" height="640" rx="28" fill="#111111"/>
+
+  <defs>
+    <radialGradient id="orb" cx="70%" cy="48%" r="28%">
+      <stop offset="0" stop-color="#F5C542" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#FF3C8E" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7D3CFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="640" fill="url(#orb)"/>
+  <text x="64" y="86" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">plai</text>
+  <text x="64" y="180" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="800">A feeling,</text>
+  <text x="64" y="252" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="800">written as a rule.</text>
+  <g>
+    <rect x="760" y="180" width="340" height="360" rx="24" fill="#1c1c24" stroke="#3a3a48"/>
+    <rect x="800" y="240" width="36" height="36" rx="6" fill="none" stroke="#F5C542" stroke-width="4"/>
+    <rect x="800" y="320" width="36" height="36" rx="6" fill="none" stroke="#F5C542" stroke-width="4"/>
+    <rect x="800" y="400" width="36" height="36" rx="6" fill="none" stroke="#FF3C8E" stroke-width="4"/>
+    <rect x="856" y="252" width="190" height="12" rx="6" fill="#3a3a48"/>
+    <rect x="856" y="332" width="150" height="12" rx="6" fill="#3a3a48"/>
+    <rect x="856" y="412" width="170" height="12" rx="6" fill="#3a3a48"/>
+  </g>
+  <circle cx="930" cy="300" r="70" fill="#F5C542" opacity="0.85"/>
+
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <rect width="1200" height="640" rx="28" fill="#111111"/>
+
+  <defs>
+    <radialGradient id="a" cx="28%" cy="42%" r="48%">
+      <stop offset="0" stop-color="#7D3CFF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#7D3CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="72%" cy="58%" r="40%">
+      <stop offset="0" stop-color="#FF3C8E" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FF3C8E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="640" fill="url(#a)"/>
+  <rect width="1200" height="640" fill="url(#b)"/>
+  <text x="64" y="86" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">plai</text>
+  <text x="64" y="168" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="800">Write the sound.</text>
+  <text x="64" y="232" fill="#d8d8e6" font-family="Inter, Arial, sans-serif" font-size="28">Leave the name out of the prompt.</text>
+  <g fill="none" stroke-linecap="round">
+    <path d="M80 430 C 180 360, 280 500, 380 420" stroke="#F5C542" stroke-width="8"/>
+    <path d="M80 470 C 190 400, 290 540, 400 450" stroke="#FF3C8E" stroke-width="8"/>
+    <path d="M80 510 C 200 440, 300 580, 420 480" stroke="#8A4DFF" stroke-width="8"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="700" y="300" width="400" height="88" rx="18" fill="#1c1c24" stroke="#3a3a48"/>
+    <text x="728" y="354" fill="#9a9aaa" font-size="32">a real name</text>
+    <path d="M720 344 L 1060 344" stroke="#FF3C8E" stroke-width="6"/>
+    <rect x="700" y="420" width="400" height="120" rx="18" fill="#1c1c24" stroke="#F5C542"/>
+    <text x="728" y="470" fill="#F5C542" font-size="22" font-weight="700">STYLE WORDS</text>
+    <text x="728" y="510" fill="#ffffff" font-size="26">tempo, instruments, era</text>
+  </g>
+
+</svg>
