@@ -609,3 +609,17 @@ html.is-charts-expanded .charts-browse {
     bottom: 72px;
   }
 }
+
+/* About this chart (unique copy per chart page) */
+.charts-about {
+  padding: 28px 0 40px;
+  line-height: 1.6;
+}
+.charts-about h2 {
+  font-size: 1.2rem;
+  margin: 0 0 10px;
+}
+.charts-about p {
+  margin: 0 0 12px;
+  max-width: 760px;
+}
