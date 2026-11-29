@@ -1,0 +1,100 @@
+/* Style Generator and Prompt Generator. Shared form, works on a phone. */
+.tool-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h, 96px) + 28px) 16px 80px;
+}
+.tool-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F5C542;
+  margin-bottom: 8px;
+}
+.tool-main h1 {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin-bottom: 10px;
+}
+.tool-lead {
+  color: #C8C8D0;
+  font-size: 17px;
+  line-height: 1.45;
+  margin-bottom: 22px;
+}
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tool-field span {
+  font-weight: 700;
+  font-size: 15px;
+}
+.tool-field input,
+.tool-output {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #111;
+  color: #fff;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-family: inherit;
+}
+.tool-output {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.tool-go,
+.tool-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.tool-go {
+  background: #F5C542;
+  color: #141018;
+  border: 0;
+  margin-bottom: 16px;
+}
+.tool-copy {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+.tool-copy:disabled { opacity: 0.45; cursor: not-allowed; }
+.tool-note {
+  min-height: 1.4em;
+  color: #C8C8D0;
+  margin: 0 0 12px;
+}
+.tool-siblings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 22px;
+}
+.tool-siblings a {
+  color: #F5C542;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (min-width: 720px) {
+  .tool-main { padding-left: 24px; padding-right: 24px; }
+}

@@ -467,7 +467,10 @@ function run() {
   assert.ok(js.includes('document.body.classList.contains("app")'), 'signed-in app chrome does not get the public Login');
   assert.ok(js.includes('setupPublicPlansMenu'), 'shared public nav still folds old plan heroes');
   assert.ok(js.includes('ensureWhatsNewPublic') && js.includes('ensureWhatsNewSide'), 'What\'s new is added to the public nav and the signed-in menu');
-  assert.ok(js.includes('href: "/song-helper"') && js.includes('href: "/cover-art"') && js.includes('href: "/spark"') && js.includes('href: "/battle"'), 'What\'s new reuses Song Helper, Cover Art, What\'s hot, and Battle');
+  assert.ok(js.includes('href: "/song-lab"') && js.includes('href: "/cover-art"') && js.includes('href: "/spark"') && js.includes('href: "/battle"'), 'What\'s new reuses Song Lab, Cover Art, What\'s hot, and Battle');
+  assert.ok(js.includes('href: "/style-generator"') && js.includes('label: "Style Generator"'), 'menu lists Style Generator');
+  assert.ok(js.includes('href: "/prompt-generator"') && js.includes('label: "Prompt Generator"'), 'menu lists Prompt Generator');
+  assert.ok(js.includes('data-nav-group="style-generator"') && js.includes('data-nav-group="prompt-generator"'), 'Style Generator and Prompt Generator survive the nav rebuild');
   assert.ok(js.includes('href: "/copyright"') && js.includes('href: "/qualify"') && js.includes('href: "/claim"') && js.includes('href: "/make-human"') && js.includes('href: "/destination"') && js.includes('href: "/guide"'), 'What\'s new also lists the rest of the new tools');
   assert.ok(js.includes('href: "/contracts"'), 'What\'s new leads with the contracts hub');
   assert.ok(js.includes('href: "/contracts/review"') && js.includes('href: "/contracts/fix"') && js.includes('href: "/contracts/create"'), 'Contracts submenu lists Review, Fix, and Create mine');
@@ -489,7 +492,10 @@ function run() {
   assert.ok(/\.footer-grid \{[^}]*repeat\(auto-fit, minmax\(128px, 1fr\)\)/.test(footerCss), 'footer columns wrap on desktop');
   assert.ok(/@media \(max-width: 1100px\) \{[\s\S]*\.footer-grid \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/.test(footerCss), 'tablet footer uses three columns');
   assert.ok(/@media \(max-width: 640px\) \{[\s\S]*\.footer-grid \{ grid-template-columns: 1fr; \}/.test(footerCss), 'phone footer stacks to one column');
+  assert.ok(index.includes('data-nav-group="style-generator"') && index.includes('href="/style-generator">Style Generator</a>'), 'homepage nav lists Style Generator');
+  assert.ok(index.includes('data-nav-group="prompt-generator"') && index.includes('href="/prompt-generator">Prompt Generator</a>'), 'homepage nav lists Prompt Generator');
   const indexFooter = read('index.html').match(/<footer>[\s\S]*?<\/footer>/);
+  assert.ok(indexFooter && /<h4>Create<\/h4>[\s\S]*href="\/style-generator">Style Generator<\/a>[\s\S]*href="\/prompt-generator">Prompt Generator<\/a>/.test(indexFooter[0]), 'homepage Create footer lists Style Generator and Prompt Generator');
   assert.ok(indexFooter && /<h4>Create<\/h4>[\s\S]*<h4>Release<\/h4>[\s\S]*<h4>After upload<\/h4>[\s\S]*<h4>Grow<\/h4>[\s\S]*<h4>Protect<\/h4>[\s\S]*<h4>Trust<\/h4>[\s\S]*<h4>Company<\/h4>[\s\S]*<h4>Legal<\/h4>[\s\S]*<h4>Account<\/h4>/.test(indexFooter[0]), 'homepage footer order is Create, Release, After upload, Grow, Protect, Trust, Company, Legal, Account');
   const chartsFooter = read('charts.html').match(/<footer>[\s\S]*?<\/footer>/);
   assert.ok(chartsFooter && /href="\/signup\.html">Release now<\/a>/.test(chartsFooter[0]) && /href="\/ar\.html">A&amp;R<\/a>/.test(chartsFooter[0]) && /href="\/charts">SIQA Charts<\/a>/.test(chartsFooter[0]), 'charts footer keeps root-absolute journey links');
@@ -861,6 +867,24 @@ function el(tag, attrs, kids) {
       if (key === 'type') return node.type;
       return Object.prototype.hasOwnProperty.call(node.attributes, key) ? node.attributes[key] : null;
     },
+    removeAttribute: function (key) {
+      delete node.attributes[key];
+    },
+    hasAttribute: function (key) {
+      return node.getAttribute(key) != null && node.getAttribute(key) !== '';
+    },
+    closest: function (sel) {
+      var current = node;
+      var options = String(sel || '').split(',');
+      while (current) {
+        for (var i = 0; i < options.length; i += 1) {
+          if (match(current, options[i].trim())) return current;
+        }
+        current = current.parentNode;
+      }
+      return null;
+    },
+    get firstChild() { return node.children[0] || null; },
     appendChild: function (child) {
       if (child.parentNode) child.parentNode.removeChild(child);
       child.parentNode = node;

@@ -17,6 +17,7 @@ body.song-lab-notebook {
 * { box-sizing: border-box; }
 html, body.song-lab-notebook { margin: 0; }
 body.song-lab-notebook {
+  padding-top: 96px;
   font-family: var(--sans); color: var(--paper); min-height: 100vh;
   background-color: oklch(0.19 0.018 45);
   background-image:
@@ -577,6 +578,31 @@ body.song-lab-notebook.on-home #screen-home { display: block; }
 .pad { font-size: 10px; letter-spacing: -.01em; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .sticky { top: -46px; }
 .tray { padding-top: 12px; }
+.lab-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px 16px 4px;
+}
+.lab-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F3CB47;
+  color: #1a120d;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+@media (max-width: 480px) {
+  .lab-tools { grid-template-columns: 1fr; padding: 10px 10px 2px; }
+  .lab-tool { min-height: 56px; font-size: 20px; }
+}
 @media (max-width: 480px) { .p-pad .row { grid-template-columns: 40px minmax(0, 1fr); } .tray { padding-top: 4px; } }
 .report .marks.beats { flex-direction: column; align-items: flex-start; gap: 4px; }
 .report .ln .dots { display: inline-flex; gap: 3px; }

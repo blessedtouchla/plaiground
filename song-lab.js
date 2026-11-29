@@ -1165,7 +1165,7 @@
       }
     });
   }
-  $('copy-suno').addEventListener('click', function () { copyDraft(); });
+  $('copy-pack').addEventListener('click', function () { copyDraft(); });
   var bangerButton = $('run-bangermaker');
   if (bangerButton) {
     bangerButton.addEventListener('click', function () {
