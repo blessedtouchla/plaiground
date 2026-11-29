@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560">
+  <rect width="720" height="560" rx="28" fill="#111111"/>
+
+  <text x="36" y="64" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">TWO TESTS</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="36" y="100" width="314" height="300" rx="20" fill="#1c1c24"/>
+    <text x="60" y="160" fill="#8A4DFF" font-size="22" font-weight="700">TIDAL</text>
+    <text x="60" y="220" fill="#ffffff" font-size="32" font-weight="800">How it</text>
+    <text x="60" y="264" fill="#ffffff" font-size="32" font-weight="800">was made</text>
+    <text x="60" y="330" fill="#c8c8d4" font-size="20">Wholly generated tracks</text>
+    <text x="60" y="360" fill="#c8c8d4" font-size="20">from Dec 9, 2026</text>
+    <rect x="370" y="100" width="314" height="300" rx="20" fill="#1c1c24" stroke="#F5C542"/>
+    <text x="394" y="160" fill="#F5C542" font-size="22" font-weight="700">YOUTUBE</text>
+    <text x="394" y="220" fill="#ffffff" font-size="32" font-weight="800">How it</text>
+    <text x="394" y="264" fill="#ffffff" font-size="32" font-weight="800">feels</text>
+    <text x="394" y="330" fill="#c8c8d4" font-size="20">Does not say "no AI."</text>
+    <text x="394" y="360" fill="#c8c8d4" font-size="20">Grades the channel.</text>
+  </g>
+  <text x="36" y="470" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="24">One is a catalog rule. The other is ad money.</text>
+  <text x="36" y="516" fill="#c8c8d4" font-family="Inter, Arial, sans-serif" font-size="22">Neither line is a promise about your channel.</text>
+
+</svg>

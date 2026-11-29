@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560">
+  <rect width="720" height="560" rx="28" fill="#111111"/>
+
+  <text x="36" y="64" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">WORDS ON THE SHARED NOTICE</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="36" y="100" width="648" height="100" rx="16" fill="#1c1c24"/>
+    <text x="60" y="160" fill="#ffffff" font-size="26">Not currently able to earn</text>
+    <rect x="36" y="220" width="648" height="100" rx="16" fill="#1c1c24"/>
+    <text x="60" y="280" fill="#FF3C8E" font-size="26">Unsatisfying or off-putting</text>
+    <rect x="36" y="340" width="648" height="120" rx="16" fill="#1c1c24"/>
+    <text x="60" y="392" fill="#ffffff" font-size="24">Automated systems and</text>
+    <text x="60" y="428" fill="#ffffff" font-size="24">human reviewers</text>
+  </g>
+  <text x="36" y="510" fill="#c8c8d4" font-family="Inter, Arial, sans-serif" font-size="22">The notice does not name AI as the reason.</text>
+
+</svg>

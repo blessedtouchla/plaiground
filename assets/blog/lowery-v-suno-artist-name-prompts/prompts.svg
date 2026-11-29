@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640">
+  <rect width="720" height="640" rx="28" fill="#111111"/>
+
+  <text x="40" y="64" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">MADE-UP NAMES. REAL HABIT.</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="40" y="100" width="640" height="220" rx="20" fill="#1c1c24"/>
+    <text x="64" y="148" fill="#FF3C8E" font-size="20" font-weight="700">BEFORE</text>
+    <text x="64" y="196" fill="#ffffff" font-size="26">in the style of Lena Hart</text>
+    <text x="64" y="246" fill="#FF3C8E" font-size="20" font-weight="700">AFTER</text>
+    <text x="64" y="290" fill="#ffffff" font-size="22">slow country ballad, close harmonies,</text>
+    <rect x="40" y="350" width="640" height="230" rx="20" fill="#1c1c24"/>
+    <text x="64" y="398" fill="#FF3C8E" font-size="20" font-weight="700">BEFORE</text>
+    <text x="64" y="446" fill="#ffffff" font-size="26">make it sound like DJ Cole Mercer</text>
+    <text x="64" y="496" fill="#F5C542" font-size="20" font-weight="700">AFTER</text>
+    <text x="64" y="540" fill="#ffffff" font-size="22">late-night club techno, four-on-the-floor</text>
+  </g>
+
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640">
+  <rect width="720" height="640" rx="28" fill="#111111"/>
+
+  <text x="36" y="64" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">THE PAGE, IN TWO PILES</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="36" y="100" width="314" height="420" rx="20" fill="#1c1c24" stroke="#F5C542"/>
+    <text x="60" y="156" fill="#F5C542" font-size="22" font-weight="700">CAN STILL FIT</text>
+    <text x="60" y="220" fill="#ffffff" font-size="26">A character and</text>
+    <text x="60" y="258" fill="#ffffff" font-size="26">story you invented</text>
+    <text x="60" y="330" fill="#c8c8d4" font-size="22">Even if a tool</text>
+    <text x="60" y="362" fill="#c8c8d4" font-size="22">helped you show it</text>
+    <text x="60" y="430" fill="#c8c8d4" font-size="22">Vision still has</text>
+    <text x="60" y="462" fill="#c8c8d4" font-size="22">to be yours</text>
+    <rect x="370" y="100" width="314" height="420" rx="20" fill="#1c1c24" stroke="#FF3C8E"/>
+    <text x="394" y="156" fill="#FF3C8E" font-size="22" font-weight="700">THE PAGE FLAGS</text>
+    <text x="394" y="220" fill="#ffffff" font-size="26">Interchangeable</text>
+    <text x="394" y="258" fill="#ffffff" font-size="26">templates</text>
+    <text x="394" y="320" fill="#ffffff" font-size="26">Shock with</text>
+    <text x="394" y="358" fill="#ffffff" font-size="26">no story</text>
+    <text x="394" y="430" fill="#c8c8d4" font-size="22">A fake expert on</text>
+    <text x="394" y="462" fill="#c8c8d4" font-size="22">health, law, money</text>
+  </g>
+
+</svg>

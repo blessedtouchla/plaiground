@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <rect width="1200" height="640" rx="28" fill="#111111"/>
+
+  <defs>
+    <radialGradient id="aura" cx="62%" cy="52%" r="36%">
+      <stop offset="0" stop-color="#F5C542" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#FF3C8E" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#7D3CFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="640" fill="url(#aura)"/>
+  <text x="64" y="86" fill="#F5C542" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">plai</text>
+  <text x="64" y="180" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">A platform</text>
+  <text x="64" y="252" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">grading aura.</text>
+  <g fill="none" stroke="#F5C542" stroke-width="6">
+    <ellipse cx="860" cy="360" rx="120" ry="150"/>
+    <circle cx="860" cy="340" r="36"/>
+    <path d="M860 190 L860 80"/>
+    <rect x="836" y="48" width="48" height="36" rx="6"/>
+  </g>
+  <g fill="none" stroke="#FF3C8E" stroke-width="3" opacity="0.8">
+    <circle cx="860" cy="360" r="190"/>
+    <circle cx="860" cy="360" r="240"/>
+    <circle cx="860" cy="360" r="290"/>
+  </g>
+
+</svg>
