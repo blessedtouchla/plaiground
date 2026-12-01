@@ -1,0 +1,4 @@
+# Raw slang research stays internal. Only internal/slang/slang-public.json ships (it is bundled
+# into middleware.ts and lib/slang.js, and every public URL for it is gated by middleware.ts).
+internal/slang/slang-log.csv
+internal/slang/slang.json
