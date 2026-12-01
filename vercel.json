@@ -1165,7 +1165,10 @@
     { "source": "/song-lab.html", "destination": "/song-lab", "permanent": true },
     { "source": "/style-generator.html", "destination": "/style-generator", "permanent": true },
     { "source": "/prompt-generator.html", "destination": "/prompt-generator", "permanent": true },
-    { "source": "/blog-afm-still-waiting.html", "destination": "/blog/afm-still-waiting", "permanent": true }
+    { "source": "/blog-afm-still-waiting.html", "destination": "/blog/afm-still-waiting", "permanent": true },
+    { "source": "/split-sheet-template", "destination": "/split-sheets", "permanent": true },
+    { "source": "/split-sheet", "destination": "/split-sheets", "permanent": true },
+    { "source": "/split-sheet.html", "destination": "/split-sheets", "permanent": true }
   ],
   "rewrites": [
     { "source": "/siqa/2026", "destination": "/siqa-2026.html" },

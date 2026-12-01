@@ -964,7 +964,7 @@ function runPages() {
   const sparkBody = sparkHtml.replace(/<footer[\s\S]*?<\/footer>/gi, '');
   assert.ok(!helperBody.includes('href="/battle"') && !sparkBody.includes('battle.html'), 'Song Helper and What\'s hot pages keep Battle in the shared footer only');
   assert.ok(index.includes('href="/spark">What\'s hot</a>'));
-  assert.ok(index.includes('href="/song-helper">Song Lab</a>'));
+  assert.ok(index.includes('href="/song-lab">Song Lab</a>'));
   assert.ok(!index.includes('spark.html'));
   assert.ok(coverHtml.includes('Psychedelic') && coverHtml.includes('Comic book'));
   assert.ok(!sparkHtml.includes('noindex'));
