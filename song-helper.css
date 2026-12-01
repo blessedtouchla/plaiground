@@ -1700,3 +1700,180 @@ body.song-helper-page .hook-label { margin: 8px 0 0; color: #F3CB47; }
     writing-mode: horizontal-tb;
   }
 }
+
+/* Sayings jar on the Hook stop. Reuses .btn, .sh-input, .sh-help, and .sh-side-actions. */
+.sj {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.sj-chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #F5C542;
+  background: rgba(245, 197, 66, 0.08);
+  color: #F5C542;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sj-chip:hover,
+.sj-chip.is-open {
+  background: #F5C542;
+  color: #111;
+}
+.sj-chip:focus-visible,
+.sj-saying:focus-visible,
+.sj-x:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.sj-panel {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(125, 60, 255, 0.55);
+  background: rgba(125, 60, 255, 0.08);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.sj-panel.is-drop {
+  border-color: #F5C542;
+  background: rgba(245, 197, 66, 0.1);
+}
+.sj-title {
+  margin: 0 0 4px;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+.sj-add {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin-top: 10px;
+}
+.sj-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.sj-add .btn { flex: 0 0 auto; }
+.sj-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.sj-list:empty { display: none; }
+.sj-item {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #111;
+  overflow: hidden;
+}
+.sj-saying {
+  min-height: 44px;
+  padding: 8px 6px 8px 14px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.sj-saying.is-picked { color: #F5C542; }
+.sj-item:has(.is-picked) { border-color: #F5C542; }
+.sj-x {
+  min-width: 44px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sj-x:hover { color: #FF3C8E; }
+.sj-actions { margin-top: 12px; }
+.sj-note { margin: 10px 0 0; }
+.sj-results { margin-top: 12px; }
+.sj-picked {
+  margin: 0 0 4px;
+  color: #fff;
+}
+.sj-picked .sj-mine { overflow-wrap: anywhere; }
+.sj-legend { margin: 0 0 8px; }
+.sj-option {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.sj-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sj-mine {
+  color: #F5C542;
+  font-weight: 700;
+}
+.sj-plai { color: #fff; }
+.sj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.sj-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.sj-tag-mine { color: #F5C542; border-color: #F5C542; }
+.sj-tag-plai { color: #fff; box-shadow: inset 0 -1px 0 var(--label-assisted, #FF3C8E); }
+.sj-more { margin-top: 10px; }
+@media (max-width: 720px) {
+  /* The scene is 100vw wide but lyrics-studio.css zeroes its negative margin, which
+     pushes the Hook card 16px past the phone edge. Keep the scene inside the screen. */
+  body.song-helper-page #sh-page.is-scene {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .sj-chip { width: 100%; }
+  .sj-panel { padding: 12px; }
+  .sj-add { flex-direction: column; }
+  .sj-add .btn { width: 100%; }
+  .sj-actions .btn,
+  .sj-option .sh-side-actions .btn,
+  .sj-more .btn { width: 100%; }
+  .sj-option .sh-side-actions,
+  .sj-more { flex-direction: column; align-items: stretch; }
+  .sj-item { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sj-chip, .sj-panel { transition: none; }
+}

@@ -5129,9 +5129,114 @@
     article.insertBefore(board, area);
   }
 
+  var jarStates = {};
+
+  // Sayings jar: the Hook stop only. Plai's lines come from the same suggest action as
+  // "Give me a suggestion", so there is no new endpoint and no credit is used.
+  function jarContext() {
+    var page = window.SongFlowPage;
+    var raw = page && page.flowState ? page.flowState() : null;
+    var genre = '';
+    if (raw && raw.genres && raw.genres[0]) genre = GENRE_LABELS[raw.genres[0]] || '';
+    var story = '';
+    if (raw) story = [raw.forText, raw.opener, raw.wisdom, raw.keep].filter(function (v) { return v && String(v).trim(); }).join('. ');
+    return { mood: readMood() || '', genre: genre, story: String(story).slice(0, 300) };
+  }
+
+  // The old suggest call stays as the fallback when the dedicated action has no usable answer.
+  function jarSuggest(id, saying) {
+    var row = findPart(id);
+    return fetch('/api/song-helper', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'suggest',
+        section: row ? row.label : 'Hook',
+        text: saying,
+        others: otherBody(id),
+      }),
+    }).then(function (response) {
+      return response.json().then(function (data) { return { ok: response.ok, data: data }; }).catch(function () { return { ok: false, data: null }; });
+    }).then(function (result) {
+      var data = result && result.data;
+      if (data && data.ok === false && data.error) return { lines: [], sample: false, error: String(data.error) };
+      var options = data && Array.isArray(data.options) ? data.options : [];
+      if (!result || !result.ok || !options.length) return { lines: [], sample: true };
+      return { lines: options, sample: data.source !== 'grok' };
+    }).catch(function () {
+      return { lines: [], sample: true };
+    });
+  }
+
+  function jarRequest(id, saying) {
+    var ctx = jarContext();
+    return fetch('/api/song-helper', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'hook-from-saying',
+        saying: saying,
+        mood: ctx.mood,
+        genre: ctx.genre,
+        story: ctx.story,
+      }),
+    }).then(function (response) {
+      return response.json().then(function (data) { return { ok: response.ok, status: response.status, data: data }; }).catch(function () { return { ok: false, status: response.status, data: null }; });
+    }).then(function (result) {
+      var data = result && result.data;
+      // A blocked saying, a limit, or Song Helper being off is shown as is. It does not fall back.
+      if (data && data.ok === false && data.error && result.status >= 400 && result.status < 500 && result.status !== 404 && result.status !== 405) {
+        return { lines: [], sample: false, error: String(data.error) };
+      }
+      if (data && data.ok === false && data.disabled && data.error) {
+        return { lines: [], sample: false, error: String(data.error) };
+      }
+      if (result && result.ok && data && data.ok && !data.fallback && Array.isArray(data.options) && data.options.length >= 2) {
+        return { options: data.options, sample: false };
+      }
+      return jarSuggest(id, saying);
+    }).catch(function () {
+      return jarSuggest(id, saying);
+    });
+  }
+
+  function jarKeep(id, option) {
+    var flow = window.SongFlow;
+    var jar = window.SayingsJar;
+    var row = findPart(id);
+    if (!flow || !jar || !row) return { ok: false };
+    var before = String(row.text || '');
+    var beforeMarks = flow.normalizeMarks(before, row.marks || '');
+    var next = jar.appendOption(before, beforeMarks, option);
+    var verdict = flow.proposeSectionText(pageSections, id, next.text);
+    if (!verdict.ok) return { ok: false, message: verdict.message || flow.TOO_LONG || '' };
+    row.text = next.text;
+    row.marks = next.marks;
+    row.undo = { text: before, marks: beforeMarks };
+    pageError('');
+    partError(id, '');
+    paintPartChrome(id);
+    paintHumanMeter();
+    persistPage();
+    return { ok: true };
+  }
+
+  function mountSayingsJar(article, row) {
+    var jar = window.SayingsJar;
+    var area = article.querySelector('.sh-part-box');
+    if (!jar || !area || row.kind !== 'hook') return;
+    if (!jarStates[row.id]) jarStates[row.id] = jar.newState();
+    jar.mount(area, {
+      state: jarStates[row.id],
+      request: function (saying) { return jarRequest(row.id, saying); },
+      keep: function (option) { return jarKeep(row.id, option); },
+    });
+  }
+
   function mountPartScene(article, row, host) {
     var kind = row.kind;
     var area = article.querySelector('.sh-part-box');
+    mountSayingsJar(article, row);
     if (area) mountWordTiles(article, area);
     if (kind !== 'hook' && kind !== 'verse' && kind !== 'bridge') return;
     var next = document.createElement('button');

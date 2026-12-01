@@ -38,6 +38,7 @@ const lyricsTranscribe = require('../lib/lyrics-transcribe');
 const songRate = require('../lib/song-rate');
 const couch = require('../lib/couch');
 const hookWarmup = require('../lib/hook-warmup');
+const hookFromSaying = require('../lib/hook-from-saying');
 
 const limiter = core.createLimiter({
   max: core.RATE_MAX,
@@ -1316,6 +1317,12 @@ async function handleAction(req, res, action, givenBody) {
     await handleHookWarmup(req, res, warmBody || {});
     return;
   }
+  if (action === 'hook-from-saying') {
+    var sayingBody = givenBody;
+    if (!sayingBody && req.method === 'POST') sayingBody = await readBody(req);
+    await handleHookFromSaying(req, res, sayingBody || {});
+    return;
+  }
   if (action === 'couch-turn' || action === 'couch-room' || action === 'couch-pick') {
     var couchBody = givenBody;
     if (!couchBody && req.method === 'POST') couchBody = await readBody(req);
@@ -1353,6 +1360,37 @@ async function handleHookWarmup(req, res, body) {
         temperature: 0.7,
         max_tokens: maxTokens || 180,
         timeoutMs: 15000,
+      });
+    },
+  });
+  if (out.log) console.log(JSON.stringify(out.log));
+  sendJson(res, out.status || 200, out.body || { ok: false });
+}
+
+// Same guard as 'suggest': content filter, Turnstile when on, per-IP limit. No credit is charged.
+async function handleHookFromSaying(req, res, body) {
+  var input = hookFromSaying.normalize(body);
+  if (!input.saying) {
+    sendJson(res, 400, { ok: false, error: 'Add a saying first.' });
+    return;
+  }
+  var blocked = await guard.enforce(req, guard.clientIp(req), body, {
+    text: [input.saying, input.mood, input.genre, input.story].join('\n'),
+  });
+  if (blocked) {
+    sendJson(res, blocked.status, blocked.body);
+    return;
+  }
+  var out = await hookFromSaying.handle(input, {
+    configured: xai.configured(),
+    filter: function (text) { return guard.contentFilter(text, { allowVoice: false }); },
+    chat: function (messages) {
+      return xai.chat({
+        url: 'https://api.x.ai/v1/chat/completions',
+        messages: messages,
+        temperature: 0.8,
+        max_tokens: 420,
+        timeoutMs: 20000,
       });
     },
   });
@@ -1414,7 +1452,7 @@ async function handler(req, res) {
     sendJson(res, 400, { ok: false, error: 'Could not draft that.' });
     return;
   }
-  if (body.action === 'ask' || body.action === 'suggest' || body.action === 'extend' || body.action === 'shorten' || body.action === 'rhymify' || body.action === 'format' || body.action === 'sounds' || body.action === 'scout' || body.action === 'scoop' || body.action === 'slang-refresh' || body.action === 'status' || body.action === 'spark' || body.action === 'slang' || body.action === 'dev-status' || body.action === 'vault-list' || body.action === 'vault-save' || body.action === 'vault-delete' || body.action === 'read-me' || body.action === 'persona-lock' || body.action === 'voice-check' || body.action === 'voice-rewrite' || body.action === 'song-breakdown' || body.action === 'song-rewrite' || body.action === 'couch-turn' || body.action === 'couch-room' || body.action === 'couch-pick' || body.action === 'hook-warmup') {
+  if (body.action === 'ask' || body.action === 'suggest' || body.action === 'extend' || body.action === 'shorten' || body.action === 'rhymify' || body.action === 'format' || body.action === 'sounds' || body.action === 'scout' || body.action === 'scoop' || body.action === 'slang-refresh' || body.action === 'status' || body.action === 'spark' || body.action === 'slang' || body.action === 'dev-status' || body.action === 'vault-list' || body.action === 'vault-save' || body.action === 'vault-delete' || body.action === 'read-me' || body.action === 'persona-lock' || body.action === 'voice-check' || body.action === 'voice-rewrite' || body.action === 'song-breakdown' || body.action === 'song-rewrite' || body.action === 'couch-turn' || body.action === 'couch-room' || body.action === 'couch-pick' || body.action === 'hook-warmup' || body.action === 'hook-from-saying') {
     await handleAction(req, res, String(body.action), body);
     return;
   }
