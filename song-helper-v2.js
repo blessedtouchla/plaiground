@@ -5129,9 +5129,72 @@
     article.insertBefore(board, area);
   }
 
+  var jarStates = {};
+
+  // Sayings jar: the Hook stop only. Plai's lines come from the same suggest action as
+  // "Give me a suggestion", so there is no new endpoint and no credit is used.
+  function jarRequest(id, saying) {
+    var row = findPart(id);
+    return fetch('/api/song-helper', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'suggest',
+        section: row ? row.label : 'Hook',
+        text: saying,
+        others: otherBody(id),
+      }),
+    }).then(function (response) {
+      return response.json().then(function (data) { return { ok: response.ok, data: data }; }).catch(function () { return { ok: false, data: null }; });
+    }).then(function (result) {
+      var data = result && result.data;
+      if (data && data.ok === false && data.error) return { lines: [], sample: false, error: String(data.error) };
+      if (data && data.blocked && data.error) return { lines: [], sample: false, error: String(data.error) };
+      var options = data && Array.isArray(data.options) ? data.options : [];
+      if (!result || !result.ok || !options.length) return { lines: [], sample: true };
+      return { lines: options, sample: data.source !== 'grok' };
+    }).catch(function () {
+      return { lines: [], sample: true };
+    });
+  }
+
+  function jarKeep(id, option) {
+    var flow = window.SongFlow;
+    var jar = window.SayingsJar;
+    var row = findPart(id);
+    if (!flow || !jar || !row) return { ok: false };
+    var before = String(row.text || '');
+    var beforeMarks = flow.normalizeMarks(before, row.marks || '');
+    var next = jar.appendOption(before, beforeMarks, option);
+    var verdict = flow.proposeSectionText(pageSections, id, next.text);
+    if (!verdict.ok) return { ok: false, message: verdict.message || flow.TOO_LONG || '' };
+    row.text = next.text;
+    row.marks = next.marks;
+    row.undo = { text: before, marks: beforeMarks };
+    pageError('');
+    partError(id, '');
+    paintPartChrome(id);
+    paintHumanMeter();
+    persistPage();
+    return { ok: true };
+  }
+
+  function mountSayingsJar(article, row) {
+    var jar = window.SayingsJar;
+    var area = article.querySelector('.sh-part-box');
+    if (!jar || !area || row.kind !== 'hook') return;
+    if (!jarStates[row.id]) jarStates[row.id] = jar.newState();
+    jar.mount(area, {
+      state: jarStates[row.id],
+      request: function (saying) { return jarRequest(row.id, saying); },
+      keep: function (option) { return jarKeep(row.id, option); },
+    });
+  }
+
   function mountPartScene(article, row, host) {
     var kind = row.kind;
     var area = article.querySelector('.sh-part-box');
+    mountSayingsJar(article, row);
     if (area) mountWordTiles(article, area);
     if (kind !== 'hook' && kind !== 'verse' && kind !== 'bridge') return;
     var next = document.createElement('button');
