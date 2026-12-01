@@ -20,3 +20,14 @@
 .seo-define { max-width: 62ch; margin: 12px 0 0; line-height: 1.55; }
 body.song-helper-page .sh-which { margin: 0 0 8px; font-size: 14px; line-height: 24px; color: rgba(244, 244, 244, .8); }
 body.song-helper-page .sh-which a { text-decoration: underline; }
+.seo-doc { max-width: 980px; }
+.seo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.seo-compare article { min-width: 0; padding: 14px 16px; border: 1px solid rgba(128, 128, 128, .4); border-radius: 8px; }
+.seo-compare h2, .seo-compare h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.seo-compare p { margin: 0 0 8px; line-height: 1.5; }
+.seo-compare p:last-child { margin: 0; }
+.seo-links { margin: 16px 0 0; line-height: 1.6; }
+@media (max-width: 720px) {
+  .seo-compare { grid-template-columns: 1fr; }
+  .page-hero h1 { overflow-wrap: anywhere; }
+}

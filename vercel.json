@@ -1464,7 +1464,13 @@
     { "source": "/blog/lowery-v-suno-artist-name-prompts", "destination": "/blog-lowery-v-suno-artist-name-prompts.html" },
     { "source": "/blog/music-2016-vs-2026-revenue-doubled", "destination": "/blog-music-2016-vs-2026-revenue-doubled.html" },
     { "source": "/guides/style-prompt-template", "destination": "/style-prompt-template.html" },
-    { "source": "/blog/afm-still-waiting", "destination": "/blog-afm-still-waiting.html" }
+    { "source": "/blog/afm-still-waiting", "destination": "/blog-afm-still-waiting.html" },
+    { "source": "/blog/how-to-distribute-ai-music", "destination": "/blog-how-to-distribute-ai-music.html" },
+    { "source": "/blog/which-distributors-accept-ai-music", "destination": "/blog-which-distributors-accept-ai-music.html" },
+    { "source": "/blog/ai-songwriter-helper", "destination": "/blog-ai-songwriter-helper.html" },
+    { "source": "/blog/album-cover-from-a-photo", "destination": "/blog-album-cover-from-a-photo.html" },
+    { "source": "/blog/plai-vs-distrokid", "destination": "/blog-plai-vs-distrokid.html" },
+    { "source": "/blog/plai-vs-too-lost", "destination": "/blog-plai-vs-too-lost.html" }
   ],
   "headers": [
     {
