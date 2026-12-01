@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Dec 2 is a marking deadline for AI tools, not an upload ban.">
+  <defs><clipPath id="r"><rect width="1200" height="640" rx="24"/></clipPath></defs>
+  <g clip-path="url(#r)" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="800">
+    <rect width="1200" height="640" fill="#111111"/>
+    <ellipse cx="210" cy="220" rx="510" ry="340" fill="#221737"/>
+    <ellipse cx="1030" cy="475" rx="470" ry="305" fill="#2a161e" fill-opacity="0.8"/>
+    <text x="64" y="76" font-size="24" fill="#f5c442">plai</text>
+    <text x="64" y="212" font-size="54" fill="#ffffff" textLength="610" lengthAdjust="spacingAndGlyphs">Dec 2 is a marking</text>
+    <text x="64" y="280" font-size="54" fill="#ffffff" textLength="610" lengthAdjust="spacingAndGlyphs">deadline for AI tools.</text>
+    <text x="64" y="368" font-size="54" fill="#ff3c8c" textLength="560" lengthAdjust="spacingAndGlyphs">Not an upload ban.</text>
+    <text x="64" y="468" font-size="26" font-weight="500" fill="#c8c4d7">What the EU AI Act asks, and of whom</text>
+    <rect x="700" y="110" width="440" height="170" rx="22" fill="#28203c" stroke="#ff3c8c" stroke-width="3"/>
+    <text x="728" y="162" font-size="30" fill="#ff3c8c">AI music tools</text>
+    <text x="728" y="208" font-size="25" font-weight="500" fill="#ffffff">Add machine-readable marks</text>
+    <text x="728" y="242" font-size="25" font-weight="500" fill="#ffffff">to their output by Dec 2</text>
+    <rect x="700" y="320" width="440" height="170" rx="22" fill="#28203c" stroke="#f5c442" stroke-width="3"/>
+    <text x="728" y="372" font-size="30" fill="#f5c442">Your uploads</text>
+    <text x="728" y="418" font-size="25" font-weight="500" fill="#ffffff">Still allowed. Label them</text>
+    <text x="728" y="452" font-size="25" font-weight="500" fill="#ffffff">Human, AI assisted or Full AI</text>
+    <g fill="none" stroke="#f5c442" stroke-width="3">
+      <circle cx="150" cy="545" r="48"/><circle cx="150" cy="545" r="38" stroke-opacity="0.55"/>
+      <circle cx="150" cy="545" r="28" stroke-opacity="0.45"/><circle cx="150" cy="545" r="18" stroke-opacity="0.4"/>
+    </g>
+    <circle cx="150" cy="545" r="7" fill="#f5c442"/>
+  </g>
+</svg>
