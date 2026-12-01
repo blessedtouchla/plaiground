@@ -489,7 +489,7 @@ function runPage() {
   assert.ok(js.includes('AbortController'));
   assert.ok(js.includes("body.bill = 'release'"));
   assert.ok(index.includes('href="/cover-art">Cover Art</a>'));
-  assert.ok(index.includes('href="/song-helper">Song Lab</a>'));
+  assert.ok(index.includes('href="/song-lab">Song Lab</a>'));
   assert.ok((vercel.rewrites || []).some(function (row) {
     return row.source === '/cover-art' && row.destination === '/cover-art.html';
   }));

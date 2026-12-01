@@ -1,0 +1,33 @@
+/* Answer-first blocks, comparison tables and how-to steps added for search and AI readers.
+   Scoped class names only. Loaded by the pages that use them. */
+.seo-answer { margin: 0 0 20px; padding: 14px 16px; border-left: 4px solid #F3CB47; background: rgba(243, 203, 71, .12); border-radius: 6px; font-size: 1.05rem; line-height: 1.55; }
+.seo-answer strong { font-weight: 700; }
+.seo-updated { font-size: .9rem; opacity: .75; margin: 0 0 16px; }
+.seo-table-wrap { overflow-x: auto; margin: 16px 0 8px; -webkit-overflow-scrolling: touch; }
+.seo-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; line-height: 1.45; }
+.seo-table caption { text-align: left; font-weight: 700; padding: 0 0 8px; }
+.seo-table th, .seo-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(128, 128, 128, .35); }
+.seo-table thead th { font-weight: 700; border-bottom: 2px solid rgba(128, 128, 128, .6); }
+.seo-table a { text-decoration: underline; }
+.seo-note { font-size: .9rem; opacity: .8; margin: 8px 0 0; }
+.seo-steps { margin: 12px 0 0; padding-left: 1.3em; line-height: 1.55; }
+.seo-steps li { margin: 0 0 8px; }
+.seo-samples { display: grid; gap: 12px; margin: 14px 0 0; }
+.seo-sample { padding: 12px 14px; border: 1px solid rgba(128, 128, 128, .4); border-radius: 8px; }
+.seo-sample h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.seo-sample p { margin: 0; line-height: 1.5; }
+.seo-dl { display: inline-block; margin: 10px 0 0; }
+.seo-define { max-width: 62ch; margin: 12px 0 0; line-height: 1.55; }
+body.song-helper-page .sh-which { margin: 0 0 8px; font-size: 14px; line-height: 24px; color: rgba(244, 244, 244, .8); }
+body.song-helper-page .sh-which a { text-decoration: underline; }
+.seo-doc { max-width: 980px; }
+.seo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.seo-compare article { min-width: 0; padding: 14px 16px; border: 1px solid rgba(128, 128, 128, .4); border-radius: 8px; }
+.seo-compare h2, .seo-compare h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.seo-compare p { margin: 0 0 8px; line-height: 1.5; }
+.seo-compare p:last-child { margin: 0; }
+.seo-links { margin: 16px 0 0; line-height: 1.6; }
+@media (max-width: 720px) {
+  .seo-compare { grid-template-columns: 1fr; }
+  .page-hero h1 { overflow-wrap: anywhere; }
+}

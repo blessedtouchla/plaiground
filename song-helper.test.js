@@ -1434,7 +1434,7 @@ function runPage() {
   assert.ok(api.includes('https://api.x.ai/v1/chat/completions'));
   assert.ok(api.includes('Cloudflare Turnstile'));
   assert.ok(/in-memory/i.test(api));
-  assert.ok(index.includes('href="/song-helper">Song Lab</a>'));
+  assert.ok(index.includes('href="/song-lab">Song Lab</a>'));
   assert.ok(index.includes('id="playground"'));
   assert.ok((vercel.rewrites || []).some(function (row) {
     return row.source === '/song-helper' && row.destination === '/api/song-helper?action=arcade-page';

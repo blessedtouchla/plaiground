@@ -101,11 +101,12 @@ const templateH1 = template.match(/<h1>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,
 assert.notStrictEqual(guideTitle, templateTitle);
 assert.notStrictEqual(guideDesc, templateDesc);
 assert.notStrictEqual(guideH1, templateH1);
-assert.strictEqual(guideTitle, 'What Is a Split Sheet and Why It Matters | PLAIGROUND');
+assert.strictEqual(guideTitle, 'Music Split Sheet Template | PLAIGROUND');
 assert.strictEqual(templateTitle, 'Split Sheet Template: Fill It Out and Get It Signed');
 assert.ok(guide.includes('<link rel="canonical" href="https://www.wannaplai.com/split-sheets"'));
 assert.ok(template.includes('<link rel="canonical" href="https://www.wannaplai.com/split-sheet-template"'));
-assert.ok(guide.includes('href="/split-sheet-template"'), 'guide links to the template');
+assert.ok(guide.includes('href="/assets/guides/plai-split-sheet-template.pdf"'), 'guide offers the PDF');
+assert.ok(!guide.includes('href="/split-sheet-template"'), 'guide does not link the extra template URL');
 assert.ok(template.includes('href="/split-sheets"'), 'template links to the guide');
 assert.ok(!guide.includes('Join free. Get starter credits to try every tool.'));
 assert.ok(!template.includes('Join free. Get starter credits to try every tool.'));
@@ -121,6 +122,12 @@ assert.strictEqual(templateRewrite.destination, '/split-sheet-template.html');
 assert.ok(vercel.rewrites.some(function (row) {
   return row.source === '/split-sheets' && row.destination === '/split-sheets.html';
 }));
+assert.ok(vercel.redirects.some(function (row) {
+  return row.source === '/split-sheet-template' && row.destination === '/split-sheets' && row.permanent === true;
+}), 'extra split-sheet template URL redirects to the primary page');
+assert.ok(vercel.redirects.some(function (row) {
+  return row.source === '/split-sheet' && row.destination === '/split-sheets';
+}));
 
 const sitemap = read('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(function (match) { return match[1]; });
@@ -133,7 +140,6 @@ assert.strictEqual(new Set(locs).size, locs.length, 'sitemap locs are unique');
   'https://www.wannaplai.com/ai-labels',
   'https://www.wannaplai.com/album-cover-maker',
   'https://www.wannaplai.com/epk-maker',
-  'https://www.wannaplai.com/split-sheet-template',
   'https://www.wannaplai.com/ai-lyrics-generator',
   'https://www.wannaplai.com/blog/how-to-get-your-music-on-spotify',
   'https://www.wannaplai.com/blog/distributor-for-ai-assisted-music',
@@ -152,7 +158,8 @@ assert.strictEqual(new Set(locs).size, locs.length, 'sitemap locs are unique');
 [
   'https://www.wannaplai.com/battle',
   'https://www.wannaplai.com/epk',
-  'https://www.wannaplai.com/cover-art'
+  'https://www.wannaplai.com/cover-art',
+  'https://www.wannaplai.com/split-sheet-template'
 ].forEach(function (loc) {
   assert.ok(!locs.includes(loc), 'sitemap must not list redirected URL ' + loc);
 });
