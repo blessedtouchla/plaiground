@@ -132,7 +132,7 @@
     w.appendChild(home);
   };
 
-  // What's hot: slang of the day from data/slang.json (sourced daily research, no explicit words here).
+  // What's hot: slang of the day from /data/slang.json (curated, signed-in visitors only; signed-out gets a login line).
   var slangCache = null;
   function hotSlang(w) {
     var box = el('section', 'arc-hot');
@@ -140,8 +140,22 @@
     var body = el('div', 'arc-hot-body', 'Loading slang of the day...');
     box.appendChild(body);
     w.appendChild(box);
-    var p = slangCache ? Promise.resolve(slangCache) : fetch('/data/slang.json', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (d) { slangCache = d; return d; });
+    var p = slangCache ? Promise.resolve(slangCache) : fetch('/data/slang.json', { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) {
+      if (r.status === 401 || r.status === 403) return { loginRequired: true };
+      return r.json();
+    }).then(function (d) { slangCache = d; return d; });
     p.then(function (d) {
+      if (d && d.loginRequired) {
+        // Signed out: the slang is for logged-in visitors. Say so kindly and point at the free account.
+        body.textContent = '';
+        body.appendChild(el('h3', 'arc-hot-word', 'Log in to see the slang encyclopedia'));
+        body.appendChild(el('p', '', 'Free account. All free, all ways.'));
+        var gl = el('p', 'arc-hot-links');
+        var l1 = el('a', 'v3-link', 'Log in'); l1.href = '/login'; gl.appendChild(l1); gl.appendChild(document.createTextNode(' · '));
+        var l2 = el('a', 'v3-link', 'Create free account'); l2.href = '/signup'; gl.appendChild(l2);
+        body.appendChild(gl);
+        return;
+      }
       var rows = (d && Array.isArray(d.entries) ? d.entries : []).filter(function (r) { return r && r.word && r.meaning && !r.profanity; })
         .sort(function (a, b) { return String(b.logged_on || '').localeCompare(String(a.logged_on || '')); });
       if (!rows.length) { box.remove(); return; }
@@ -844,7 +858,7 @@
   function loadSlang() {
     if (SLANG.entries || SLANG.loading) return;
     SLANG.loading = true;
-    fetch('/data/slang.json', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (d) { SLANG.entries = (d && d.entries) || []; SLANG.loading = false; paint(); }).catch(function () { SLANG.loading = false; });
+    fetch('/data/slang.json', { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : { entries: [] }; }).then(function (d) { SLANG.entries = (d && d.entries) || []; SLANG.loading = false; paint(); }).catch(function () { SLANG.loading = false; });
   }
   function slangMatcher() {
     var mode = S.card === 'flip' && S.flip && S.flip.slang && window.SlangMode ? window.SlangMode.modeFor(S.flip.slang) : null;

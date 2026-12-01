@@ -20,9 +20,7 @@
     var bits = [];
     if (regionOf(r)) bits.push('<span class="sl-pill">' + esc(regionOf(r)) + '</span>');
     genresOf(r).forEach(function (g) { bits.push('<span class="sl-pill">' + esc(g) + '</span>'); });
-    if (r.first_seen) bits.push('<span class="sl-pill">First seen ' + esc(r.first_seen) + '</span>');
-    if (r.logged_on) bits.push('<span class="sl-pill">Logged ' + esc(r.logged_on) + '</span>');
-    if (r.confidence) bits.push('<span class="sl-pill' + (r.confidence === 'low' ? ' low' : '') + '">Confidence: ' + esc(r.confidence) + '</span>');
+    if (r.logged_on) bits.push('<span class="sl-pill">Last checked ' + esc(r.logged_on) + '</span>');
     if (r.profanity) bits.push('<span class="sl-pill low">Explicit</span>');
     return '<div class="sl-meta">' + bits.join('') + '</div>';
   }
@@ -70,7 +68,23 @@
     $('sl-list').innerHTML = shown.filter(function (r) { return r !== pick; }).map(function (r) { return '<article class="sl-card">' + card(r, false) + '</article>'; }).join('');
   }
   $('sl-explicit').onchange = function () { f.explicit = this.checked; paint(); };
-  fetch('/data/slang.json', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (d) {
+  // The slang data is for signed-in visitors. A 401 means logged out: show the friendly card, not an error.
+  function showGate() {
+    ['sl-region', 'sl-genre'].forEach(function (id) { var n = $(id); if (n && n.closest) { var box = n.closest('.sl-filters'); if (box) box.hidden = true; } });
+    $('sl-count').textContent = '';
+    $('sl-list').innerHTML = '';
+    var today = $('sl-today');
+    today.innerHTML = '<div class="sl-gate" role="region" aria-labelledby="sl-gate-title">' +
+      '<h2 class="sl-gate-title" id="sl-gate-title">Log in to see the slang encyclopedia</h2>' +
+      '<p class="sl-gate-line">Free account. All free, all ways.</p>' +
+      '<p class="sl-gate-actions"><a class="btn btn-purple" href="/login">Log in</a> <a class="btn btn-ghost" href="/signup">Create free account</a></p>' +
+      '</div>';
+  }
+  fetch('/data/slang.json', { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) {
+    if (r.status === 401 || r.status === 403) { showGate(); return null; }
+    return r.json();
+  }).then(function (d) {
+    if (!d) return;
     rows = (d && Array.isArray(d.entries) ? d.entries : []).filter(function (r) { return r && r.word && r.meaning; });
     paint();
   }).catch(function () { $('sl-today').innerHTML = '<p>Slang did not load. Try again in a moment.</p>'; });
