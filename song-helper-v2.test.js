@@ -440,7 +440,7 @@ function runSlang() {
   assert.ok(/urbandictionary|greenline/i.test(slang.tooltip(toronto[0])));
   const hidden = slang.suggest(null, 'national/online', { profanity: false });
   assert.ok(!hidden.some(function (row) { return row.profanity; }));
-  const csv = fs.readFileSync(path.join(__dirname, 'data', 'slang-log.csv'), 'utf8');
+  const csv = fs.readFileSync(path.join(__dirname, 'internal', 'slang', 'slang-log.csv'), 'utf8');
   const imported = importer.importCsv(csv);
   assert.strictEqual(imported.length, rows.length);
   assert.strictEqual(reddit.notConfigured().configured, false);
