@@ -608,3 +608,11 @@ body.song-lab-notebook.on-home #screen-home { display: block; }
 .report .ln .dots { display: inline-flex; gap: 3px; }
 .report .ln .dot { width: 8px; height: 8px; }
 .report .ln em { font-style: normal; font-family: var(--sans); font-size: 11px; color: #8a8494; width: 64px; }
+
+/* About Song Lab block: answer-first text and quick answers for search and AI readers (added Dec 1, 2026). */
+body.song-lab-notebook .lab-about { max-width: 64rem; margin: 28px auto 0; padding: 18px 12px 28px; border-top: 1px dashed rgba(255,255,255,.2); }
+body.song-lab-notebook .lab-about h2 { font-family: var(--font-label, var(--sans)); font-size: 18px; letter-spacing: .04em; margin: 0 0 10px; color: var(--paper); }
+body.song-lab-notebook .lab-about .seo-answer { color: var(--paper); font-size: 18px; }
+body.song-lab-notebook .lab-about .seo-faq-item { margin: 0 0 10px; font-size: 17px; line-height: 1.5; color: oklch(0.965 0.028 92 / 0.88); }
+body.song-lab-notebook .lab-about .seo-more { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+body.song-lab-notebook .lab-about .seo-more a { min-height: 44px; display: inline-flex; align-items: center; color: var(--paper); text-decoration: underline; }
