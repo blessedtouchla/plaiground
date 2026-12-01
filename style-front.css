@@ -98,3 +98,28 @@
 @media (min-width: 720px) {
   .tool-main { padding-left: 24px; padding-right: 24px; }
 }
+
+/* SEO help section under the Style and Prompt generators */
+.tool-more {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+  line-height: 1.6;
+}
+.tool-more h2 {
+  font-size: 1.15rem;
+  margin: 20px 0 10px;
+}
+.tool-more ol {
+  padding-left: 1.2em;
+  margin: 0 0 12px;
+}
+.tool-more li {
+  margin-bottom: 6px;
+}
+.tool-more p {
+  margin: 0 0 12px;
+}
+.tool-more { color: #C8C8D0; }
+.tool-more h2,
+.tool-more strong { color: #FFFFFF; }

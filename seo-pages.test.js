@@ -143,10 +143,18 @@ assert.strictEqual(new Set(locs).size, locs.length, 'sitemap locs are unique');
   'https://www.wannaplai.com/blog/song-royalties-explained',
   'https://www.wannaplai.com/blog/epk-examples',
   'https://www.wannaplai.com/blog/how-to-label-ai-music',
-  'https://www.wannaplai.com/battle',
   'https://www.wannaplai.com/destination'
 ].forEach(function (loc) {
   assert.ok(locs.includes(loc), 'sitemap missing ' + loc);
+});
+
+// Redirected or duplicate URLs must stay out of the sitemap (Search Console: "Google chose different canonical than user").
+[
+  'https://www.wannaplai.com/battle',
+  'https://www.wannaplai.com/epk',
+  'https://www.wannaplai.com/cover-art'
+].forEach(function (loc) {
+  assert.ok(!locs.includes(loc), 'sitemap must not list redirected URL ' + loc);
 });
 
 [
