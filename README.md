@@ -33,7 +33,7 @@ Do this once:
 4. Optional: `SONG_HELPER_DAILY_LIMIT` (default `40`). One bucket per signed-in user when the session cookie verifies, otherwise per IP. `SONG_HELPER_DISABLED=1` is the kill switch. The pages still open and say the switch is on. Admin shows the same instruction. It does not flip the switch.
 5. Optional, later: `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` for a Reddit script app (client credentials). `POST /api/slang/refresh` then returns candidate words from r/slang, r/SlangOfTheDay, r/Chiraqology, and `REDDIT_CITY_SUBS` (comma-separated, optional). Optional `REDDIT_USER_AGENT`. With no Reddit keys the route says Reddit is not configured. Candidates are not written into the slang list.
 6. Daily Spark has four tabs. Trending reads Google Trends and Apple Music most played each day, plus YouTube music when `YOUTUBE_API_KEY` is set. News reads Google News top stories, then NPR if that feed is empty. Optional `SPARK_FEEDS` adds extra https RSS URLs to Trending (up to 4). Tragedies and NSFW titles are dropped. Live tabs show the date. If a live tab cannot load, it says that tab is refreshing and does not invent topics. Causes and Mindset are separate writing prompts.
-7. To refresh the slang list from a CSV: `node scripts/import-slang.js path/to/slang-log.csv`. That rewrites `data/slang.json`. Commit the JSON when you want the site to use it.
+7. To refresh the slang list from a CSV: `node scripts/import-slang.js path/to/slang-log.csv`. That rewrites `internal/slang/slang.json` (raw, kept out of the deploy by .vercelignore) and `internal/slang/slang-public.json` (curated fields, served to signed-in users only). Commit both JSON files when you want the site to use it.
 
 Names, exactly:
 
