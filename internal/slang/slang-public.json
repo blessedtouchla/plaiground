@@ -1,0 +1,983 @@
+{
+  "count": 59,
+  "entries": [
+    {
+      "word": "fries",
+      "meaning": "Wrap it up / get to the point; short for 'just put the fries in the bag'",
+      "example": "Bro been talking ten minutes, fries.",
+      "region_tag": "national/online",
+      "region_detail": "Gen Alpha usage; origin a 2022 Facebook meme",
+      "genre": [],
+      "sources": [
+        "https://www.usatoday.com/story/life/health-wellness/2026/09/30/gen-alpha-slang-words-explained-huzz-unc-fries-and-larping/91989583007/"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "quiet on the creek",
+      "meaning": "Keep it to yourself / lay low; also 'calm down, stop being loud'",
+      "example": "I got a new situationship but I'm quiet on the creek about it.",
+      "region_tag": "South Florida",
+      "region_detail": "Miami (from Saucy Santana, Love & Hip Hop: Miami); spread to Chicago per r/Chiraqology thread",
+      "genre": [],
+      "sources": [
+        "https://www.vice.com/en/article/the-7-gen-alpha-slang-terms-adults-are-googling-most-in-2026/",
+        "https://www.urbandictionary.com/define.php?term=Quiet%20on%20the%20Creek&defid=18718523"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "fairs",
+      "meaning": "Fair enough; accepting someone's point, often with the 👌 hand",
+      "example": "You can't come 'cause you broke? Fairs.",
+      "region_tag": "UK/London",
+      "region_detail": "UK slang origin (KYM region: United Kingdom); went viral in US mid-2026",
+      "genre": [],
+      "sources": [
+        "https://knowyourmeme.com/memes/fairs",
+        "https://www.usatoday.com/story/life/health-wellness/2026/09/30/gen-alpha-slang-words-explained-huzz-unc-fries-and-larping/91989583007/"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "polyester",
+      "meaning": "Cheap, fake, low-quality thing that tries to look high-end",
+      "example": "That chain is polyester, he got it off a cart.",
+      "region_tag": "national/online",
+      "region_detail": "TikTok, from backlash to 'Polyester Edits'",
+      "genre": [],
+      "sources": [
+        "https://knowyourmeme.com/memes/polyester-slang",
+        "https://www.urbandictionary.com/define.php?term=Polyester&defid=18735805"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "slop grenade",
+      "meaning": "A big AI-generated doc, deck, or code someone dumps on you to deal with",
+      "example": "He dropped a 40-page slop grenade in the group chat and dipped.",
+      "region_tag": "national/online",
+      "region_detail": "Office/tech talk",
+      "genre": [],
+      "sources": [
+        "https://www.urbandictionary.com/define.php?term=Slop%20Grenade&defid=18744416"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "relax, pal",
+      "meaning": "Smug brush-off when someone asks you a hard question",
+      "example": "Ask him where the money went and he hit you with 'relax, pal.'",
+      "region_tag": "Midwest",
+      "region_detail": "Madison, WI (UW-Madison student on WISN 12 News clip); not one of our city buckets",
+      "genre": [],
+      "sources": [
+        "https://knowyourmeme.com/memes/relax-pal"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "crodie",
+      "meaning": "Close friend; same as brodie",
+      "example": "Yeah crodie, let's run that game tonight.",
+      "region_tag": "Toronto",
+      "region_detail": "Toronto; UD credits Rexdale",
+      "genre": [],
+      "sources": [
+        "https://thegreenline.to/stories/2026-toronto-slang/",
+        "https://www.urbandictionary.com/define.php?term=Crodie&defid=18429072"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "run that",
+      "meaning": "Let's do it / go ahead with it",
+      "example": "Food spot after the game? Run that.",
+      "region_tag": "Toronto",
+      "region_detail": "Toronto (The Green Line says it's not Toronto-only but is common there)",
+      "genre": [],
+      "sources": [
+        "https://thegreenline.to/stories/2026-toronto-slang/"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "croski",
+      "meaning": "Trusted close friend; a 'broski'",
+      "example": "Me and my croski been tight since Year 7.",
+      "region_tag": "UK/London",
+      "region_detail": "Wiktionary tags Multicultural London English; UD says Toronto",
+      "genre": [],
+      "sources": [
+        "https://en.wiktionary.org/wiki/croski",
+        "https://www.urbandictionary.com/define.php?term=croski&defid=18445427"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "dat bih gah",
+      "meaning": "'That thing is good' ('gas' = good), said like the viral kid",
+      "example": "Tried that new wing spot. Dat bih gah.",
+      "region_tag": "national/online",
+      "region_detail": "Viral TikTok/X video, late May 2026; KYM region United States",
+      "genre": [],
+      "sources": [
+        "https://knowyourmeme.com/memes/dat-bih-gah",
+        "https://www.urbandictionary.com/define.php?term=Dat%20bih%20gah&defid=18709315"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": true
+    },
+    {
+      "word": "larping",
+      "meaning": "Pretending / posing / being inauthentic (figurative extension of live-action role-play)",
+      "example": "He's not a finance guy, he's just larping LinkedIn with a rented suit.",
+      "region_tag": "national/online",
+      "region_detail": "Online youth / Gen Alpha–Z comment culture",
+      "genre": [],
+      "sources": [
+        "https://www.usatoday.com/story/life/health-wellness/2026/09/30/gen-alpha-slang-words-explained-huzz-unc-fries-and-larping/91989583007/",
+        "https://www.merriam-webster.com/slang/larp"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "scuba",
+      "meaning": "Nose-pinch + hand-wave dance/reaction for something foul, or as a celebration dance; tied to Scuba Juke (It Stank)",
+      "example": "He walked in smelling like smoke and the whole group hit the scuba.",
+      "region_tag": "Midwest",
+      "region_detail": "Chicago origin (Desean Hawk Logan-Russell / h5wk); national via TikTok/NFL; some early clips tagged #dmvtiktok",
+      "genre": [],
+      "sources": [
+        "https://knowyourmeme.com/memes/scuba-dance",
+        "https://www.vice.com/en/article/the-7-gen-alpha-slang-terms-adults-are-googling-most-in-2026/"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "that's so AI",
+      "meaning": "Put-down for something that feels fake cheap copied exaggerated or hard to believe (not literally AI-made)",
+      "example": "That bootleg phone case? That's so AI.",
+      "region_tag": "UK/London",
+      "region_detail": "UK parent/kids reporting (MadeForMums); anecdotal",
+      "genre": [],
+      "sources": [
+        "https://www.madeformums.com/news/family-news/thats-so-ai-the-new-gen-alpha-slang-term-you-need-to-know/"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "choppelganger",
+      "meaning": "Someone who looks like you (or a known person) but worse / 'chopped' (uglier off-brand lookalike); chopped + doppelganger",
+      "example": "That's not him, that's his choppelganger from the food court.",
+      "region_tag": "national/online",
+      "region_detail": "US internet (X → TikTok)",
+      "genre": [],
+      "sources": [
+        "https://knowyourmeme.com/memes/choppelganger",
+        "https://en.wiktionary.org/wiki/choppelganger"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "aura farming",
+      "meaning": "Doing things on purpose to look cool / collect aura (often called out as try-hard)",
+      "example": "Sunglasses indoors at brunch is pure aura farming.",
+      "region_tag": "national/online",
+      "region_detail": "Anime/TikTok; Pacu Jalur boat-kid clip often cited mid-2025",
+      "genre": [],
+      "sources": [
+        "https://www.merriam-webster.com/slang/aura-farming",
+        "https://www.brewtifulliving.com/culture/internet-slang-dictionary-2026"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "Galantir",
+      "meaning": "A group (often women) who dig through someone's digital footprint to vet them",
+      "example": "Before the date she assembled Galantir and found his old forum posts.",
+      "region_tag": "national/online",
+      "region_detail": "Online dating / internet culture",
+      "genre": [],
+      "sources": [
+        "https://www.urbandictionary.com/define.php?term=Galantir&defid=18742500"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "chopped",
+      "meaning": "Unattractive / undesirable (people or things)",
+      "example": "That fit is chopped, change before we go out.",
+      "region_tag": "East Coast",
+      "region_detail": "MW credits AAVE; some commentators specify NYC/NJ; now national youth speech",
+      "genre": [],
+      "sources": [
+        "https://www.merriam-webster.com/slang/chopped"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "el cinco",
+      "meaning": "PlayStation 5 (Spanish 'el cinco' = the five); joke memes about robbers grabbing it",
+      "example": "They can take the TV, just don't let them leave with el cinco.",
+      "region_tag": "national/online",
+      "region_detail": "US TikTok/IG (KYM region: United States)",
+      "genre": [],
+      "sources": [
+        "https://knowyourmeme.com/memes/el-cinco-the-5",
+        "https://www.urbandictionary.com/define.php?term=El%20Cinco&defid=18596948"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "Claudish",
+      "meaning": "Dense compressed technical English associated with Claude / coding agents (gated on, load-bearing, blast radius)",
+      "example": "His Slack update was so Claudish nobody outside eng could parse it.",
+      "region_tag": "national/online",
+      "region_detail": "Tech / AI-agent users",
+      "genre": [],
+      "sources": [
+        "https://uwaterloo.ca/news/media/q-and-experts-what-claudish",
+        "https://www.youtube.com/shorts/TmFBva2fDfQ"
+      ],
+      "logged_on": "2026-10-02",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "hyphy",
+      "meaning": "Hyperactive, rowdy, hype; also the Bay Area party rap sound and culture",
+      "define": "Bay word for going wild with energy. Also the name of the Oakland party rap sound.",
+      "example": "DJ dropped that slap and the whole room got hyphy.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hyphy"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "go dumb",
+      "meaning": "Dance or act wild with zero chill, a hyphy move",
+      "define": "Let loose all the way. Wild dancing, no chill, pure hyphy.",
+      "example": "Beat hit and we all went dumb in the parking lot.",
+      "variants": [
+        "going dumb",
+        "gone dumb",
+        "went dumb"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hyphy"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "hella",
+      "meaning": "Very or a lot; East Bay intensifier, in the OED since 2002",
+      "define": "Means very or a lot. Born in the East Bay, now everywhere.",
+      "example": "That show was hella packed.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hella"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "thizz",
+      "meaning": "Slang for ecstasy (MDMA); popularized by Mac Dre and his Thizz label",
+      "define": "Bay slang for ecstasy. Drug reference, adults only.",
+      "example": "He talking about thizz again, keep it off the radio cut.",
+      "variants": [
+        "thizzin",
+        "thizzin'"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://www.npr.org/sections/therecord/2013/09/09/220682752/federal-drug-case-ensnares-the-home-of-hyphy",
+        "https://eastbayexpress.com/hyphy-vs-thizzin-1/"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": true,
+      "profanity": false
+    },
+    {
+      "word": "thizz face",
+      "meaning": "Scrunched face you make when the music is so nasty it hits",
+      "define": "The squint you make when a beat is too nasty. The face says it slaps.",
+      "example": "Bass dropped and she hit the thizz face.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://www.npr.org/sections/therecord/2013/09/09/220682752/federal-drug-case-ensnares-the-home-of-hyphy"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": true,
+      "profanity": false
+    },
+    {
+      "word": "turf",
+      "meaning": "Turf dancing (turfin), an Oakland street dance; Taking Up Room on the Floor",
+      "define": "Oakland street dance with glides, waves and flexes. Short for Taking Up Room on the Floor.",
+      "example": "They was turfin on the BART platform.",
+      "variants": [
+        "turfin",
+        "turfing"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Turfing"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "yadadamean",
+      "meaning": "Short for 'you know what I mean?' Tag it on the end to land a point.",
+      "define": "Short for 'you know what I mean?' Tag it on the end to land a point.",
+      "example": "Bay don't play, yadadamean.",
+      "variants": [
+        "yadadimean",
+        "ya dig"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "slaps",
+      "meaning": "When a song goes hard. If it slaps, it bangs in the whip.",
+      "define": "When a song goes hard. If it slaps, it bangs in the whip.",
+      "example": "This beat slaps, run it back.",
+      "variants": [
+        "slap",
+        "slappin"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "mob",
+      "meaning": "Roll deep with your people, or move with Bay energy.",
+      "define": "Roll deep with your people, or move with Bay energy.",
+      "example": "We mobbin to the show tonight.",
+      "variants": [
+        "mobbin",
+        "mobbing"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "fa sho",
+      "meaning": "For sure. Yes, no doubt.",
+      "define": "For sure. Yes, no doubt.",
+      "example": "You coming through? Fa sho.",
+      "variants": [
+        "fo sho",
+        "fo' sho"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "bootsy",
+      "meaning": "Lame, corny, or wack.",
+      "define": "Lame, corny, or wack.",
+      "example": "That knockoff fit is bootsy.",
+      "variants": [
+        "boosty"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "yee",
+      "meaning": "A hype yell. Shout it when the energy is right.",
+      "define": "A hype yell. Shout it when the energy is right.",
+      "example": "Bass dropped and the whole crowd said yee.",
+      "variants": [
+        "yeee",
+        "yeeee"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "the Town",
+      "meaning": "Oakland. Locals call it the Town.",
+      "define": "Oakland. Locals call it the Town.",
+      "example": "Born and raised in the Town.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "the Yay",
+      "meaning": "The Bay Area. Also said Yay Area.",
+      "define": "The Bay Area. Also said Yay Area.",
+      "example": "Shout out to the Yay.",
+      "variants": [
+        "Yay Area",
+        "the Yay Area"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "scraper",
+      "meaning": "An older Buick or Oldsmobile, lifted with big rims and loud paint. Oakland car culture.",
+      "define": "An older Buick or Oldsmobile, lifted with big rims and loud paint. Oakland car culture.",
+      "example": "Candy paint scraper sitting on 24s.",
+      "variants": [
+        "scrapers",
+        "skraper",
+        "skrapers"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "sideshow",
+      "meaning": "A street car gathering with donuts and a crowd. Bay culture, also risky and often illegal.",
+      "define": "A street car gathering with donuts and a crowd. Bay culture, also risky and often illegal.",
+      "example": "Whole block pulled up to the sideshow.",
+      "variants": [
+        "sideshows"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sideshow_(automobile_exhibition)"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "hecka",
+      "meaning": "Clean version of hella. Means very or a lot.",
+      "define": "Clean version of hella. Means very or a lot.",
+      "example": "It's hecka cold by the water.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "grimy",
+      "meaning": "Shady or dirty, someone who does you wrong.",
+      "define": "Shady or dirty, someone who does you wrong.",
+      "example": "He grimy, don't trust him with the aux.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "gas",
+      "meaning": "Something really good. That's gas means it's fire.",
+      "define": "Something really good. That's gas means it's fire.",
+      "example": "New tape is gas.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "player",
+      "meaning": "Someone smooth with style, or a friendly greeting.",
+      "define": "Someone smooth with style, or a friendly greeting.",
+      "example": "What it do, player?",
+      "variants": [
+        "playa"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "figgas",
+      "meaning": "Money, big numbers. Old school E-40 era talk.",
+      "define": "Money, big numbers. Old school E-40 era talk.",
+      "example": "Stacking figgas on the grind.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "fetti",
+      "meaning": "Money. Short for fettuccine, Bay rap classic.",
+      "define": "Money. Short for fettuccine, Bay rap classic.",
+      "example": "Gotta get that fetti first.",
+      "variants": [
+        "feddy",
+        "feddi"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "scrilla",
+      "meaning": "Money. Classic Bay rap word.",
+      "define": "Money. Classic Bay rap word.",
+      "example": "Chasing scrilla since the ninth grade.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "broccoli",
+      "meaning": "Money, green like cash. E-40 era slang.",
+      "define": "Money, green like cash. E-40 era slang.",
+      "example": "Long broccoli in the pocket.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "gouda",
+      "meaning": "Money. The cheese, the bread.",
+      "define": "Money. The cheese, the bread.",
+      "example": "Got the gouda, now we eating.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "cutty",
+      "meaning": "Your close homie or partner.",
+      "define": "Your close homie or partner.",
+      "example": "That's my cutty from the block.",
+      "variants": [
+        "cuddy"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "potna",
+      "meaning": "Partner or close friend.",
+      "define": "Partner or close friend.",
+      "example": "Me and my potna built this from nothing.",
+      "variants": [
+        "partna"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "tycoon",
+      "meaning": "Big boss with a come-up. Building money and a name.",
+      "define": "Big boss with a come-up. Building money and a name.",
+      "example": "Started small, now a Bay tycoon.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "stunna",
+      "meaning": "A show-off with style. Also big stunna shades.",
+      "define": "A show-off with style. Also big stunna shades.",
+      "example": "Stunna shades on at night.",
+      "variants": [
+        "stunner",
+        "stunnas"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "bammer",
+      "meaning": "Low quality, wack. Started as cheap weed, now anything weak.",
+      "define": "Low quality, wack. Started as cheap weed, now anything weak.",
+      "example": "That party was bammer.",
+      "variants": [
+        "bammy"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": true,
+      "profanity": false
+    },
+    {
+      "word": "slizzard",
+      "meaning": "Drunk or wasted. E-40 slang. Adults only.",
+      "define": "Drunk or wasted. E-40 slang. Adults only.",
+      "example": "He got slizzard at the function.",
+      "variants": [
+        "slizzered"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": true,
+      "profanity": false
+    },
+    {
+      "word": "pushin",
+      "meaning": "Driving, or rolling up on a spot.",
+      "define": "Driving, or rolling up on a spot.",
+      "example": "Pushin down the 880 with the windows down.",
+      "variants": [
+        "pushing"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "tighten up",
+      "meaning": "Get it together, fix up, step your game up.",
+      "define": "Get it together, fix up, step your game up.",
+      "example": "You missed the beat, tighten up.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "sick wit it",
+      "meaning": "Crazy good or all in. Also E-40's label.",
+      "define": "Crazy good or all in. Also E-40's label.",
+      "example": "He sick wit it on the mic.",
+      "variants": [
+        "sick wid it"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sick_Wid_It_Records"
+      ],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "function",
+      "meaning": "A party or kickback.",
+      "define": "A party or kickback.",
+      "example": "Pull up to the function after.",
+      "variants": [
+        "functions"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "tweakin",
+      "meaning": "Acting crazy or out of line.",
+      "define": "Acting crazy or out of line.",
+      "example": "You tweakin if you think I'm stopping.",
+      "variants": [
+        "tweaking"
+      ],
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "dummy",
+      "meaning": "Very, extra. Dummy hard means really hard.",
+      "define": "Very, extra. Dummy hard means really hard.",
+      "example": "Track go dummy hard.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "lightweight",
+      "meaning": "Kind of, a little bit.",
+      "define": "Kind of, a little bit.",
+      "example": "I'm lightweight tired but I'm still coming.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "on one",
+      "meaning": "Acting wild or extra today.",
+      "define": "Acting wild or extra today.",
+      "example": "She on one tonight, can't stop her.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    },
+    {
+      "word": "the Bay",
+      "meaning": "The San Francisco Bay Area.",
+      "define": "The San Francisco Bay Area.",
+      "example": "Reppin the Bay wherever I go.",
+      "region_tag": "Bay Area",
+      "region_detail": "Oakland and the wider Bay Area",
+      "genre": [
+        "Hip hop"
+      ],
+      "sources": [],
+      "logged_on": "2026-10-22",
+      "explicit": false,
+      "profanity": false
+    }
+  ]
+}

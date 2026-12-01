@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Import a slang CSV into data/slang.json.
+ * Import a slang CSV into internal/slang/slang.json (raw, not deployed) and internal/slang/slang-public.json (curated fields only).
  *
  * Usage:
  *   node scripts/import-slang.js
@@ -116,9 +116,28 @@ function importCsv(csvText) {
   });
 }
 
+// Fields that may leave the building. Everything else in the raw log (notes, source_note,
+// confidence, first_seen) stays internal. Add a field here only on purpose.
+var PUBLIC_FIELDS = ['word', 'meaning', 'define', 'example', 'variants', 'region_tag', 'region_detail', 'genre', 'sources', 'logged_on', 'explicit', 'profanity'];
+
+function publicEntry(entry) {
+  var out = {};
+  PUBLIC_FIELDS.forEach(function (key) {
+    if (entry[key] !== undefined) out[key] = entry[key];
+  });
+  return out;
+}
+
+function publicPayload(entries) {
+  var rows = entries.map(publicEntry);
+  return { count: rows.length, entries: rows };
+}
+
 function main() {
-  var input = process.argv[2] || path.join(__dirname, '..', 'data', 'slang-log.csv');
-  var output = path.join(__dirname, '..', 'data', 'slang.json');
+  var dir = path.join(__dirname, '..', 'internal', 'slang');
+  var input = process.argv[2] || path.join(dir, 'slang-log.csv');
+  var output = path.join(dir, 'slang.json');
+  var publicOutput = path.join(dir, 'slang-public.json');
   var csv = fs.readFileSync(input, 'utf8');
   var entries = importCsv(csv);
   var payload = {
@@ -127,7 +146,8 @@ function main() {
     entries: entries,
   };
   fs.writeFileSync(output, JSON.stringify(payload, null, 2) + '\n');
-  console.log('Wrote ' + entries.length + ' slang rows to ' + output);
+  fs.writeFileSync(publicOutput, JSON.stringify(publicPayload(entries), null, 2) + '\n');
+  console.log('Wrote ' + entries.length + ' slang rows to ' + output + ' and the curated copy to ' + publicOutput);
 }
 
 if (require.main === module) main();
@@ -136,4 +156,7 @@ module.exports = {
   importCsv: importCsv,
   parseCsv: parseCsv,
   flagProfanity: flagProfanity,
+  publicEntry: publicEntry,
+  publicPayload: publicPayload,
+  PUBLIC_FIELDS: PUBLIC_FIELDS,
 };
