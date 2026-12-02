@@ -1,47 +1,47 @@
 {
-  "week": "November 17th, 2026",
+  "week": "December 1st, 2026",
   "official": "https://www.thesiqa.com/charts",
   "category": "TOP 20 AI R&B SONGS",
   "tracks": [
     {
       "rank": 1,
-      "title": "Love Notes",
-      "artist": "Olivia B Moore"
-    },
-    {
-      "rank": 2,
-      "title": "supposed to",
-      "artist": "Joy Rhodes"
-    },
-    {
-      "rank": 3,
       "title": "soft girl era",
       "artist": "Yunna Serene"
     },
     {
-      "rank": 4,
-      "title": "The Age of Alignment",
-      "artist": "Kisa Soul"
+      "rank": 2,
+      "title": "Love Notes",
+      "artist": "Olivia B Moore"
     },
     {
-      "rank": 5,
+      "rank": 3,
+      "title": "supposed to",
+      "artist": "Joy Rhodes"
+    },
+    {
+      "rank": 4,
       "title": "Luna",
       "artist": "Zemi"
     },
     {
-      "rank": 6,
-      "title": "i love me",
-      "artist": "Joy Rhodes"
+      "rank": 5,
+      "title": "The Age of Alignment",
+      "artist": "Kisa Soul"
     },
     {
-      "rank": 7,
+      "rank": 6,
       "title": "Woman's glow",
       "artist": "Yunna Serene"
     },
     {
+      "rank": 7,
+      "title": "i love me",
+      "artist": "Joy Rhodes"
+    },
+    {
       "rank": 8,
-      "title": "Community D*ck",
-      "artist": "Takeaslynn"
+      "title": "How Was I Supposed To Know?",
+      "artist": "Xania Monet"
     },
     {
       "rank": 9,
@@ -50,43 +50,43 @@
     },
     {
       "rank": 10,
-      "title": "How Was I Supposed To Know?",
-      "artist": "Xania Monet"
-    },
-    {
-      "rank": 11,
-      "title": "Already Her",
-      "artist": "Nova Solé"
-    },
-    {
-      "rank": 12,
-      "title": "Another Day Old",
-      "artist": "Eddie Dalton"
-    },
-    {
-      "rank": 13,
       "title": "Stuck On You",
       "artist": "Velvet Funk"
     },
     {
-      "rank": 14,
-      "title": "Unbothered Woman Energy",
-      "artist": "Honey Veil"
+      "rank": 11,
+      "title": "I Pray",
+      "artist": "Xania Monet"
     },
     {
-      "rank": 15,
+      "rank": 12,
+      "title": "Already Her",
+      "artist": "Nova Solé"
+    },
+    {
+      "rank": 13,
+      "title": "Another Day Old",
+      "artist": "Eddie Dalton"
+    },
+    {
+      "rank": 14,
       "title": "I Don't Announce It",
       "artist": "Arielle Faith"
     },
     {
-      "rank": 16,
+      "rank": 15,
       "title": "I Love Me, LOUD",
       "artist": "China Styles"
     },
     {
-      "rank": 17,
+      "rank": 16,
       "title": "Hot Like Ramen",
       "artist": "Ken Will"
+    },
+    {
+      "rank": 17,
+      "title": "Unbothered Woman Energy",
+      "artist": "Honey Veil"
     },
     {
       "rank": 18,
@@ -100,8 +100,8 @@
     },
     {
       "rank": 20,
-      "title": "I Pray",
-      "artist": "Xania Monet"
+      "title": "Running To You",
+      "artist": "Eddie Dalton"
     }
   ]
 }
