@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=20260922ar3" />
   <link rel="stylesheet" href="artist-profiles.css?v=20260929a2" />
+  <link rel="stylesheet" href="rights-info.css?v=20261202rights" />
   <link rel="stylesheet" href="persona.css?v=20261017meter" />
   <link rel="stylesheet" href="stage.css?v=20261017stage" />
   <link rel="stylesheet" href="plai-bubble.css" />
@@ -221,6 +222,55 @@
         </div>
       </section>
 
+      <section class="panel rights-info" id="rights-info" data-rights-info hidden>
+        <h2>Rights info</h2>
+        <p class="hint">You control this. Free to save. This is your record of the numbers. It is not a filing.</p>
+        <div class="rights-grid">
+          <div class="field">
+            <label for="rights-pro">PRO</label>
+            <select id="rights-pro" data-rights-pro>
+              <option value="BMI" selected>BMI</option>
+              <option value="ASCAP">ASCAP</option>
+              <option value="SESAC">SESAC</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field" data-rights-other-wrap hidden>
+            <label for="rights-pro-other">PRO name</label>
+            <input id="rights-pro-other" data-rights-pro-other maxlength="60" autocomplete="off" placeholder="PRO name" />
+          </div>
+          <div class="field">
+            <label for="rights-account">BMI writer account number</label>
+            <input id="rights-account" data-rights-account inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Digits from your BMI writer account" />
+            <p class="hint">Private. Never shown on the public profile.</p>
+          </div>
+          <div class="field">
+            <label for="rights-ipi">Writer IPI / CAE</label>
+            <input id="rights-ipi" data-rights-ipi inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="9 to 11 digits" />
+          </div>
+          <div class="field">
+            <label for="rights-publisher">Publisher name (optional)</label>
+            <input id="rights-publisher" data-rights-publisher maxlength="80" autocomplete="off" placeholder="Publisher name" />
+          </div>
+          <div class="field">
+            <label for="rights-publisher-ipi">Publisher IPI (optional)</label>
+            <input id="rights-publisher-ipi" data-rights-publisher-ipi inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Optional, 9 to 11 digits" />
+            <p class="hint">Publisher IPI stays private.</p>
+          </div>
+        </div>
+        <label class="rights-public-toggle">
+          <input type="checkbox" data-rights-ipi-public />
+          <span>Show writer IPI on the public profile</span>
+        </label>
+        <p class="hint">Off by default. Only you see the writer IPI until this is on. The account number stays private either way. Free.</p>
+        <p class="rights-actions"><button class="btn btn-purple btn-sm" type="button" data-rights-save>Save rights info</button></p>
+        <p class="hint" data-rights-status role="status" hidden></p>
+        <div class="rights-public-view" data-rights-public>
+          <p class="rights-public-kicker">On the public profile</p>
+          <div data-rights-public-body></div>
+        </div>
+      </section>
+
       <section class="panel" id="stage-board" data-stage-board hidden>
         <h2>Your stage</h2>
         <p class="hint">Songs you add here show on your EPK. Only you can see the plays.</p>
@@ -411,7 +461,10 @@
   <script src="lib/release-status.js?v=20260910r3"></script>
   <script src="lib/live-player.js"></script>
   <script src="lib/ai-disclosure.js?v=20261019aid1" defer></script>
-  <script src="artists.js?v=20261019aid1" defer></script>
+  <script src="lib/release-codes.js?v=20261202rights"></script>
+  <script src="lib/rights-info.js?v=20261202rights"></script>
+  <script src="lib/writer-ipi-client.js?v=20261202rights"></script>
+  <script src="artists.js?v=20261202rights" defer></script>
   <script src="roadmap-account.js?v=20260930r1"></script>
   <script src="artist-profiles.js?v=20261019root1"></script>
   <script src="lib/features.js?v=20261017stage"></script>

@@ -473,7 +473,17 @@ function run() {
   assert.ok(listFn.indexOf('menu.appendChild(edit)') < listFn.indexOf('menu.appendChild(del)'), 'Edit stays left of Delete in overflow');
   assert.ok(html.includes('artists.js'));
   assert.ok(html.includes('lib/artist-roster.js?v=20260915r2'), 'Your Artists shares the Submit picker roster helper');
-  assert.ok(html.includes('artists.js?v=20261019aid1'), 'Artist Profiles cache-busts after fill-guide pass');
+  assert.ok(html.includes('artists.js?v=20261202rights'), 'Artist Profiles cache-busts after rights info');
+  assert.ok(html.includes('id="rights-info"'), 'Rights info sits on the artist profile');
+  assert.ok(html.includes('BMI writer account number'));
+  assert.ok(html.includes('Show writer IPI on the public profile'));
+  assert.ok(html.includes('data-rights-ipi-public'));
+  assert.ok(html.includes('rights-info.css?v=20261202rights'));
+  assert.ok(js.includes('Assigned after delivery.'));
+  assert.ok(js.includes('data-copy-code'));
+  assert.ok(js.includes("textContent = 'Pending'") || js.includes("code || 'Pending'"));
+  assert.ok(!/\u2014/.test(js), 'artists.js has no em dashes');
+  assert.ok(!/Suno/i.test(html + js), 'no Suno in the artist profile');
   assert.ok(html.includes('This artist\'s songs'));
   assert.ok(html.includes('data-artist-song-list'));
   assert.ok(html.includes('lib/live-player.js'));
@@ -529,6 +539,7 @@ function run() {
     'auth.js',
     'battle.js',
     'community.js',
+    'contracts.js',
     'cover-art.js',
     'create-checkout-session.js',
     'me.js',

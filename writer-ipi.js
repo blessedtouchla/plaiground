@@ -44,7 +44,7 @@
     editBtn.hidden = false;
     var locked = Boolean(writer && writer.locked_at);
     badge.hidden = !locked;
-    if (writer) {
+    if (writer && writer.ipi) {
       valueEl.textContent = locked ? masked(writer.ipi) : writer.ipi;
       proEl.textContent = 'PRO: ' + W.proLabel(writer) + (locked ? '. Locked for the life of this account. Contact support to change it.' : '. Not locked yet.');
       editBtn.textContent = 'Lock it in';

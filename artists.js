@@ -317,6 +317,7 @@
     setEditingScreen(current.mode === 'edit');
     if (!artist) {
       renderSongs(null);
+      paintRights(null);
       try {
         document.dispatchEvent(new CustomEvent('plaiground-artist', { detail: { artist: null, mode: '' } }));
       } catch (err) {}
@@ -324,6 +325,7 @@
       return;
     }
     renderSongs(artist);
+    paintRights(artist);
     try {
       document.dispatchEvent(new CustomEvent('plaiground-artist', { detail: { artist: artist, mode: current.mode } }));
     } catch (err) {}
@@ -1033,7 +1035,214 @@
         }, { compact: true });
       }
       card.appendChild(player);
+      card.appendChild(renderCodes(row, stored));
       host.appendChild(card);
+    });
+  }
+
+  function renderCodes(row, stored) {
+    var wrap = document.createElement('div');
+    wrap.className = 'artist-codes';
+    wrap.setAttribute('data-release-codes', '');
+    var api = global.PlaigroundReleaseCodes;
+    var codes = api && typeof api.codesFor === 'function'
+      ? api.codesFor(row, stored)
+      : { upc: '', tracks: [{ title: '', isrc: '' }] };
+    appendCode(wrap, 'upc', 'UPC', codes.upc || '', '');
+    (codes.tracks || []).forEach(function (track) {
+      appendCode(wrap, 'isrc', 'ISRC', track && track.isrc, track && track.title);
+    });
+    return wrap;
+  }
+
+  function appendCode(host, kind, label, value, title) {
+    var code = String(value || '').trim();
+    var row = document.createElement('div');
+    row.className = 'artist-code-row' + (code ? '' : ' is-pending');
+    row.setAttribute('data-code-kind', kind);
+    row.setAttribute('data-code-state', code ? 'ready' : 'pending');
+    var name = String(title || '').trim();
+    if (name) {
+      var heading = document.createElement('p');
+      heading.className = 'artist-code-title';
+      heading.textContent = sanitizePartnerCopy(name);
+      row.appendChild(heading);
+    }
+    var lab = document.createElement('span');
+    lab.className = 'artist-code-label';
+    lab.textContent = label;
+    var val = document.createElement('span');
+    val.className = 'artist-code-value';
+    val.textContent = code || 'Pending';
+    row.appendChild(lab);
+    row.appendChild(val);
+    if (code) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'artist-code-copy';
+      btn.setAttribute('data-copy-code', code);
+      btn.setAttribute('aria-label', 'Copy ' + label);
+      btn.textContent = 'Copy';
+      row.appendChild(btn);
+    } else {
+      var wait = document.createElement('span');
+      wait.className = 'artist-code-wait';
+      wait.textContent = 'Assigned after delivery.';
+      row.appendChild(wait);
+    }
+    host.appendChild(row);
+  }
+
+  function copyText(value) {
+    var text = String(value || '');
+    if (!text) return Promise.resolve(false);
+    var clip = global.navigator && global.navigator.clipboard;
+    if (clip && typeof clip.writeText === 'function') {
+      return clip.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      if (document.body && document.body.appendChild) document.body.appendChild(area);
+      if (area.select) area.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      if (area.parentNode && area.parentNode.removeChild) area.parentNode.removeChild(area);
+      return Boolean(ok);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function onCopyCode(event) {
+    var target = event && event.target;
+    var btn = target && target.closest ? target.closest('[data-copy-code]') : null;
+    if (!btn) return;
+    var value = btn.getAttribute('data-copy-code') || '';
+    if (!value) return;
+    if (event.preventDefault) event.preventDefault();
+    copyText(value).then(function (ok) {
+      if (!ok) return;
+      btn.textContent = 'Copied';
+      global.setTimeout(function () { btn.textContent = 'Copy'; }, 1200);
+    });
+  }
+
+  function rightsField(name) {
+    return $('[data-rights-' + name + ']');
+  }
+
+  function rightsStatus(text, bad) {
+    var el = rightsField('status');
+    if (!el) return;
+    el.hidden = !text;
+    el.textContent = text || '';
+    if (el.style) el.style.color = bad ? '#FF8A8A' : '';
+  }
+
+  function currentWriter() {
+    return current.me && current.me.profile ? current.me.profile.writer : null;
+  }
+
+  function paintPublicRights(writer) {
+    var body = $('[data-rights-public-body]');
+    if (!body) return;
+    body.textContent = '';
+    var api = global.PlaigroundRightsInfo;
+    var view = api && typeof api.publicRights === 'function'
+      ? api.publicRights(writer)
+      : { pro: '', publisherName: '', writerIpi: '' };
+    function line(label, value) {
+      var p = document.createElement('p');
+      p.className = 'rights-public-line';
+      var strong = document.createElement('strong');
+      strong.textContent = label;
+      p.appendChild(strong);
+      p.appendChild(document.createTextNode(' ' + value));
+      body.appendChild(p);
+    }
+    line('PRO', view.pro || 'Not set');
+    if (view.publisherName) line('Publisher', view.publisherName);
+    line('Writer IPI', view.writerIpi || 'Private');
+    var note = document.createElement('p');
+    note.className = 'hint';
+    note.textContent = 'The BMI writer account number is not on the public profile.';
+    body.appendChild(note);
+  }
+
+  function paintRights(artist) {
+    setHidden('[data-rights-info]', !artist);
+    var root = $('[data-rights-info]');
+    if (!root || !artist) return;
+    var writer = currentWriter();
+    var locked = Boolean(writer && writer.locked_at && writer.ipi);
+    var pro = rightsField('pro');
+    if (pro) {
+      pro.value = writer && writer.pro ? writer.pro : 'BMI';
+      pro.disabled = locked;
+    }
+    var other = rightsField('pro-other');
+    if (other) {
+      other.value = writer && writer.pro_other ? writer.pro_other : '';
+      other.disabled = locked;
+    }
+    var otherWrap = rightsField('other-wrap');
+    if (otherWrap) otherWrap.hidden = !pro || pro.value !== 'Other';
+    var account = rightsField('account');
+    if (account) account.value = writer && writer.bmi_account ? writer.bmi_account : '';
+    var ipi = rightsField('ipi');
+    if (ipi) {
+      ipi.value = writer && writer.ipi ? writer.ipi : '';
+      ipi.readOnly = locked;
+    }
+    var publisher = rightsField('publisher');
+    if (publisher) publisher.value = writer && writer.publisher_name ? writer.publisher_name : '';
+    var publisherIpi = rightsField('publisher-ipi');
+    if (publisherIpi) publisherIpi.value = writer && writer.publisher_ipi ? writer.publisher_ipi : '';
+    var toggle = rightsField('ipi-public');
+    if (toggle) toggle.checked = Boolean(writer && writer.ipi_public === true);
+    paintPublicRights(writer);
+  }
+
+  function saveRights() {
+    var api = global.PlaigroundRightsInfo;
+    var client = global.PlaigroundWriterIpi;
+    if (!api || !client || typeof client.saveWriter !== 'function') {
+      rightsStatus('Could not save rights info right now.', true);
+      return;
+    }
+    var pro = rightsField('pro');
+    var checked = api.validate({
+      pro: pro ? pro.value : 'BMI',
+      pro_other: rightsField('pro-other') ? rightsField('pro-other').value : '',
+      ipi: rightsField('ipi') ? rightsField('ipi').value : '',
+      bmi_account: rightsField('account') ? rightsField('account').value : '',
+      publisher_name: rightsField('publisher') ? rightsField('publisher').value : '',
+      publisher_ipi: rightsField('publisher-ipi') ? rightsField('publisher-ipi').value : '',
+      ipi_public: Boolean(rightsField('ipi-public') && rightsField('ipi-public').checked),
+    });
+    if (checked.error) {
+      rightsStatus(checked.error, true);
+      return;
+    }
+    var saveBtn = rightsField('save');
+    if (saveBtn) saveBtn.disabled = true;
+    rightsStatus('Saving...');
+    client.saveWriter(null, checked.writer).then(function (result) {
+      if (saveBtn) saveBtn.disabled = false;
+      if (!result || !result.ok) {
+        rightsStatus((result && result.error) || 'Could not save rights info right now.', true);
+        return;
+      }
+      if (!current.me) current.me = { profile: {} };
+      if (!current.me.profile) current.me.profile = {};
+      current.me.profile.writer = result.writer;
+      paintRights(current.selected);
+      rightsStatus('Saved. Free to keep on your profile.');
     });
   }
 
@@ -1598,6 +1807,17 @@
     }
     } catch (err) { /* Add artist stays bound at document level; still load the roster. */ }
 
+    var songHost = $('[data-artist-song-list]');
+    if (songHost && songHost.addEventListener) songHost.addEventListener('click', onCopyCode);
+    var rightsSave = rightsField('save');
+    if (rightsSave && rightsSave.addEventListener) rightsSave.addEventListener('click', saveRights);
+    var rightsPro = rightsField('pro');
+    if (rightsPro && rightsPro.addEventListener) {
+      rightsPro.addEventListener('change', function () {
+        var wrap = rightsField('other-wrap');
+        if (wrap) wrap.hidden = rightsPro.value !== 'Other';
+      });
+    }
     seedImportRows();
     Promise.all([
       loadMe(),
