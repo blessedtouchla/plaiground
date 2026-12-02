@@ -637,17 +637,33 @@
 
       render();
       refreshIncomplete();
-      // Writer 1 (you): fill the locked IPI and Name for payouts from Settings.
+      // Writer 1: prefill PRO and IPI from Rights info. A locked IPI still wins.
+      // The BMI writer account number stays off this sheet.
       fetch('/api/me/ipi', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           var w = data && data.writer;
-          if (!w || !w.locked_at || !writers[0]) return;
+          if (!w || !writers[0]) return;
           readAll();
-          writers[0].ipi = w.ipi;
-          writers[0].pro = w.pro === 'Other' ? 'Other' : w.pro;
-          writers[0].ipi_locked = true;
-          render();
+          var nextIpi = String(w.ipi || '').replace(/\D/g, '');
+          var nextPro = w.pro === 'Other' ? 'Other' : (w.pro || '');
+          if (w.locked_at && nextIpi) {
+            writers[0].ipi = nextIpi;
+            if (nextPro) writers[0].pro = nextPro;
+            writers[0].ipi_locked = true;
+            render();
+            return;
+          }
+          var changed = false;
+          if (!String(writers[0].ipi || '').replace(/\D/g, '') && /^\d{6,15}$/.test(nextIpi)) {
+            writers[0].ipi = nextIpi;
+            changed = true;
+          }
+          if (!String(writers[0].pro || '').trim() && nextPro) {
+            writers[0].pro = nextPro;
+            changed = true;
+          }
+          if (changed) render();
         })
         .catch(function () {});
       fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
