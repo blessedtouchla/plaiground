@@ -141,6 +141,34 @@ body.song-helper-page .plai-bubble {
   margin-bottom: 12px;
 }
 
+.sh-cumbia-beats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.sh-cumbia-beat {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.sh-cumbia-beat.is-accent {
+  border-color: #F5C542;
+  color: #F5C542;
+}
+
+.sh-cumbia-beat.is-now {
+  background: #7D3CFF;
+  border-color: #7D3CFF;
+  color: #fff;
+}
+
 .sh-chip {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.16);

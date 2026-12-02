@@ -1199,11 +1199,11 @@ function runReggae() {
   assert.ok(/California \(Cali\), featured/.test(prompt));
   assert.ok(!/Suno|ToneGrid/i.test(prompt));
   const html = read('song-helper.html');
-  assert.ok(html.includes('Write, Reggae, Funny'));
-  assert.ok(html.includes('lib/song-modes.js?v=20261117hook'));
+  assert.ok(html.includes('Write, Reggae, Cumbia, Funny'));
+  assert.ok(html.includes('lib/song-modes.js?v=20261202cumbia'));
   assert.ok(html.includes('lib/hook-warmup.js?v=20261121warm'));
-  assert.ok(html.includes('song-helper-v2.js?v=20261121warm'));
-  assert.ok(html.includes('song-helper.css?v=20261120flow'));
+  assert.ok(html.includes('song-helper-v2.js?v=20261202cumbia'));
+  assert.ok(html.includes('song-helper.css?v=20261202cumbia'));
   assert.ok(html.includes('lib/song-pass.js?v=20261015answers'));
   assert.ok(read('song-helper-v2.js').includes('Say what happened before you name the song.'));
   assert.ok(read('song-helper-v2.js').includes('mountAnswerList'));
@@ -1264,6 +1264,102 @@ function runReggae() {
   assert.deepStrictEqual(modes.feelingList(['nope', 'joy', 'pride', 'guilt']), ['joy', 'pride']);
 }
 
+function runCumbia() {
+  const ids = modes.MODES.map(function (mode) { return mode.id; });
+  assert.strictEqual(ids[ids.indexOf('reggae') + 1], 'cumbia', 'Cumbia sits next to Reggae');
+  const cumbia = modes.modeById('cumbia');
+  assert.strictEqual(cumbia.label, 'Cumbia');
+  assert.strictEqual(cumbia.lane, 'create');
+  assert.ok(!cumbia.transform);
+  const stopIds = modes.CUMBIA_STOPS.map(function (row) { return row.id; });
+  assert.deepStrictEqual(stopIds, ['hook', 'verse-1', 'sleep', 'verse-2', 'bridge', 'done']);
+  assert.strictEqual(modes.cumbiaStop('hook').label, 'Hook');
+  assert.ok(/Clap on 2 and 4/.test(modes.cumbiaStop('hook').prompt));
+  assert.ok(/accent on 2 and 4/.test(modes.cumbiaStop('hook').prompt));
+  assert.strictEqual(modes.cumbiaStop('verse-1').label, 'Verse 1');
+  assert.ok(/Name the moment/.test(modes.cumbiaStop('verse-1').prompt));
+  assert.strictEqual(modes.cumbiaStop('sleep').label, 'Sleep on it');
+  assert.ok(/Idea Vault/.test(modes.cumbiaStop('sleep').prompt));
+  assert.ok(/Come back tomorrow/.test(modes.cumbiaStop('sleep').prompt));
+  assert.ok(/does not set a reminder/.test(modes.cumbiaStop('sleep').prompt));
+  assert.strictEqual(modes.cumbiaStop('bridge').optional, true);
+  assert.strictEqual(modes.cumbiaStop('done').label, 'Done');
+  const momentLabels = modes.CUMBIA_MOMENTS.map(function (row) { return row.label; });
+  assert.ok(momentLabels.indexOf('First dance') !== -1);
+  assert.ok(momentLabels.indexOf('First time you saw them') !== -1);
+  assert.strictEqual(modes.cumbiaMomentById('dance').label, 'First dance');
+  const roadCopy = modes.CUMBIA_STOPS.map(function (row) {
+    return [row.label, row.prompt].join(' ');
+  }).join('\n') + '\n' + momentLabels.join('\n') + '\n' + modes.CUMBIA_RESPECT + '\n' + cumbia.blurb;
+  assert.ok(!/—|–/.test(roadCopy));
+  assert.ok(!/Suno|ToneGrid/i.test(roadCopy));
+  assert.ok(/You and Plai/.test(roadCopy));
+  assert.ok(/Plai plays/.test(cumbia.blurb));
+  const bare = modes.normalizeInput({
+    mode: 'cumbia',
+    cumbiaHook: 'Stay for one more',
+    cumbiaMoment: 'First dance',
+    craft: { rabbit: true },
+  });
+  assert.strictEqual(modes.concreteError(bare), '');
+  assert.strictEqual(bare.cumbiaHook, 'Stay for one more');
+  assert.strictEqual(bare.cumbiaSlept, false);
+  const empty = modes.concreteError(modes.normalizeInput({ mode: 'cumbia', craft: { rabbit: true } }));
+  assert.ok(empty);
+  const sample = modes.buildSample(concrete({
+    mode: 'cumbia',
+    cumbiaHook: 'Stay for one more',
+    cumbiaVerse1: 'You were by the door in a white shirt',
+    cumbiaVerse2: 'The tile was still warm',
+    cumbiaMoment: 'First dance',
+    cumbiaSlept: true,
+  }));
+  assert.strictEqual(sample.ok, true);
+  const text = modes.allLines(sample.draft).map(function (row) { return row.text; }).join('\n');
+  assert.ok(text.indexOf('Stay for one more') !== -1);
+  assert.ok(text.indexOf('You were by the door in a white shirt') !== -1);
+  assert.ok(text.indexOf('The tile was still warm') !== -1);
+  const notes = sample.draft.notes.join(' ');
+  assert.ok(notes.indexOf('Moment. First dance.') !== -1);
+  assert.ok(notes.indexOf('Sleep on it.') !== -1);
+  assert.ok(notes.indexOf('beats 2 and 4') !== -1);
+  assert.ok(!/—|–/.test(notes));
+  assert.ok(!/Suno|ToneGrid/i.test(notes));
+  const prompt = modes.systemPrompt(bare);
+  assert.ok(/beats 2 and 4/.test(prompt));
+  assert.ok(/Do not put on an accent/.test(prompt));
+  assert.ok(/First dance/.test(prompt));
+  assert.ok(!/Suno|ToneGrid/i.test(prompt));
+  assert.ok(!/—|–/.test(prompt));
+  const page = read('song-helper-v2.js');
+  assert.ok(page.includes('paintCumbiaRoad'));
+  assert.ok(page.includes('Clap on 2 and 4') || page.includes('cumbiaStop'));
+  assert.ok(page.includes('Play the beat'));
+  assert.ok(page.includes('AudioContext'));
+  assert.ok(page.includes('Save to Idea Vault'));
+  assert.ok(page.includes('vault-save'));
+  assert.ok(page.includes('Come back tomorrow and write verse 2.'));
+  assert.ok(page.includes('This page does not set a reminder.') || read('lib/song-modes.js').includes('This page does not set a reminder.'));
+  assert.ok(!/Remind me/.test(page));
+  assert.ok(!/—|–/.test(page.slice(page.indexOf('function markCumbiaBeat'))));
+  assert.ok(read('song-flow-page.js').includes("id: 'cumbia'"));
+  assert.ok(read('lib/song-packs.js').includes("id: 'cumbia'"));
+  const kept = modes.draftFromModel(JSON.stringify({
+    title: 'Cumbia',
+    sections: [{ label: 'Verse 1', lines: ['A different picture'] }],
+  }), modes.normalizeInput({
+    mode: 'cumbia',
+    cumbiaHook: 'Stay for one more',
+    cumbiaVerse1: 'You were by the door in a white shirt',
+    place: 'the kitchen',
+    object: 'a napkin',
+    quote: 'stay',
+  }));
+  const keptText = modes.allLines(kept).map(function (row) { return row.text; }).join('\n');
+  assert.ok(keptText.indexOf('Stay for one more') !== -1);
+  assert.ok(keptText.indexOf('You were by the door in a white shirt') !== -1);
+}
+
 function runExperience() {
   const html = read('song-helper.html');
   const page = read('song-flow-page.js');
@@ -1302,6 +1398,7 @@ async function run() {
   await runTrendFeed();
   runPages();
   runReggae();
+  runCumbia();
   runExperience();
   console.log('song-helper-v2.test.js ok');
 }

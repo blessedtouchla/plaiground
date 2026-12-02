@@ -14,13 +14,14 @@
     { id: 'country', label: 'Country' },
     { id: 'pop', label: 'Pop' },
     { id: 'latin', label: 'Latin' },
+    { id: 'cumbia', label: 'Cumbia' },
     { id: 'rock', label: 'Rock' },
     { id: 'gospel', label: 'Gospel' },
     { id: 'lofi', label: 'Lo-fi' },
     { id: 'afrobeats', label: 'Afrobeats' },
     { id: 'indie', label: 'Indie' },
   ];
-  var PACKS = { hiphop: 1, rnb: 1, country: 1, pop: 1, latin: 1, rock: 1, gospel: 1, lofi: 1 };
+  var PACKS = { hiphop: 1, rnb: 1, country: 1, pop: 1, latin: 1, cumbia: 1, rock: 1, gospel: 1, lofi: 1 };
 
   function $(id) { return document.getElementById(id); }
 

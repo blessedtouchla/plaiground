@@ -99,6 +99,14 @@
     block: '',
     parts: { hook: '', 'verse-1': '', 'verse-2': '', bridge: '', angle: '', dub: '' },
   };
+  var cumbiaState = {
+    stop: 'hook',
+    moment: '',
+    slept: false,
+    sleepStatus: '',
+    parts: { hook: '', 'verse-1': '', 'verse-2': '', bridge: '' },
+  };
+  var cumbiaBeat = { ctx: null, timer: 0, next: 0, step: 0, playing: false, clap: null };
   var KIND_MOOD = {
     love: 'in love',
     heartbreak: 'heartbroken',
@@ -119,7 +127,8 @@
     gospel: 'Gospel',
     lofi: 'Lo-fi',
     afrobeats: 'Afrobeats',
-    indie: 'Indie'
+    indie: 'Indie',
+    cumbia: 'Cumbia'
   };
   var sectionKind = '';
   var SPARK_GROUPS = (window.SparkCore && window.SparkCore.GROUPS) || [
@@ -356,6 +365,12 @@
       riddimBridge: riddimState.parts.bridge || '',
       riddimAngle: riddimState.parts.angle || '',
       riddimDub: riddimState.parts.dub || '',
+      cumbiaHook: mode === 'cumbia' ? (cumbiaState.parts.hook || '') : '',
+      cumbiaVerse1: mode === 'cumbia' ? (cumbiaState.parts['verse-1'] || '') : '',
+      cumbiaVerse2: mode === 'cumbia' ? (cumbiaState.parts['verse-2'] || '') : '',
+      cumbiaBridge: mode === 'cumbia' ? (cumbiaState.parts.bridge || '') : '',
+      cumbiaMoment: mode === 'cumbia' ? (cumbiaState.moment || '') : '',
+      cumbiaSlept: mode === 'cumbia' && cumbiaState.slept === true,
       barStyle: fieldValue('barStyle') || 'east',
       era: fieldValue('era') || 'now',
       bars: fieldValue('bars') || '8',
@@ -558,6 +573,7 @@
           return;
         }
         if (item.id === mode) {
+          stopCumbiaBeat();
           mode = '';
           var shell = document.getElementById('sh-shell');
           if (shell) shell.classList.remove('is-v2');
@@ -584,6 +600,7 @@
   }
 
   function setMode(id) {
+    stopCumbiaBeat();
     if (id === 'battle') {
       var battleUrl = '/battle';
       if (craft.region || chosenSlang) {
@@ -609,7 +626,7 @@
     paintModes();
     paintFields();
     paintSlang();
-    goLabel = id === 'parody' ? 'Check the parody' : (id === 'cover' ? 'Show the steps' : (id === 'hook' ? 'Write the hook' : (id === 'flip' ? 'Flip the draft' : (id === 'funkify' ? 'Funkify the draft' : (id === 'reggae' ? 'Write the reggae draft' : 'Make the draft')))));
+    goLabel = id === 'parody' ? 'Check the parody' : (id === 'cover' ? 'Show the steps' : (id === 'hook' ? 'Write the hook' : (id === 'flip' ? 'Flip the draft' : (id === 'funkify' ? 'Funkify the draft' : (id === 'reggae' ? 'Write the reggae draft' : (id === 'cumbia' ? 'Write the cumbia draft' : 'Make the draft'))))));
     lyricsReady = false;
     styleShown = false;
     v2StyleOpen = false;
@@ -783,6 +800,7 @@
       });
       paintRiddimRoad(host);
     }
+    if (mode === 'cumbia') paintCumbiaRoad(host);
     if (mode === 'madlibs') addField(host, { id: 'verb', label: 'A verb', placeholder: 'wait' });
     if (mode === 'review') addField(host, { id: 'lines', label: 'Your lines', kind: 'area', placeholder: 'One line per row' });
     if (mode === 'homage' || mode === 'superhero') addField(host, { id: 'name', label: mode === 'superhero' ? 'Your name, as the hero' : 'Who the tribute is for' });
@@ -1123,6 +1141,354 @@
       if (stop.id === 'listen' && !riddimState.hummed) next.disabled = true;
       next.addEventListener('click', function () {
         setRiddimStop(modes.RIDDIM_STOPS[index + 1].id);
+      });
+      actions.appendChild(next);
+    }
+    box.appendChild(actions);
+  }
+
+  function markCumbiaBeat(step) {
+    var dots = document.querySelectorAll('.sh-cumbia-beat');
+    Array.prototype.forEach.call(dots, function (dot) {
+      dot.classList.toggle('is-now', Number(dot.getAttribute('data-beat')) === step);
+    });
+  }
+
+  function stopCumbiaBeat() {
+    if (cumbiaBeat.timer) clearInterval(cumbiaBeat.timer);
+    cumbiaBeat.timer = 0;
+    cumbiaBeat.playing = false;
+    cumbiaBeat.step = 0;
+    cumbiaBeat.clap = null;
+    if (cumbiaBeat.ctx) {
+      try { cumbiaBeat.ctx.close(); } catch (err) {}
+      cumbiaBeat.ctx = null;
+    }
+    markCumbiaBeat(-1);
+  }
+
+  function cumbiaClapBuffer(ctx) {
+    var length = Math.floor(ctx.sampleRate * 0.09);
+    var buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    var data = buffer.getChannelData(0);
+    var i;
+    for (i = 0; i < length; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.4);
+    }
+    return buffer;
+  }
+
+  function cumbiaClickAt(ctx, time, accent) {
+    if (accent && cumbiaBeat.clap) {
+      var noise = ctx.createBufferSource();
+      var gain = ctx.createGain();
+      noise.buffer = cumbiaBeat.clap;
+      gain.gain.setValueAtTime(0.85, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
+      noise.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(time);
+      noise.stop(time + 0.1);
+      return;
+    }
+    var osc = ctx.createOscillator();
+    var quiet = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(196, time);
+    quiet.gain.setValueAtTime(0.08, time);
+    quiet.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+    osc.connect(quiet);
+    quiet.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.06);
+  }
+
+  function startCumbiaBeat() {
+    stopCumbiaBeat();
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    var ctx;
+    try { ctx = new Ctx(); } catch (err) { return false; }
+    cumbiaBeat.ctx = ctx;
+    cumbiaBeat.clap = cumbiaClapBuffer(ctx);
+    cumbiaBeat.playing = true;
+    cumbiaBeat.step = 0;
+    cumbiaBeat.next = ctx.currentTime + 0.05;
+    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    cumbiaBeat.timer = setInterval(function () {
+      if (!cumbiaBeat.playing || !cumbiaBeat.ctx) return;
+      var now = cumbiaBeat.ctx.currentTime;
+      while (cumbiaBeat.next < now + 0.2) {
+        var step = cumbiaBeat.step;
+        var at = cumbiaBeat.next;
+        cumbiaClickAt(cumbiaBeat.ctx, at, step === 1 || step === 3);
+        (function (shown, when) {
+          var wait = Math.max(0, (when - cumbiaBeat.ctx.currentTime) * 1000);
+          setTimeout(function () {
+            if (cumbiaBeat.playing) markCumbiaBeat(shown);
+          }, wait);
+        })(step, at);
+        cumbiaBeat.step = (step + 1) % 4;
+        cumbiaBeat.next += 60 / 92;
+      }
+    }, 50);
+    return true;
+  }
+
+  function cumbiaIndex(id) {
+    var stops = (modes && modes.CUMBIA_STOPS) || [];
+    for (var i = 0; i < stops.length; i += 1) if (stops[i].id === id) return i;
+    return 0;
+  }
+
+  function setCumbiaStop(id) {
+    if (id !== 'hook') stopCumbiaBeat();
+    cumbiaState.stop = id || 'hook';
+    paintCumbiaRoad();
+  }
+
+  function cumbiaDraftBody() {
+    var lines = [];
+    if (cumbiaState.moment) lines.push('Moment: ' + cumbiaState.moment);
+    [
+      ['hook', 'Hook'],
+      ['verse-1', 'Verse 1'],
+      ['verse-2', 'Verse 2'],
+      ['bridge', 'Bridge'],
+    ].forEach(function (pair) {
+      var text = String(cumbiaState.parts[pair[0]] || '').trim();
+      if (text) lines.push(pair[1] + ': ' + text);
+    });
+    return lines.join('\n');
+  }
+
+  function saveCumbiaDraft(status) {
+    var titleEl = $('sh-working-title');
+    var title = titleEl ? String(titleEl.value || '').trim() : '';
+    if (title.length < 2) title = 'Cumbia draft';
+    var body = cumbiaDraftBody();
+    function apply(data) {
+      var message = (data && data.ok)
+        ? 'Saved to Idea Vault. Come back tomorrow and write verse 2.'
+        : ((data && data.error) || 'That draft did not save.');
+      if (data && data.status === 401) message = 'Sign in to save this draft in Idea Vault. Come back tomorrow and write verse 2.';
+      if (data && data.ok) cumbiaState.slept = true;
+      cumbiaState.sleepStatus = message;
+      if (status) status.textContent = message;
+    }
+    if (body.length < 12 || body.indexOf(' ') === -1) {
+      apply({ ok: false, error: 'Write the hook or name the moment before this can be saved.' });
+      return;
+    }
+    fetch('/api/song-helper?action=vault-save', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'vault-save', kind: 'song', title: title, body: body }),
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        data.status = res.status;
+        return data;
+      });
+    }).then(apply).catch(function () {
+      apply({ ok: false, error: 'That draft did not save.' });
+    });
+  }
+
+  function paintCumbiaRoad(host) {
+    var boxHost = host || document.getElementById('sh-v2-fields');
+    if (!boxHost || !modes || !modes.CUMBIA_STOPS) return;
+    var box = boxHost.querySelector('.sh-cumbia-road');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'sh-note-block sh-riddim-road sh-cumbia-road';
+      boxHost.appendChild(box);
+    }
+    var stop = modes.cumbiaStop(cumbiaState.stop);
+    box.textContent = '';
+    var title = document.createElement('h3');
+    title.className = 'sh-subhead';
+    title.textContent = 'Cumbia road';
+    box.appendChild(title);
+    var respect = document.createElement('p');
+    respect.className = 'sh-help';
+    respect.textContent = modes.CUMBIA_RESPECT || '';
+    box.appendChild(respect);
+    var nav = document.createElement('div');
+    nav.className = 'sh-feeling-chips';
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'Cumbia road stops');
+    modes.CUMBIA_STOPS.forEach(function (item) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      var on = item.id === stop.id;
+      button.className = 'sh-chip' + (on ? ' on' : '');
+      button.textContent = item.label;
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      button.addEventListener('click', function () {
+        var area = box.querySelector('textarea');
+        if (area) cumbiaState.parts[stop.id] = area.value;
+        setCumbiaStop(item.id);
+      });
+      nav.appendChild(button);
+    });
+    box.appendChild(nav);
+    var say = document.createElement('p');
+    say.className = 'sh-help';
+    say.textContent = 'Plai says: ' + stop.prompt;
+    box.appendChild(say);
+    if (stop.id === 'hook') {
+      var beats = document.createElement('div');
+      beats.className = 'sh-cumbia-beats';
+      beats.setAttribute('role', 'group');
+      beats.setAttribute('aria-label', 'Beats, accent on 2 and 4');
+      [1, 2, 3, 4].forEach(function (num) {
+        var dot = document.createElement('span');
+        dot.className = 'sh-cumbia-beat' + (num === 2 || num === 4 ? ' is-accent' : '');
+        dot.setAttribute('data-beat', String(num - 1));
+        dot.textContent = String(num);
+        beats.appendChild(dot);
+      });
+      box.appendChild(beats);
+      var beatHelp = document.createElement('p');
+      beatHelp.className = 'sh-help';
+      beatHelp.textContent = 'Beats 2 and 4 are the clap.';
+      box.appendChild(beatHelp);
+      var beatNote = document.createElement('p');
+      beatNote.className = 'sh-help sh-cumbia-beat-note';
+      beatNote.hidden = true;
+      var play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'btn btn-ghost btn-md';
+      play.textContent = cumbiaBeat.playing ? 'Stop the beat' : 'Play the beat';
+      play.setAttribute('aria-pressed', cumbiaBeat.playing ? 'true' : 'false');
+      play.addEventListener('click', function () {
+        if (cumbiaBeat.playing) {
+          stopCumbiaBeat();
+          play.textContent = 'Play the beat';
+          play.setAttribute('aria-pressed', 'false');
+          return;
+        }
+        if (!startCumbiaBeat()) {
+          beatNote.hidden = false;
+          beatNote.textContent = 'This browser could not play the beat. You can still type the hook.';
+          return;
+        }
+        beatNote.hidden = true;
+        beatNote.textContent = '';
+        play.textContent = 'Stop the beat';
+        play.setAttribute('aria-pressed', 'true');
+      });
+      var playRow = document.createElement('div');
+      playRow.className = 'sh-side-actions';
+      playRow.appendChild(play);
+      box.appendChild(playRow);
+      box.appendChild(beatNote);
+      if (cumbiaBeat.playing) markCumbiaBeat(cumbiaBeat.step === 0 ? 3 : cumbiaBeat.step - 1);
+    }
+    if (stop.id === 'verse-1' && modes.CUMBIA_MOMENTS) {
+      var chips = document.createElement('div');
+      chips.className = 'sh-feeling-chips';
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', 'Name the moment');
+      modes.CUMBIA_MOMENTS.forEach(function (item) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        var on = cumbiaState.moment === item.label;
+        button.className = 'sh-chip' + (on ? ' on' : '');
+        button.textContent = item.label;
+        button.setAttribute('aria-pressed', on ? 'true' : 'false');
+        button.addEventListener('click', function () {
+          var area = box.querySelector('textarea');
+          if (area) cumbiaState.parts['verse-1'] = area.value;
+          cumbiaState.moment = cumbiaState.moment === item.label ? '' : item.label;
+          paintCumbiaRoad();
+        });
+        chips.appendChild(button);
+      });
+      box.appendChild(chips);
+    }
+    if (stop.id === 'hook' || stop.id === 'verse-1' || stop.id === 'verse-2' || stop.id === 'bridge') {
+      var field = document.createElement('label');
+      field.className = 'sh-field';
+      var span = document.createElement('span');
+      span.textContent = stop.id === 'hook' ? 'Hook' : stop.label;
+      var area = document.createElement('textarea');
+      area.className = 'sh-area';
+      area.rows = 4;
+      area.value = cumbiaState.parts[stop.id] || '';
+      area.placeholder = stop.id === 'hook' ? 'Sing it, or type the hook.' : 'Your words.';
+      area.addEventListener('input', function () { cumbiaState.parts[stop.id] = area.value; });
+      field.appendChild(span);
+      field.appendChild(area);
+      box.appendChild(field);
+    }
+    if (stop.id === 'sleep') {
+      var save = document.createElement('button');
+      save.type = 'button';
+      save.className = 'btn btn-ghost btn-md';
+      save.textContent = 'Save to Idea Vault';
+      var sleepStatus = document.createElement('p');
+      sleepStatus.className = 'sh-help';
+      sleepStatus.textContent = cumbiaState.sleepStatus || '';
+      save.addEventListener('click', function () { saveCumbiaDraft(sleepStatus); });
+      var sleepActions = document.createElement('div');
+      sleepActions.className = 'sh-side-actions';
+      sleepActions.appendChild(save);
+      box.appendChild(sleepActions);
+      box.appendChild(sleepStatus);
+    }
+    if (stop.id === 'done') {
+      ['hook', 'verse-1', 'verse-2', 'bridge'].forEach(function (id) {
+        var part = modes.cumbiaStop(id);
+        var block = document.createElement('p');
+        block.className = 'sh-help';
+        var strong = document.createElement('strong');
+        strong.textContent = part.label + '. ';
+        block.appendChild(strong);
+        var written = String(cumbiaState.parts[id] || '').trim();
+        var open = id === 'bridge' ? 'Optional. You can leave this open.' : 'This part is still open.';
+        block.appendChild(document.createTextNode(written || open));
+        box.appendChild(block);
+      });
+    }
+    var index = cumbiaIndex(stop.id);
+    var actions = document.createElement('div');
+    actions.className = 'sh-side-actions';
+    function keepTyped() {
+      var typed = box.querySelector('textarea');
+      if (typed && cumbiaState.parts[stop.id] != null) cumbiaState.parts[stop.id] = typed.value;
+    }
+    if (index > 0) {
+      var back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'btn btn-ghost btn-md';
+      back.textContent = 'Back';
+      back.addEventListener('click', function () {
+        keepTyped();
+        setCumbiaStop(modes.CUMBIA_STOPS[index - 1].id);
+      });
+      actions.appendChild(back);
+    }
+    if (stop.optional) {
+      var skip = document.createElement('button');
+      skip.type = 'button';
+      skip.className = 'btn btn-ghost btn-md';
+      skip.textContent = 'Skip the bridge';
+      skip.addEventListener('click', function () {
+        cumbiaState.parts.bridge = '';
+        setCumbiaStop('done');
+      });
+      actions.appendChild(skip);
+    }
+    if (index < modes.CUMBIA_STOPS.length - 1) {
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'btn btn-purple btn-md';
+      next.textContent = 'Next';
+      next.addEventListener('click', function () {
+        keepTyped();
+        setCumbiaStop(modes.CUMBIA_STOPS[index + 1].id);
       });
       actions.appendChild(next);
     }
