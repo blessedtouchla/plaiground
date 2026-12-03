@@ -1108,6 +1108,9 @@ function runPacks() {
   assert.strictEqual(packs.coverLookFor('hiphop'), 'collage');
   assert.strictEqual(packs.matchGenre('R&B'), 'rnb');
   assert.strictEqual(packs.matchGenre('Corridos'), 'latin');
+  assert.strictEqual(packs.matchGenre('Cumbia'), 'cumbia');
+  assert.ok(packs.promptsFor('cumbia', 0).some(function (item) { return item.label === 'The first dance'; }));
+  assert.ok(packs.promptsFor('cumbia', 0).some(function (item) { return item.label === 'The first time you saw them'; }));
   assert.ok(packs.genreLabel('comedy', 'country', 'roast').length <= 40);
   assert.ok(/country comedy/i.test(packs.genreLabel('comedy', 'country', 'roast')));
 
@@ -1338,11 +1341,11 @@ function runPage() {
   assert.ok(html.indexOf('lib/song-packs.js') < html.indexOf('lib/song-helper.js'));
   assert.ok(html.includes('song-helper.js?v=20261016scene'));
   assert.ok(html.includes('lib/hook-warmup.js?v=20261121warm'));
-  assert.ok(html.includes('song-helper-v2.js?v=20261121warm'));
-  assert.ok(html.includes('lib/song-modes.js?v=20261117hook'));
+  assert.ok(html.includes('song-helper-v2.js?v=20261202cumbia'));
+  assert.ok(html.includes('lib/song-modes.js?v=20261202cumbia'));
   assert.ok(html.includes('lib/song-helper.js?v=20261010sounds'));
-  assert.ok(html.includes('song-flow-page.js?v=20261016scene'));
-  assert.ok(html.includes('song-helper.css?v=20261120flow'));
+  assert.ok(html.includes('song-flow-page.js?v=20261202cumbia'));
+  assert.ok(html.includes('song-helper.css?v=20261202cumbia'));
   assert.ok(html.includes('lib/song-flow.js?v=20261017start'));
   const pageBlock = html.slice(html.indexOf('id="sh-page"'), html.indexOf('id="sh-source"'));
   assert.ok(pageBlock.indexOf('id="sh-page-sections"') !== -1);
