@@ -502,6 +502,10 @@ function run() {
   const blogFooter = read('blog-30-day-plan.html').match(/<footer>[\s\S]*?<\/footer>/);
   assert.ok(blogFooter && /<h4>Create<\/h4>/.test(blogFooter[0]) && /<h4>Protect<\/h4>/.test(blogFooter[0]) && /<h4>Account<\/h4>/.test(blogFooter[0]), 'blog pages use the same journey footer');
   assert.ok(blogFooter && /href="\/ar\.html">A&amp;R<\/a>/.test(blogFooter[0]) && /href="\/signup\.html">Release now<\/a>/.test(blogFooter[0]) && /href="\/index\.html#pricing">Plans and Pricing<\/a>/.test(blogFooter[0]), 'blog footer links stay root-absolute on /blog paths');
+  const PLAINOW_FOOTER = '<a href="https://www.plainow.com" target="_blank" rel="noopener">PLAINOW</a>';
+  assert.ok(indexFooter && /<h4>Company<\/h4>[\s\S]*href="https:\/\/www\.plainow\.com" target="_blank" rel="noopener">PLAINOW<\/a>/.test(indexFooter[0]), 'homepage Company footer links PLAINOW once');
+  assert.strictEqual((indexFooter[0].match(/https:\/\/www\.plainow\.com/g) || []).length, 1, 'homepage footer has one PLAINOW link');
+  assert.ok(js.includes('ensurePlainowFooter') && js.includes('label: "PLAINOW"') && js.includes('rel: "noopener"'), 'shared footer builder adds PLAINOW with rel=noopener');
   assert.ok(!/submenu\.appendChild\([\s\S]{0,120}royalt/.test(js), 'plans submenu must not nest How you get paid');
   assert.ok(js.includes('setupPublicSocials'), 'site.js keeps footer socials from one shared block');
   assert.ok(js.includes('https://www.facebook.com/profile.php?id=61593116849937'), 'shared socials use the PLAIGROUND Facebook profile');
@@ -520,6 +524,14 @@ function run() {
   const TIKTOK_GLYPH = 'M14.5 3c.4 2.4 1.8 4 4.1 4.2v2.3';
   const X_GLYPH = 'M18.2 3H21l-6.5 7.4L22 21h-6.2';
   const htmlFiles = fs.readdirSync(__dirname).filter(function (name) { return name.endsWith('.html'); });
+  htmlFiles.forEach(function (file) {
+    const html = read(file);
+    const footerMatch = html.match(/<footer[\s\S]*?<\/footer>/);
+    if (!footerMatch || !/<h4>Company<\/h4>/.test(footerMatch[0])) return;
+    const company = footerMatch[0].match(/<h4>Company<\/h4>[\s\S]*?<\/div>/);
+    assert.ok(company && company[0].includes(PLAINOW_FOOTER), file + ' Company footer links PLAINOW in a new tab');
+    assert.strictEqual((footerMatch[0].match(/href="https:\/\/www\.plainow\.com"/g) || []).length, 1, file + ' footer has one PLAINOW link');
+  });
   const socialPages = htmlFiles.filter(function (file) { return read(file).includes('class="socials"'); });
   assert.ok(socialPages.length >= 20, 'every public footer copy is still scanned');
   socialPages.forEach(function (file) {
