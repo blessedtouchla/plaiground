@@ -1325,6 +1325,8 @@
       var href = footerPageHref(item.href, root);
       anchor.setAttribute("href", href);
       anchor.href = href;
+      if (item.target) anchor.setAttribute("target", item.target);
+      if (item.rel) anchor.setAttribute("rel", item.rel);
       anchor.textContent = item.label;
       node.appendChild(anchor);
     });
@@ -1427,6 +1429,30 @@
     col.appendChild(link);
   }
 
+  var PLAINOW_HREF = "https://www.plainow.com";
+
+  function ensurePlainowFooter(footer) {
+    var col = footerColumn(footer, "Company");
+    if (!col) return;
+    var links = col.querySelectorAll("a");
+    var i;
+    for (i = 0; i < links.length; i += 1) {
+      var href = links[i].getAttribute("href") || "";
+      if (href === PLAINOW_HREF || href === PLAINOW_HREF + "/") {
+        if (!links[i].getAttribute("target")) links[i].setAttribute("target", "_blank");
+        if (!links[i].getAttribute("rel")) links[i].setAttribute("rel", "noopener");
+        return;
+      }
+    }
+    var link = document.createElement("a");
+    link.setAttribute("href", PLAINOW_HREF);
+    link.href = PLAINOW_HREF;
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener");
+    link.textContent = "PLAINOW";
+    col.appendChild(link);
+  }
+
   function pointTrustHrefs() {
     ensureSiteIcons();
     if (isMarketingHome() || !document.querySelectorAll) return;
@@ -1451,6 +1477,7 @@
     ensureFooterLink(footer, "Trust", "/persona", "Artist development");
     ensureFooterLink(footer, "Company", "/about", "About us");
     ensureFooterLink(footer, "Company", "/contact", "Contact us");
+    ensurePlainowFooter(footer);
     ensureFooterLink(footer, "Legal", "/rights", "Rights Attestation");
     ensureFooterLink(footer, "Legal", "/terms", "Terms of Service");
     ensureFooterLink(footer, "Legal", "/privacy", "Privacy");
@@ -1463,10 +1490,14 @@
     if (!grid || grid.getAttribute("data-footer-journey") === "1") {
       ensureReleaseWeekLink(footer);
       ensureCreateToolFooter(footer);
+      ensurePlainowFooter(footer);
       return;
     }
     var path = String((window.location && window.location.pathname) || "");
-    if (/(^|\/)terms\.html$/.test(path)) return;
+    if (/(^|\/)terms\.html$/.test(path)) {
+      ensurePlainowFooter(footer);
+      return;
+    }
     var root = footerUsesRoot(footer);
     var trust = footerKeptColumn(grid, "Trust") || footerLinkColumn("Trust", [
       { href: "transparency.html", label: "Transparency" },
@@ -1475,7 +1506,8 @@
     var company = footerKeptColumn(grid, "Company") || footerLinkColumn("Company", [
       { href: "about.html", label: "About us" },
       { href: "blog.html", label: "Blog" },
-      { href: "contact.html", label: "Contact us" }
+      { href: "contact.html", label: "Contact us" },
+      { href: "https://www.plainow.com", label: "PLAINOW", target: "_blank", rel: "noopener" }
     ], root);
     var legal = footerKeptColumn(grid, "Legal") || footerLinkColumn("Legal", [
       { href: "terms.html", label: "Terms of Service" },
@@ -1501,6 +1533,7 @@
     grid.setAttribute("data-footer-journey", "1");
     ensureReleaseWeekLink(footer);
     ensureCreateToolFooter(footer);
+    ensurePlainowFooter(footer);
   }
 
   function ensureCreateToolFooter(footer) {
