@@ -1294,7 +1294,7 @@ function runCumbia() {
   assert.ok(!/—|–/.test(roadCopy));
   assert.ok(!/Suno|ToneGrid/i.test(roadCopy));
   assert.ok(/You and Plai/.test(roadCopy));
-  assert.ok(/Plai plays/.test(cumbia.blurb));
+  assert.ok(/Plai plais/.test(cumbia.blurb));
   const bare = modes.normalizeInput({
     mode: 'cumbia',
     cumbiaHook: 'Stay for one more',
@@ -1334,7 +1334,7 @@ function runCumbia() {
   const page = read('song-helper-v2.js');
   assert.ok(page.includes('paintCumbiaRoad'));
   assert.ok(page.includes('Clap on 2 and 4') || page.includes('cumbiaStop'));
-  assert.ok(page.includes('Play the beat'));
+  assert.ok(page.includes('Plai the beat'));
   assert.ok(page.includes('AudioContext'));
   assert.ok(page.includes('Save to Idea Vault'));
   assert.ok(page.includes('vault-save'));

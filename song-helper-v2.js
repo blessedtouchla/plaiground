@@ -1372,18 +1372,18 @@
       var play = document.createElement('button');
       play.type = 'button';
       play.className = 'btn btn-ghost btn-md';
-      play.textContent = cumbiaBeat.playing ? 'Stop the beat' : 'Play the beat';
+      play.textContent = cumbiaBeat.playing ? 'Stop the beat' : 'Plai the beat';
       play.setAttribute('aria-pressed', cumbiaBeat.playing ? 'true' : 'false');
       play.addEventListener('click', function () {
         if (cumbiaBeat.playing) {
           stopCumbiaBeat();
-          play.textContent = 'Play the beat';
+          play.textContent = 'Plai the beat';
           play.setAttribute('aria-pressed', 'false');
           return;
         }
         if (!startCumbiaBeat()) {
           beatNote.hidden = false;
-          beatNote.textContent = 'This browser could not play the beat. You can still type the hook.';
+          beatNote.textContent = 'This browser could not plai the beat. You can still type the hook.';
           return;
         }
         beatNote.hidden = true;
@@ -6051,7 +6051,7 @@
     var origin = window.location && window.location.origin ? window.location.origin : '';
     link.textContent = origin + path;
     var note = document.createElement('p');
-    note.textContent = 'It is on your stage. Share that link. A friend can play with no account.';
+    note.textContent = 'It is on your stage. Share that link. A friend can plai with no account.';
     card.appendChild(title);
     card.appendChild(link);
     card.appendChild(note);
