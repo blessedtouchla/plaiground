@@ -86,6 +86,8 @@
   var lockedHook = '';
   var storyBox = false;
   var partStop = '';
+  var recipeFocus = 'lead';
+  var recipeState = { lead: '', flavor: '', done: false, skipped: false };
   var basedOn = false;
   var basedGuideOn = false;
   var basedVibe = null;
@@ -1062,14 +1064,23 @@
       if (guide && stop.id === 'hook') {
         var hookHelp = document.createElement('p');
         hookHelp.className = 'sh-help';
-        hookHelp.textContent = guide.hookPrompt;
+        hookHelp.textContent = recipeTip('hook') || guide.hookPrompt;
         box.appendChild(hookHelp);
       }
       if (guide && (stop.id === 'verse-1' || stop.id === 'verse-2')) {
         var verseHelp = document.createElement('p');
         verseHelp.className = 'sh-help';
-        verseHelp.textContent = guide.versePrompt;
+        verseHelp.textContent = recipeTip(stop.id) || guide.versePrompt;
         box.appendChild(verseHelp);
+      }
+      if (stop.id === 'bridge') {
+        var bridgeMix = recipeTip('bridge');
+        if (bridgeMix) {
+          var bridgeHelp = document.createElement('p');
+          bridgeHelp.className = 'sh-help';
+          bridgeHelp.textContent = bridgeMix;
+          box.appendChild(bridgeHelp);
+        }
       }
       if (stop.id === 'dub' && modes.RIDDIM_DUB_IDEAS) {
         var list = document.createElement('ul');
@@ -1335,7 +1346,8 @@
     box.appendChild(nav);
     var say = document.createElement('p');
     say.className = 'sh-help';
-    say.textContent = 'Plai says: ' + stop.prompt;
+    var mixedTip = (stop.id === 'hook' || stop.id === 'verse-1' || stop.id === 'verse-2' || stop.id === 'bridge') ? recipeTip(stop.id) : '';
+    say.textContent = mixedTip || ('Plai says: ' + stop.prompt);
     box.appendChild(say);
     if (stop.id === 'hook') {
       var beats = document.createElement('div');
@@ -1360,18 +1372,18 @@
       var play = document.createElement('button');
       play.type = 'button';
       play.className = 'btn btn-ghost btn-md';
-      play.textContent = cumbiaBeat.playing ? 'Stop the beat' : 'Play the beat';
+      play.textContent = cumbiaBeat.playing ? 'Stop the beat' : 'Plai the beat';
       play.setAttribute('aria-pressed', cumbiaBeat.playing ? 'true' : 'false');
       play.addEventListener('click', function () {
         if (cumbiaBeat.playing) {
           stopCumbiaBeat();
-          play.textContent = 'Play the beat';
+          play.textContent = 'Plai the beat';
           play.setAttribute('aria-pressed', 'false');
           return;
         }
         if (!startCumbiaBeat()) {
           beatNote.hidden = false;
-          beatNote.textContent = 'This browser could not play the beat. You can still type the hook.';
+          beatNote.textContent = 'This browser could not plai the beat. You can still type the hook.';
           return;
         }
         beatNote.hidden = true;
@@ -3237,6 +3249,323 @@
     });
   }
 
+  function cleanRecipeName(value) {
+    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
+
+  function recipeRecord() {
+    return {
+      lead: recipeState.lead,
+      flavor: recipeState.flavor,
+      done: !!recipeState.done,
+      skipped: !!recipeState.skipped,
+    };
+  }
+
+  function saveRecipe() {
+    storyPatch({ recipe: recipeRecord() });
+  }
+
+  function restoreRecipe() {
+    var saved = {};
+    try {
+      var story = JSON.parse(localStorage.getItem('plaiground.songHelper.story') || '{}') || {};
+      saved = story.recipe || (story.page && story.page.recipe) || {};
+    } catch (err) { saved = {}; }
+    recipeState.lead = cleanRecipeName(saved.lead);
+    recipeState.flavor = cleanRecipeName(saved.flavor);
+    recipeState.done = !!saved.done;
+    recipeState.skipped = !!saved.skipped;
+    if (recipeState.skipped) {
+      recipeState.lead = '';
+      recipeState.flavor = '';
+    }
+  }
+
+  function recipeGenreNames() {
+    var seen = {};
+    var names = [];
+    function add(label) {
+      var name = cleanRecipeName(label);
+      var key = name.toLowerCase();
+      if (!name || seen[key]) return;
+      seen[key] = true;
+      names.push(name);
+    }
+    var packs = window.SongPacks;
+    if (packs && packs.list) {
+      packs.list().forEach(function (pack) { add(pack && pack.name); });
+    }
+    add('Reggae');
+    var design = window.StyleDesign;
+    if (design && design.GENRES) {
+      design.GENRES.forEach(function (row) { add(row && row.label); });
+    }
+    var modesApi = window.SongModes;
+    if (modesApi && modesApi.REGGAE_LANES) {
+      modesApi.REGGAE_LANES.forEach(function (row) { add(row && row.label); });
+    }
+    return names;
+  }
+
+  function recipeChipNames() {
+    var seen = {};
+    var names = [];
+    function add(label) {
+      var name = cleanRecipeName(label);
+      var key = name.toLowerCase();
+      if (!name || seen[key]) return;
+      seen[key] = true;
+      names.push(name);
+    }
+    add('Cumbia');
+    add('Trap');
+    add('Reggae');
+    var packs = window.SongPacks;
+    if (packs && packs.list) {
+      packs.list().forEach(function (pack) { add(pack && pack.name); });
+    }
+    return names;
+  }
+
+  function packForName(name) {
+    var packs = window.SongPacks;
+    if (!packs) return null;
+    var id = packs.matchGenre ? packs.matchGenre(name) : '';
+    if (id && packs.get) {
+      var hit = packs.get(id);
+      if (hit && hit.id !== 'generic') return hit;
+    }
+    var key = cleanRecipeName(name).toLowerCase();
+    var list = packs.list ? packs.list() : [];
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      if (String(list[i].name || '').toLowerCase() === key) return list[i];
+    }
+    return null;
+  }
+
+  function styleForName(name) {
+    var design = window.StyleDesign;
+    if (!design || !design.GENRES) return null;
+    var key = cleanRecipeName(name).toLowerCase();
+    var rows = design.GENRES;
+    var i;
+    for (i = 0; i < rows.length; i += 1) {
+      if (String(rows[i].label || '').toLowerCase() === key || String(rows[i].id || '').toLowerCase() === key) return rows[i];
+    }
+    return null;
+  }
+
+  function reggaeNote(name, part) {
+    var modesApi = window.SongModes;
+    if (!modesApi || !modesApi.REGGAE_LANES || !modesApi.reggaeGuide) return '';
+    var key = cleanRecipeName(name).toLowerCase();
+    var lane = '';
+    if (key === 'reggae') lane = 'roots';
+    modesApi.REGGAE_LANES.forEach(function (row) {
+      var label = String(row.label || '').toLowerCase();
+      if (row.id === key || label === key || (key && label.indexOf(key) === 0)) lane = row.id;
+    });
+    if (!lane) return '';
+    var guide = modesApi.reggaeGuide(lane);
+    if (!guide) return '';
+    if (part === 'hook') return guide.hookPrompt || '';
+    if (part === 'verse-1' || part === 'verse-2') return guide.versePrompt || '';
+    return guide.coaching || '';
+  }
+
+  function cumbiaNote(name, part) {
+    var modesApi = window.SongModes;
+    if (!modesApi || !modesApi.cumbiaStop) return '';
+    if (cleanRecipeName(name).toLowerCase().indexOf('cumbia') === -1) return '';
+    var id = part === 'verse-1' || part === 'verse-2' || part === 'bridge' || part === 'hook' ? part : 'hook';
+    var stop = modesApi.cumbiaStop(id);
+    return stop && stop.prompt ? stop.prompt : '';
+  }
+
+  function genreNote(name, part) {
+    var fromCumbia = cumbiaNote(name, part);
+    if (fromCumbia) return fromCumbia;
+    var fromReggae = reggaeNote(name, part);
+    if (fromReggae) return fromReggae;
+    var pack = packForName(name);
+    if (pack && pack.wordHelp) return pack.wordHelp;
+    var style = styleForName(name);
+    if (!style) return '';
+    return [style.sound, style.vocal].filter(Boolean).join(', ');
+  }
+
+  function recipeReady() {
+    return !!(recipeState.done && !recipeState.skipped && recipeState.lead && recipeState.flavor);
+  }
+
+  function recipeTip(part) {
+    var key = String(part || '');
+    if (key !== 'hook' && key !== 'verse-1' && key !== 'verse-2' && key !== 'bridge') return '';
+    var flow = window.SongFlow;
+    if (!recipeReady() || !flow || !flow.blendRecipeTip) return '';
+    return flow.blendRecipeTip(key, recipeState.lead, recipeState.flavor, genreNote(recipeState.lead, key), genreNote(recipeState.flavor, key));
+  }
+
+  function partKey(row) {
+    var id = String(row && row.id || '');
+    if (id === 'hook' || id === 'verse-1' || id === 'verse-2' || id === 'bridge') return id;
+    var label = String(row && row.label || '').toLowerCase();
+    if (label === 'hook') return 'hook';
+    if (label === 'verse 1') return 'verse-1';
+    if (label === 'verse 2') return 'verse-2';
+    if (label === 'bridge') return 'bridge';
+    return '';
+  }
+
+  function paintHookTip() {
+    var el = $('sh-hook-tip');
+    if (!el) return;
+    var tip = recipeTip('hook');
+    el.hidden = !tip;
+    el.textContent = tip || '';
+  }
+
+  function recipeError(message) {
+    var el = $('sh-recipe-error');
+    if (!el) return;
+    el.hidden = !message;
+    el.textContent = message || '';
+  }
+
+  function readRecipeBoxes() {
+    var lead = $('sh-recipe-lead');
+    var flavor = $('sh-recipe-flavor');
+    if (lead) recipeState.lead = cleanRecipeName(lead.value);
+    if (flavor) recipeState.flavor = cleanRecipeName(flavor.value);
+  }
+
+  function markRecipeChips() {
+    var host = $('sh-recipe-chips');
+    var lead = $('sh-recipe-lead');
+    var flavor = $('sh-recipe-flavor');
+    if (lead) lead.classList.toggle('is-active', recipeFocus !== 'flavor');
+    if (flavor) flavor.classList.toggle('is-active', recipeFocus === 'flavor');
+    if (!host) return;
+    var current = cleanRecipeName((recipeFocus === 'flavor' ? flavor : lead) && (recipeFocus === 'flavor' ? flavor.value : lead.value)).toLowerCase();
+    Array.prototype.forEach.call(host.querySelectorAll('.sh-chip'), function (button) {
+      var on = button.textContent.toLowerCase() === current && !!current;
+      button.classList.toggle('on', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function paintRecipeChrome() {
+    var host = $('sh-recipe-chips');
+    var list = $('sh-recipe-genres');
+    var lead = $('sh-recipe-lead');
+    var flavor = $('sh-recipe-flavor');
+    if (lead && document.activeElement !== lead) lead.value = recipeState.lead;
+    if (flavor && document.activeElement !== flavor) flavor.value = recipeState.flavor;
+    if (host && list && !host.getAttribute('data-ready')) {
+      host.setAttribute('data-ready', '1');
+      recipeGenreNames().forEach(function (name) {
+        var option = document.createElement('option');
+        option.value = name;
+        list.appendChild(option);
+      });
+      recipeChipNames().forEach(function (name) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sh-chip';
+        button.textContent = name;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', function () { pickRecipeGenre(name); });
+        host.appendChild(button);
+      });
+    }
+    markRecipeChips();
+  }
+
+  function pickRecipeGenre(name) {
+    var lead = $('sh-recipe-lead');
+    var flavor = $('sh-recipe-flavor');
+    var target = recipeFocus === 'flavor' ? flavor : lead;
+    if (document.activeElement === lead || document.activeElement === flavor) target = document.activeElement;
+    else if (lead && !cleanRecipeName(lead.value)) target = lead;
+    else if (flavor && !cleanRecipeName(flavor.value)) target = flavor;
+    if (!target) return;
+    target.value = name;
+    recipeFocus = target === flavor ? 'flavor' : 'lead';
+    readRecipeBoxes();
+    recipeState.done = false;
+    recipeState.skipped = false;
+    saveRecipe();
+    recipeError('');
+    markRecipeChips();
+    if (target === lead && flavor && !cleanRecipeName(flavor.value)) {
+      recipeFocus = 'flavor';
+      flavor.focus();
+      markRecipeChips();
+    }
+  }
+
+  function finishRecipe(skip) {
+    recipeError('');
+    if (skip) {
+      var leadBox = $('sh-recipe-lead');
+      var flavorBox = $('sh-recipe-flavor');
+      if (leadBox) leadBox.value = '';
+      if (flavorBox) flavorBox.value = '';
+      recipeState.lead = '';
+      recipeState.flavor = '';
+      recipeState.skipped = true;
+      recipeState.done = true;
+    } else {
+      readRecipeBoxes();
+      if (!recipeState.lead || !recipeState.flavor) {
+        recipeError('Name both sounds, or skip.');
+        return;
+      }
+      recipeState.skipped = false;
+      recipeState.done = true;
+    }
+    saveRecipe();
+    partStop = 'hook';
+    paintBranch();
+    renderSections();
+    paintHookTip();
+    var page = $('sh-page');
+    var hookPart = document.querySelector('#sh-page-sections .sh-part[data-id="hook"]');
+    var hook = $('sh-hook');
+    var target = page && !page.hidden && hookPart ? hookPart : (page && !page.hidden ? page : (hook && !hook.hidden ? hook : $('sh-recipe')));
+    if (target && target.scrollIntoView) {
+      try { target.scrollIntoView({ block: 'start', behavior: quietMotion() }); } catch (err) {}
+    } else if (target) revealStep(target.id);
+  }
+
+  function bindRecipe() {
+    var lead = $('sh-recipe-lead');
+    var flavor = $('sh-recipe-flavor');
+    var next = $('sh-recipe-next');
+    var skip = $('sh-recipe-skip');
+    function onType() {
+      readRecipeBoxes();
+      recipeState.done = false;
+      recipeState.skipped = false;
+      saveRecipe();
+      recipeError('');
+      markRecipeChips();
+    }
+    if (lead) {
+      lead.addEventListener('focus', function () { recipeFocus = 'lead'; markRecipeChips(); });
+      lead.addEventListener('input', onType);
+    }
+    if (flavor) {
+      flavor.addEventListener('focus', function () { recipeFocus = 'flavor'; markRecipeChips(); });
+      flavor.addEventListener('input', onType);
+    }
+    if (next) next.addEventListener('click', function () { finishRecipe(false); });
+    if (skip) skip.addEventListener('click', function () { finishRecipe(true); });
+    paintRecipeChrome();
+  }
+
   function paintBranch() {
     if (window.SongHelperPage && window.SongHelperPage.hasDraft && window.SongHelperPage.hasDraft() && !branch && !storyBox) {
       branch = 'scratch';
@@ -3252,8 +3581,10 @@
     var scratch = branch === 'scratch';
     var source = branch === 'source';
     var hookOn = branch === 'hook';
+    var recipePending = !recipeState.done;
     showEl('sh-idea', scratch);
-    showEl('sh-hook', hookOn && !hookLocked);
+    showEl('sh-recipe', (hookOn && !hookLocked && recipePending) || (!!storyBox && recipePending));
+    showEl('sh-hook', hookOn && !hookLocked && !recipePending);
     showEl('sh-source', source);
     var ideaReady = scratch && (ideaLane === 'ideas' || ideaLane === 'own');
     showEl('sh-feeling', ideaReady);
@@ -3293,7 +3624,8 @@
       sourceBtn.setAttribute('aria-pressed', source ? 'true' : 'false');
     }
     showEl('sh-based', basedOn);
-    showEl('sh-page', !!storyBox);
+    showEl('sh-page', !!storyBox && !recipePending);
+    paintHookTip();
     showEl('sh-have', branch === 'have');
     var basedBtn = $('sh-choice-based');
     if (basedBtn) {
@@ -3359,7 +3691,7 @@
     paintBranch();
     if (storyBox) renderSections();
     if (storyBox && !(opts && opts.keep)) {
-      var page = $('sh-page');
+      var page = recipeState.done ? $('sh-page') : $('sh-recipe');
       if (page && page.scrollIntoView) {
         try { page.scrollIntoView({ block: 'nearest' }); } catch (err) {}
       }
@@ -3491,7 +3823,7 @@
     hookLocked = false;
     branch = 'hook';
     paintBranch();
-    revealStep('sh-hook');
+    revealStep(recipeState.done ? 'sh-hook' : 'sh-recipe');
   }
 
   function bindPress(button, fn) {
@@ -3532,7 +3864,7 @@
     if (branch === next) {
       paintBranch();
       if (next === 'scratch') revealStep('sh-idea');
-      if (next === 'hook') revealStep('sh-hook');
+      if (next === 'hook') revealStep(recipeState.done ? 'sh-hook' : 'sh-recipe');
       if (wasStory) persistPage();
       snapshotFields();
       return;
@@ -3548,7 +3880,7 @@
     if (wasStory) persistPage();
     snapshotFields();
     if (next === 'scratch') revealStep('sh-idea');
-    if (next === 'hook') revealStep('sh-hook');
+    if (next === 'hook') revealStep(recipeState.done ? 'sh-hook' : 'sh-recipe');
   }
 
   function setIdeaLane(next) {
@@ -4207,7 +4539,10 @@
     var line = $('sh-meter-line');
     if (line) line.textContent = meter.line;
     var next = $('sh-meter-next');
-    if (next && guide) next.textContent = guide.line;
+    if (next && guide) {
+      var shaped = recipeTip(partKey({ label: guide.section }));
+      next.textContent = shaped || guide.line;
+    }
     var note = $('sh-meter-note');
     if (note) note.textContent = meter.note;
     var fill = $('sh-meter-fill');
@@ -4250,6 +4585,7 @@
         }),
         lyrics: !!(window.SongHelperPage && window.SongHelperPage.lyricsOpen && window.SongHelperPage.lyricsOpen()),
         open: !!storyBox,
+        recipe: recipeRecord(),
       },
     });
   }
@@ -4455,6 +4791,13 @@
       err.hidden = true;
       err.setAttribute('data-part-error', row.id);
       article.appendChild(head);
+      var partTip = recipeTip(partKey(row));
+      if (partTip) {
+        var tip = document.createElement('p');
+        tip.className = 'sh-help sh-recipe-tip';
+        tip.textContent = partTip;
+        article.appendChild(tip);
+      }
       article.appendChild(area);
       article.appendChild(count);
       article.appendChild(toggles);
@@ -4485,7 +4828,7 @@
   }
 
   var PAGE_HELP = 'Each part has its own box. Verse 1, the hook, Verse 2, and the bridge start you off. Add a verse or an outro if you need one. Nothing is filled in until you tap Use this. Extend, Shorten, and Rhymify sit beside your words. Your words stay until you tap Accept or Edit.';
-  var BASED_HELP = 'Each part has its own box. This song starts with the Hook, then Verse 1, Verse 2, and the Bridge. Done is the last step. Nothing is filled in until you tap Use this. Your words stay until you tap Accept or Edit.';
+  var BASED_HELP = 'Each part has its own box. This song starts with the recipe, then the Hook, Verse 1, Verse 2, and the Bridge. Done is the last step. Nothing is filled in until you tap Use this. Your words stay until you tap Accept or Edit.';
 
   function paintBasedPath() {
     var path = $('sh-based-path');
@@ -4586,7 +4929,7 @@
     paintBranch();
     paintHumanMeter();
     persistPage();
-    var page = $('sh-page');
+    var page = recipeState.done ? $('sh-page') : $('sh-recipe');
     if (page && page.scrollIntoView) {
       try { page.scrollIntoView({ block: 'nearest' }); } catch (err) {}
     }
@@ -5307,42 +5650,53 @@
     }
   }
 
-  var ROAD_STOPS = ['mood', 'story', 'hook', 'verse-1', 'verse-2', 'bridge', 'done'];
+  var ROAD_STOPS = ['mood', 'story', 'recipe', 'hook', 'verse-1', 'verse-2', 'bridge', 'done'];
 
   function quietMotion() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return reduce ? 'auto' : 'smooth';
   }
 
-  function avatarNode() {
+  function avatarNode(say) {
     var host = document.createElement('div');
     host.className = 'sh-x-host';
     var face = document.createElement('span');
     face.className = 'sh-x-avatar';
     face.setAttribute('aria-hidden', 'true');
-    face.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="32" r="30" fill="#7D3CFF"/><circle cx="24" cy="28" r="3.2" fill="#fff"/><circle cx="40" cy="28" r="3.2" fill="#fff"/><path d="M22 40c3 5 17 5 20 0" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    face.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="32" r="30" fill="#782FB1"/><circle cx="24" cy="28" r="3.2" fill="#fff"/><circle cx="40" cy="28" r="3.2" fill="#fff"/><path d="M22 40c3 5 17 5 20 0" fill="none" stroke="#F3CB47" stroke-width="2.4" stroke-linecap="round"/></svg>';
     var name = document.createElement('p');
     name.appendChild(document.createTextNode('Plai'));
     var line = document.createElement('span');
-    line.textContent = 'Ask it in your own words.';
+    line.textContent = say || 'Ask it in your own words.';
     name.appendChild(line);
     host.appendChild(face);
     host.appendChild(name);
     return host;
   }
 
-  function ensureHost(parent) {
-    if (!parent || parent.querySelector('.sh-x-host')) return;
-    var title = parent.querySelector('.sh-craft-title');
-    var node = avatarNode();
-    if (title && title.parentNode === parent) parent.insertBefore(node, title);
-    else parent.insertBefore(node, parent.firstChild);
+  function ensureHost(parent, say) {
+    if (!parent) return;
+    var host = parent.querySelector('.sh-x-host');
+    if (!host) {
+      var title = parent.querySelector('.sh-craft-title');
+      host = avatarNode(say);
+      if (title && title.parentNode === parent) parent.insertBefore(host, title);
+      else parent.insertBefore(host, parent.firstChild);
+    }
+    if (say) {
+      var line = host.querySelector('p span');
+      if (line) line.textContent = say;
+    }
   }
 
   function journeyStop() {
     if (document.querySelector('.is-revealed')) return 'done';
+    var recipe = $('sh-recipe');
+    if (recipe && !recipe.hidden) return 'recipe';
     var page = $('sh-page');
     if (page && !page.hidden) return partStop || 'hook';
+    var hook = $('sh-hook');
+    if (hook && !hook.hidden) return 'hook';
     var purpose = $('sh-purpose');
     if (purpose && !purpose.hidden) return 'story';
     var feeling = $('sh-feeling');
@@ -5380,6 +5734,8 @@
         ensureHost(feeling);
       }
     }
+    var recipe = $('sh-recipe');
+    if (recipe && !recipe.hidden) ensureHost(recipe, "What's your recipe?");
     if (page) {
       page.classList.toggle('is-scene', !!pageOn);
       if (pageOn) {
@@ -5695,7 +6051,7 @@
     var origin = window.location && window.location.origin ? window.location.origin : '';
     link.textContent = origin + path;
     var note = document.createElement('p');
-    note.textContent = 'It is on your stage. Share that link. A friend can play with no account.';
+    note.textContent = 'It is on your stage. Share that link. A friend can plai with no account.';
     card.appendChild(title);
     card.appendChild(link);
     card.appendChild(note);
@@ -5895,6 +6251,8 @@
   if (basedWrite) basedWrite.addEventListener('click', startBasedWrite);
   var haveBtn = $('sh-choice-have');
   if (haveBtn) bindPress(haveBtn, function () { setBranch('have'); });
+  restoreRecipe();
+  bindRecipe();
   paintBranch();
   if (window.HookWarmup && $('sh-hook')) {
     window.HookWarmup.mount($('sh-hook'), {
