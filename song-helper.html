@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=20261023menu2" />
-  <link rel="stylesheet" href="song-helper.css?v=20261202cumbia" />
+  <link rel="stylesheet" href="song-helper.css?v=20261204recipe" />
   <link rel="stylesheet" href="lyrics-studio.css?v=20261117flow" />
   <link rel="stylesheet" href="stage.css?v=20261017stage" />
   <link rel="stylesheet" href="plai-bubble.css" />
@@ -104,6 +104,7 @@
         <ol>
           <li data-stop="mood"><span>Mood</span></li>
           <li data-stop="story"><span>Story</span></li>
+          <li data-stop="recipe"><span>Recipe</span></li>
           <li data-stop="hook"><span>Hook</span></li>
           <li data-stop="verse-1"><span>Verse 1</span></li>
           <li data-stop="verse-2"><span>Verse 2</span></li>
@@ -120,8 +121,24 @@
           <button type="button" class="sh-choice" id="sh-choice-page" aria-pressed="false"><span class="honest-check" aria-hidden="true"></span><span>I already have lyrics or a story</span></button>
         </div>
       </section>
+      <section class="sh-craft" id="sh-recipe" hidden>
+        <h2 class="sh-craft-title">Recipe</h2>
+        <div class="sh-recipe-line">
+          <input class="sh-input" id="sh-recipe-lead" maxlength="40" autocomplete="off" placeholder="cumbia" aria-label="Lead genre" list="sh-recipe-genres" />
+          <p class="sh-recipe-join">but with touches of</p>
+          <input class="sh-input" id="sh-recipe-flavor" maxlength="40" autocomplete="off" placeholder="trap" aria-label="Touch of genre" list="sh-recipe-genres" />
+        </div>
+        <datalist id="sh-recipe-genres"></datalist>
+        <div class="sh-chips" id="sh-recipe-chips" role="group" aria-label="Genres"></div>
+        <p class="sh-form-error" id="sh-recipe-error" role="alert" hidden></p>
+        <div class="sh-side-actions">
+          <button type="button" class="btn btn-purple btn-md" id="sh-recipe-next">Next</button>
+        </div>
+        <button type="button" class="sh-recipe-skip" id="sh-recipe-skip">Skip</button>
+      </section>
       <section class="sh-craft" id="sh-hook" hidden>
         <h2 class="sh-craft-title">Hook</h2>
+        <p class="sh-help sh-recipe-tip" id="sh-hook-tip" hidden></p>
         <p class="sh-help">Who's singing this?</p>
         <div class="sh-idea-choices" role="group" aria-label="Who's singing this?">
           <button type="button" class="sh-choice" data-singer="me" aria-pressed="false"><span class="honest-check" aria-hidden="true"></span><span>Me</span></button>
@@ -159,7 +176,7 @@
           <ul class="sh-help" id="sh-based-feel"></ul>
           <h3 class="sh-subhead">Style prompt</h3>
           <p class="sh-note" id="sh-based-prompt"></p>
-          <p class="sh-help">Write a new song with this feel. The path is Hook, Verse 1, Verse 2, Bridge, then Done.</p>
+          <p class="sh-help">Write a new song with this feel. The path is Recipe, Hook, Verse 1, Verse 2, Bridge, then Done.</p>
           <div class="sh-side-actions">
             <button type="button" class="btn btn-purple btn-md" id="sh-based-write">Write the new song</button>
           </div>
@@ -909,7 +926,7 @@
       <p class="copy">© 2026 PLAIGROUND LLC</p>
     </div>
   </footer>
-  <script src="lib/song-flow.js?v=20261017start"></script>
+  <script src="lib/song-flow.js?v=20261204recipe"></script>
   <script src="lib/song-packs.js?v=20261202cumbia"></script>
   <script src="/product-events.js?v=20261014pixels"></script>
   <script src="lib/song-helper.js?v=20261010sounds"></script>
@@ -927,7 +944,7 @@
   <script src="lyrics-account.js?v=20261022acct"></script>
   <script src="lib/features.js?v=20261017tiles"></script>
   <script src="lib/hook-warmup.js?v=20261121warm"></script>
-  <script src="song-helper-v2.js?v=20261202cumbia"></script>
+  <script src="song-helper-v2.js?v=20261204recipe"></script>
   <script src="/lib/artist-dev.js?v=20261019fix1"></script>
   <script src="song-helper-dev.js?v=20261014have"></script>
   <script src="apply.js"></script>
