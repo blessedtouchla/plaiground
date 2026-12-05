@@ -6,7 +6,7 @@
   right: 24px;
   bottom: max(24px, calc(var(--plai-sticky-clearance) + 16px));
   z-index: 4000;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   color: #fff;
   pointer-events: none;
 }
@@ -351,21 +351,21 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  height: 36px;
+  height: 40px;
   padding: 0 14px;
-  border: none;
-  border-radius: 999px;
+  border: 0;
+  border-radius: 8px;
   background: #F3CB47;
-  color: #08060C;
+  color: #111;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0;
   line-height: 1;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
 }
 
-.plai-bubble-chip:hover { background: #F5C542; }
+.plai-bubble-chip:hover { background: #f6d45c; }
 
 .plai-bubble-chip.is-on {
   box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.28);

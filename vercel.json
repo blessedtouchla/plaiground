@@ -2,6 +2,12 @@
   "buildCommand": "node scripts/guard-build.js",
   "outputDirectory": ".",
   "redirects": [
+    { "source": "/pricing", "destination": "/#pricing", "statusCode": 302 },
+    { "source": "/pricing/", "destination": "/#pricing", "statusCode": 302 },
+    { "source": "/plans", "destination": "/#pricing", "statusCode": 302 },
+    { "source": "/plans/", "destination": "/#pricing", "statusCode": 302 },
+    { "source": "/pricing.html", "destination": "/#pricing", "statusCode": 302 },
+    { "source": "/plans.html", "destination": "/#pricing", "statusCode": 302 },
     {
       "source": "/siqa/2026/ava-bentley-acceptance-speech",
       "destination": "/siqa/2026/ava-bently-acceptance-speech",

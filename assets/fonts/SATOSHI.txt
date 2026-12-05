@@ -1,0 +1,4 @@
+Satoshi
+Copyright Indian Type Foundry
+Used under the Fontshare free license: https://www.fontshare.com/fonts/satoshi
+Files: satoshi-400.woff2, satoshi-500.woff2, satoshi-700.woff2

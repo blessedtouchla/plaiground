@@ -3,12 +3,12 @@
   --bg: #000000;
   --card: #111111;
   --card-2: #16161C;
-  --purple: #7D3CFF;
-  --purple-bright: #8A4DFF;
-  --magenta: #FF3C8E;
+  --purple: #782FB1;
+  --purple-bright: #8E49C0;
+  --magenta: #782FB1;
   --green: #3FE07A;
-  --yellow: #F0C84A;
-  --gold: #F5C542;
+  --yellow: #F3CB47;
+  --gold: #F3CB47;
   --stage-gold: #f3cb47;
   --stage-purple: #782fb1;
   --stage-blue: #4d7cbe;
@@ -37,13 +37,36 @@ html {
 @font-face {
   font-family: Satoshi;
   src: url("/assets/fonts/satoshi-500.woff2") format("woff2");
-  font-weight: 500 900;
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: Satoshi;
+  src: url("/assets/fonts/satoshi-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -80,7 +103,7 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 999px;
+  border-radius: 8px;
   font-weight: 700;
   font-size: 14px;
   letter-spacing: -0.01em;
@@ -90,11 +113,11 @@ button { cursor: pointer; }
 .btn-purple {
   background: var(--purple);
   color: #fff;
-  box-shadow: 0 8px 24px rgba(125, 60, 255, 0.35);
+  box-shadow: none;
 }
 .btn-purple:hover {
   background: var(--purple-bright);
-  box-shadow: 0 10px 28px rgba(154, 77, 255, 0.45);
+  box-shadow: none;
 }
 .btn-ghost {
   background: transparent;
@@ -111,11 +134,11 @@ button { cursor: pointer; }
 .btn-gold {
   background: #f3cb47;
   color: #111;
-  box-shadow: 0 8px 24px rgba(243, 203, 71, 0.35);
+  box-shadow: none;
 }
 .btn-gold:hover {
   background: #f6d45c;
-  box-shadow: 0 10px 28px rgba(243, 203, 71, 0.45);
+  box-shadow: none;
 }
 .btn-magenta {
   background: transparent;
@@ -360,11 +383,11 @@ button { cursor: pointer; }
 .public-header-tools .public-header-account {
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: rgba(244, 244, 244, 0.72);
   background: none;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  padding: 9px 18px;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 2px;
   line-height: 1;
   min-height: 44px;
   display: inline-flex;
@@ -386,11 +409,11 @@ button { cursor: pointer; }
   gap: 8px;
   background: transparent;
   color: #fff;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
   padding: 8px 14px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   flex: 0 0 auto;
 }
@@ -422,19 +445,19 @@ button { cursor: pointer; }
   inset: -10% 10% auto auto;
   width: 720px;
   height: 520px;
-  background: radial-gradient(circle at 55% 40%, rgba(139, 63, 232, 0.42) 0%, rgba(255, 61, 139, 0.12) 38%, transparent 68%);
+  background: none;
   pointer-events: none;
   z-index: -1;
 }
 .eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #E8E8EE;
-  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(244, 244, 244, 0.62);
+  margin-bottom: 14px;
 }
-.eyebrow.magenta { color: var(--magenta); }
+.eyebrow.magenta { color: rgba(244, 244, 244, 0.62); }
 .hero h1 {
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   font-weight: 800;
@@ -442,7 +465,7 @@ button { cursor: pointer; }
   letter-spacing: -0.045em;
   margin-bottom: 18px;
 }
-.hero h1 .accent { color: var(--magenta); }
+.hero h1 .accent { color: inherit; }
 .hero .sub {
   font-size: 1.05rem;
   color: var(--muted);
@@ -493,10 +516,8 @@ button { cursor: pointer; }
   margin-bottom: 10px;
 }
 .step-num.grad {
-  background: linear-gradient(180deg, #9A4DFF 0%, #3FE07A 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: #F3CB47;
   font-size: 56px;
   line-height: 1;
 }
@@ -564,7 +585,7 @@ button { cursor: pointer; }
 }
 .card.popular {
   border: 1.5px solid var(--purple-bright);
-  box-shadow: 0 0 0 1px rgba(154, 77, 255, 0.15), 0 18px 50px rgba(139, 63, 232, 0.18);
+  box-shadow: none;
 }
 .badge-pop {
   position: absolute;
@@ -673,7 +694,7 @@ footer { padding: 64px 0 28px; border-top: 1px solid var(--line); }
 .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 16px; }
 .footer-col a { display: block; color: var(--muted); font-size: 14px; margin-bottom: 10px; overflow-wrap: break-word; }
 .footer-col a:hover { color: #fff; }
-.footer-col h4 { font-family: "Space Grotesk", Inter, sans-serif; }
+.footer-col h4 { font-family: "Space Grotesk", Satoshi, sans-serif; }
 .copy { font-size: 12px; color: #6E6E7A; }
 
 /* -- Auth -- */
@@ -697,7 +718,7 @@ footer { padding: 64px 0 28px; border-top: 1px solid var(--line); }
   inset: 10% 5% auto auto;
   width: 520px;
   height: 420px;
-  background: radial-gradient(circle, rgba(139, 63, 232, 0.4) 0%, rgba(255, 61, 139, 0.12) 42%, transparent 70%);
+  background: none;
   z-index: -1;
 }
 .auth-hero h1 {
@@ -736,20 +757,25 @@ footer { padding: 64px 0 28px; border-top: 1px solid var(--line); }
 .auth-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #16161C;
-  border-radius: 999px;
-  padding: 4px;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.16);
+  padding: 0;
   margin-bottom: 28px;
 }
 .auth-toggle a {
   text-align: center;
   padding: 10px 12px;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--muted-2);
 }
-.auth-toggle a.on { background: var(--purple); color: #fff; }
+.auth-toggle a.on {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 -2px 0 #F3CB47;
+}
 .auth-card h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
 .auth-card .lead { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 .auth-card .hint {
@@ -873,7 +899,7 @@ footer { padding: 64px 0 28px; border-top: 1px solid var(--line); }
   touch-action: pan-y;
 }
 .typeahead-list button:hover,
-.typeahead-list button:focus { background: rgba(125, 60, 255, 0.22); }
+.typeahead-list button:focus { background: rgba(120, 47, 177, 0.22); }
 .typeahead-hint {
   padding: 10px 14px 4px;
   color: rgba(255, 255, 255, 0.55);
@@ -1792,7 +1818,7 @@ body.artist-editing { overflow: hidden; }
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #8B3FE8, #FF3D8B);
+  background: #1a1a1a;
   flex-shrink: 0;
   background-size: cover;
   background-position: center;
@@ -1829,7 +1855,7 @@ body.artist-editing { overflow: hidden; }
 }
 .chart b {
   flex: 1;
-  background: linear-gradient(180deg, #9A4DFF, #8B3FE8);
+  background: #782FB1;
   border-radius: 6px 6px 2px 2px;
   min-height: 12px;
 }
@@ -1991,7 +2017,7 @@ button.dashbox span {
   width: 140px;
   height: 140px;
   border-radius: 12px;
-  background: linear-gradient(160deg, #3a1a4a, #8B3FE8 40%, #1a1a22);
+  background: #16161c;
   cursor: pointer;
   background-size: cover;
   background-position: center;
@@ -2049,8 +2075,8 @@ button.dashbox span {
   color: #9BE8B4;
 }
 .alert.err {
-  background: rgba(255, 61, 139, 0.08);
-  border-color: rgba(255, 61, 139, 0.35);
+  background: transparent;
+  border-color: rgba(255,255,255,0.16);
   color: #FF9EC4;
 }
 .is-hidden { display: none !important; }
@@ -2254,10 +2280,7 @@ body:not(.app) > .app-main > .topbar { display: none; }
 .hero-visual {
   min-height: 360px;
   border-radius: 24px;
-  background:
-    radial-gradient(circle at 70% 40%, rgba(125, 60, 255, 0.45), transparent 55%),
-    radial-gradient(circle at 30% 70%, rgba(255, 60, 142, 0.22), transparent 50%),
-    #0A0A0A;
+  background: #0A0A0A;
   border: 1px solid var(--line);
 }
 .feature-lines { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -2308,8 +2331,8 @@ body:not(.app) > .app-main > .topbar { display: none; }
   color: var(--muted-2);
 }
 .tag-pro {
-  background: rgba(255, 60, 142, 0.16);
-  color: #ff8ab8;
+  background: transparent;
+  color: rgba(244,244,244,.72);
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
@@ -2318,8 +2341,8 @@ body:not(.app) > .app-main > .topbar { display: none; }
   padding: 4px 8px;
 }
 .tag-creator {
-  background: rgba(125, 60, 255, 0.16);
-  color: #C4A6FF;
+  background: transparent;
+  color: rgba(244,244,244,.72);
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
@@ -2552,9 +2575,10 @@ body:not(.app) > .app-main > .topbar { display: none; }
 .faq-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 36px; }
 .faq-filters button {
   border: none;
-  background: #16161C;
-  color: #fff;
-  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 244, 244, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
   padding: 10px 16px;
   font-size: 14px;
   font-weight: 600;
@@ -2786,7 +2810,6 @@ body:not(.app) > .app-main > .topbar { display: none; }
   align-items: center;
   margin: 28px 0;
   background:
-    radial-gradient(circle at 100% 0%, rgba(125, 60, 255, 0.22), transparent 42%),
     #111;
 }
 .pub-call[hidden],
@@ -2830,7 +2853,7 @@ body:not(.app) > .app-main > .topbar { display: none; }
   width: 100%;
   border-radius: 16px;
   background:
-    linear-gradient(135deg, #8B3FE8, #FF3D8B);
+    #1a1a1a;
   border: 1px solid transparent;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
   position: relative;
@@ -3323,7 +3346,7 @@ body:not(.app) > .app-main > .topbar { display: none; }
 .toggle.on::after,
 .toggle-input:checked + .toggle::after { left: 19px; }
 .toggle-input:focus-visible + .toggle {
-  box-shadow: 0 0 0 3px rgba(125, 60, 255, 0.22);
+  box-shadow: 0 0 0 3px rgba(120, 47, 177, 0.22);
 }
 .release-extra { margin: 0 0 8px; }
 .release-time-row {
@@ -3716,7 +3739,7 @@ body:not(.app) > .app-main > .topbar { display: none; }
 .btn-solid-magenta {
   background: var(--magenta);
   color: #fff;
-  box-shadow: 0 8px 24px rgba(255, 60, 142, 0.28);
+  box-shadow: none;
 }
 .proto {
   display: inline-flex;
@@ -3869,7 +3892,7 @@ body.app.artists-page .page {
   accent-color: var(--purple);
   cursor: pointer;
   font-variant-numeric: tabular-nums;
-  border-color: rgba(125, 60, 255, 0.4);
+  border-color: rgba(120, 47, 177, 0.4);
   touch-action: manipulation;
 }
 .field input.date-picker::-webkit-datetime-edit,
@@ -3901,7 +3924,7 @@ body.app.artists-page .page {
 }
 .field input.date-picker:focus {
   border-color: var(--purple-bright);
-  box-shadow: 0 0 0 3px rgba(125, 60, 255, 0.22);
+  box-shadow: 0 0 0 3px rgba(120, 47, 177, 0.22);
 }
 .field input[type="time"].date-picker {
   color-scheme: light;
@@ -4084,7 +4107,7 @@ body.app.artists-page .page {
     justify-content: center;
     padding: 15px 28px;
     font-size: 16px;
-    box-shadow: 0 4px 12px rgba(125, 60, 255, 0.28);
+    box-shadow: 0 4px 12px rgba(120, 47, 177, 0.28);
   }
   .releases-head-actions [data-album-upload] {
     position: static;
@@ -4296,7 +4319,7 @@ body.app.artists-page .page {
     inset: 8% auto auto 20%;
     width: 280px;
     height: 220px;
-    background: radial-gradient(circle, rgba(139, 63, 232, 0.35) 0%, rgba(255, 61, 139, 0.1) 42%, transparent 70%);
+    background: none;
     z-index: 0;
     pointer-events: none;
   }
@@ -5057,7 +5080,7 @@ button.stage-chip {
 /* -- Upload header stage (quiet text steps + type line + tiny leave) -- */
 .upload-page .upload-hero {
   margin: 0 0 16px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: clamp(2.4rem, 5vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -5421,7 +5444,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
 
 /* -- Site Tesla pass (flow + rest-of-site visual system) -- */
 .upload-page .st b {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
 }
 .upload-page .choice.on {
   border-color: var(--stage-purple);
@@ -5442,7 +5465,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
 .app h1,
 .center-page h1,
 .faq-lead h1 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-weight: 700;
 }
 .page-head .kicker,
@@ -5450,8 +5473,9 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   color: var(--muted);
 }
 .hero h1 .accent,
-.page-hero .accent {
-  color: var(--stage-gold);
+.page-hero .accent,
+.page-hero h1 .accent {
+  color: inherit;
 }
 .side-label.green {
   color: #6e6e7a;
@@ -5489,15 +5513,16 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   flex-wrap: wrap;
   align-items: center;
   gap: 0;
-  padding: 3px;
-  background: #16161c;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
 }
 .app .tabs a {
   padding: 6px 14px;
-  border-radius: 999px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  border-radius: 0;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
@@ -5510,7 +5535,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   background: var(--stage-purple);
 }
 .faq-filters button {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
 }
 .faq-filters button.on {
   background: var(--stage-purple);
@@ -5542,7 +5567,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   box-shadow: none;
   cursor: default;
   pointer-events: none;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -5580,7 +5605,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   box-shadow: none;
 }
 .upload-page [data-upload-artist] h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -5589,7 +5614,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
 }
 .upload-page [data-upload-artist] > .hint,
 .upload-page [data-upload-artist] [data-artist-copy] {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -5613,7 +5638,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   margin-top: 0;
 }
 .upload-page .upload-credits-card h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -5621,7 +5646,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   margin-bottom: 6px;
 }
 .upload-page .upload-credits-card > .hint {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -5629,7 +5654,7 @@ body[data-album-flow="1"] .upload-page .st.upload-step-splits::after {
   color: var(--muted);
 }
 .upload-page .upload-credits-card .field label {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -5683,7 +5708,7 @@ main.submitted-page.center-page {
 }
 .submitted-page .submit-copy h1,
 .submitted-page h1 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-weight: 700;
   font-size: 1.45rem;
   letter-spacing: -0.03em;
@@ -5703,7 +5728,7 @@ main.submitted-page.center-page {
 }
 .submitted-page .submit-out small {
   display: block;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -5712,7 +5737,7 @@ main.submitted-page.center-page {
 }
 .submitted-page .submit-out b {
   display: block;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: clamp(2rem, 8vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -5739,7 +5764,7 @@ main.submitted-page.center-page {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 .submitted-page .submit-quiet-row small {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
@@ -5795,7 +5820,7 @@ main.submitted-page.center-page {
   font: inherit;
 }
 .submitted-page .submit-order-copy [data-submit-order] {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 13px;
   font-weight: 500;
   word-break: break-all;
@@ -5828,7 +5853,7 @@ main.submitted-page.center-page {
   opacity: 0.55;
 }
 .submitted-page .submit-dots b {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -5952,7 +5977,7 @@ main.submitted-page.center-page {
   gap: 4px;
 }
 .side-nav .side-label {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -5969,13 +5994,13 @@ main.submitted-page.center-page {
   margin: 0 0 4px;
   padding: 0 14px 6px;
   color: #f3cb47;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 .side-nav a {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   min-height: 44px;
   font-weight: 500;
 }
@@ -5983,7 +6008,7 @@ main.submitted-page.center-page {
 .side-nav a.side-action.on,
 .side-nav a.side-action:hover,
 .side-nav a.side-action.on:hover {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   background: #f3cb47;
   color: #111;
   font-weight: 700;
@@ -6050,7 +6075,7 @@ main.submitted-page.center-page {
   border-radius: 999px;
   background: transparent;
   color: var(--muted-2);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 500;
   text-align: left;
@@ -6074,7 +6099,7 @@ body.review-page main.page {
 }
 .review-page .review-kicker {
   margin: 0 0 10px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -6102,7 +6127,7 @@ body.review-page main.page {
   display: block;
 }
 .review-page .review-song {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -6148,7 +6173,7 @@ body.review-page main.page {
   width: 100%;
   max-width: none;
   min-height: 64px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: clamp(1.45rem, 5.4vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -6208,7 +6233,7 @@ body.review-page main.page {
 }
 .review-page .review-due h3,
 .review-page .review-stores h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -6318,7 +6343,7 @@ body.review-page main.page {
   gap: 10px;
 }
 .artists-page .artists-head h1 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-weight: 700;
   letter-spacing: -0.03em;
   margin: 0;
@@ -6338,7 +6363,7 @@ body.review-page main.page {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--muted);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -6382,7 +6407,7 @@ body.review-page main.page {
   box-shadow: none;
 }
 .artists-page .artists-roster-panel h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -6428,7 +6453,7 @@ body.review-page main.page {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: clamp(1.1rem, 4vw, 1.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -6449,14 +6474,14 @@ body.review-page main.page {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
 .artists-page .artist-card-pending {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 11px;
   font-weight: 500;
   color: #f3cb47;
@@ -6470,7 +6495,7 @@ body.review-page main.page {
   border: 0;
   background: none;
   color: #f3cb47;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
@@ -6529,7 +6554,7 @@ body.review-page main.page {
   border-radius: 8px;
   background: transparent;
   color: #fff;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 500;
   text-align: left;
@@ -6562,7 +6587,7 @@ body.review-page main.page {
 .artists-page .artists-act-edu summary {
   list-style: none;
   cursor: pointer;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -6652,7 +6677,7 @@ body.review-page main.page {
 .artists-page .artists-fill-guide summary {
   list-style: none;
   cursor: pointer;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -6777,7 +6802,7 @@ body.attest-page .plai-bubble-row {
 }
 .attest-page .attest-kicker {
   margin: 0 0 10px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -6792,7 +6817,7 @@ body.attest-page .plai-bubble-row {
   box-shadow: none;
 }
 .attest-page .flow-card h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -7043,11 +7068,12 @@ body.attest-page #attest-human {
 .home-portal .hero-ctas .btn-gold {
   background: #f3cb47;
   color: #111;
-  box-shadow: 0 8px 28px rgba(243, 203, 71, 0.4);
+  box-shadow: none;
+  border-radius: 8px;
 }
 .home-portal .hero-ctas .btn-gold:hover {
   background: #f6d45c;
-  box-shadow: 0 10px 32px rgba(243, 203, 71, 0.5);
+  box-shadow: none;
 }
 .home-portal .hero-ctas .btn-ghost {
   background: transparent;
@@ -7081,7 +7107,7 @@ body.attest-page #attest-human {
 }
 .home-portal .hero-siqa-row {
   display: block;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -7201,7 +7227,7 @@ a.team-tile:hover { border-color: #782fb1; }
 .home-portal .hero-released a:hover { color: #f3cb47; }
 #meet-your-team { scroll-margin-top: calc(var(--nav-h) + 12px); }
 .team-section-title {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-weight: 600;
   letter-spacing: -0.04em;
   text-align: center;
@@ -7223,7 +7249,7 @@ a.team-tile:hover { border-color: #782fb1; }
   margin-bottom: 14px;
 }
 .staff-card h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -7321,7 +7347,7 @@ a.staff-card:focus-visible {
 }
 .home-portal .home-trust-quote,
 .label-quote {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-style: normal;
   font-size: 1.05rem;
   font-weight: 600;
@@ -7342,7 +7368,7 @@ a.staff-card:focus-visible {
 }
 .home-portal .home-trust-lane,
 .label-lane {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.35;
@@ -7423,7 +7449,7 @@ a.staff-card:focus-visible {
   border-top: 1px solid var(--line);
 }
 .label-truth-grid h2 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -7540,7 +7566,7 @@ header.nav {
     padding: 0;
     overflow: visible;
     clip: auto;
-    font-family: "Space Grotesk", Inter, sans-serif;
+    font-family: "Space Grotesk", Satoshi, sans-serif;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -7617,7 +7643,7 @@ header.nav {
   line-height: 1.45;
 }
 .acts-page .acts-h2 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -7625,7 +7651,7 @@ header.nav {
   max-width: 36rem;
 }
 .acts-page .acts-quote {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-style: normal;
   font-size: 1.02rem;
   font-weight: 600;
@@ -7667,7 +7693,7 @@ header.nav {
   border-left: 1px solid var(--line);
 }
 .acts-page .acts-rail-head h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -7794,7 +7820,7 @@ header.nav {
   background: rgba(120, 47, 177, 0.08);
 }
 .story-tiles-grid h2 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -7809,7 +7835,7 @@ header.nav {
 .after-stay h2 { text-align: center; }
 .distro-pipe h2,
 .after-stay h2 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-weight: 600;
   letter-spacing: -0.04em;
   margin: 8px 0 28px;
@@ -7836,8 +7862,17 @@ header.nav {
 .distro-pipe .distro-cta { justify-content: center; }
 .after-stay { padding: 64px 0; }
 .pricing .plans.price-ladder {
-  grid-template-columns: minmax(0, 560px);
+  grid-template-columns: 1fr;
   justify-content: center;
+}
+@media (min-width: 900px) {
+  .pricing .plans.price-ladder {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1080px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 .distro-addon {
   margin: 18px 0 8px;
@@ -7871,7 +7906,7 @@ header.nav {
   gap: 18px;
 }
 .track-grid article h3 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -7879,7 +7914,7 @@ header.nav {
 }
 .track-grid article p { color: var(--muted); font-size: 15px; line-height: 1.4; }
 .track-grid .n {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 28px;
   font-weight: 700;
   color: #782fb1;
@@ -7890,7 +7925,7 @@ header.nav {
 .track-cta { margin-top: 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .track-cta .learn { margin-top: 0; }
 .acts-page .acts-price strong {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 3.2rem;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -7908,7 +7943,7 @@ header.nav {
 .acts-page .acts-price-note { color: var(--muted); font-size: 14px; margin: 6px 0 18px; }
 .price-sheet-title,
 .acts-page .acts-h2 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
@@ -7932,7 +7967,7 @@ header.nav {
 .price-sheet li:first-child { border-top: 0; }
 .price-sheet .price-name { font-weight: 650; }
 .price-sheet strong {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   color: #f3cb47;
   font-size: 1.35rem;
   font-weight: 700;
@@ -7996,7 +8031,7 @@ header.nav {
   border-radius: 16px;
   background: rgba(243, 203, 71, 0.12);
   color: #fff;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -8105,13 +8140,13 @@ header.nav {
   max-width: 760px;
   padding: 22px 18px 18px;
   text-align: center;
-  background: rgba(125, 60, 255, 0.08);
-  border: 1px solid rgba(125, 60, 255, 0.45);
+  background: rgba(120, 47, 177, 0.08);
+  border: 1px solid rgba(120, 47, 177, 0.45);
   border-radius: 16px;
 }
 .contracts-feature-kicker {
   margin: 0 0 6px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -8152,7 +8187,7 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
 }
 .helpers-title {
   margin: 4px 0 16px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -8246,16 +8281,16 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .play-make {
-  border-top: 3px solid #7d3cff;
-  background: linear-gradient(180deg, rgba(125, 60, 255, 0.18), #111114 46%);
+  border-top: 3px solid #782FB1;
+  background: #111114;
 }
 .play-protect {
   border-top: 3px solid #f3cb47;
   background: linear-gradient(180deg, rgba(243, 203, 71, 0.14), #111114 46%);
 }
 .play-out {
-  border-top: 3px solid #ff3c8e;
-  background: linear-gradient(180deg, rgba(255, 60, 142, 0.16), #111114 46%);
+  border-top: 3px solid #F3CB47;
+  background: #111114;
 }
 .play-card.is-contracts {
   border-color: rgba(243, 203, 71, 0.72);
@@ -8264,7 +8299,7 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
 .play-card.is-roadmap {
   grid-column: 1 / -1;
   border-color: rgba(243, 203, 71, 0.72);
-  box-shadow: 0 0 0 1px rgba(125, 60, 255, 0.55), 0 0 0 1px rgba(243, 203, 71, 0.35), 0 16px 40px rgba(125, 60, 255, 0.22);
+  box-shadow: 0 0 0 1px rgba(120, 47, 177, 0.55), 0 0 0 1px rgba(243, 203, 71, 0.35), 0 16px 40px rgba(120, 47, 177, 0.22);
 }
 .play-main {
   position: relative;
@@ -8286,7 +8321,7 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
 }
 .play-main h3 {
   margin: 0;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -8438,7 +8473,7 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
   position: static; width: 100%; height: auto; margin: 0; clip: auto; overflow: visible;
   display: flex; justify-content: space-between; align-items: center;
   min-height: 48px; padding: 12px 0; background: transparent; border: 0; border-top: 1px solid rgba(255,255,255,.08);
-  font-family: "Space Grotesk", Inter, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0; text-transform: none;
+  font-family: "Space Grotesk", Satoshi, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0; text-transform: none;
   color: #fff; pointer-events: auto; cursor: pointer;
 }
 .nav.nav-open .nav-links[data-home-groups] .nav-group-toggle::after { display: inline-block; content: "+"; color: #F5C542; font-size: 20px; line-height: 1; width: auto; height: auto; border: 0; background: none; transform: none; margin: 0; }
@@ -8577,7 +8612,7 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
     max-width: 280px;
     min-height: 44px;
     padding: 10px 14px;
-    font-family: Inter, sans-serif;
+    font-family: Satoshi, sans-serif;
     font-size: 16px;
     font-weight: 600;
     letter-spacing: 0;
@@ -8615,14 +8650,14 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
   min-height: 44px;
   padding: 10px 14px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: transparent;
   color: var(--muted-2);
-  font: 500 14px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 500 14px Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   text-align: left;
   cursor: pointer;
 }
-.side-more-toggle::after { content: "+"; color: #F5C542; font-size: 18px; line-height: 1; }
+.side-more-toggle::after { content: "+"; color: #F3CB47; font-size: 18px; line-height: 1; }
 .side-more-toggle[aria-expanded="true"]::after { content: "\2212"; }
 .side-more-toggle:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
 .side-more-list { display: flex; flex-direction: column; gap: 4px; padding-left: 12px; }
@@ -8794,7 +8829,7 @@ h1[data-section-mark]::before {
 .side-nav a[href="/song-helper"]::before,
 .side-nav a[href="/song-lab"]::before,
 .side-nav a[href="song-helper.html"]::before,
-.nav-links [data-nav-group="song-helper"] > a::before { --section-mark: url("/assets/marks/song-lab.svg"); background-color: #D03083; }
+.nav-links [data-nav-group="song-helper"] > a::before { --section-mark: url("/assets/marks/song-lab.svg"); background-color: #782FB1; }
 .side-nav a[href="releases.html"]::before,
 .side-nav a[href="/releases"]::before { --section-mark: url("/assets/marks/release.svg"); background-color: #61B63A; }
 .side-nav a[href="publishing.html"]::before,
@@ -8805,14 +8840,14 @@ h1[data-section-mark]::before {
 .side-nav a[href="/charts"]::before,
 .side-nav a[href="charts.html"]::before,
 .side-nav a.nav-siqa::before,
-.nav-links a.nav-siqa::before { --section-mark: url("/assets/marks/siqa.svg"); background-color: #D03083; }
+.nav-links a.nav-siqa::before { --section-mark: url("/assets/marks/siqa.svg"); background-color: #782FB1; }
 h1[data-section-mark="home"]::before { --section-mark: url("/assets/marks/home.svg"); background-color: #fff; }
-h1[data-section-mark="song-lab"]::before { --section-mark: url("/assets/marks/song-lab.svg"); background-color: #D03083; }
+h1[data-section-mark="song-lab"]::before { --section-mark: url("/assets/marks/song-lab.svg"); background-color: #782FB1; }
 h1[data-section-mark="release"]::before { --section-mark: url("/assets/marks/release.svg"); background-color: #61B63A; }
 h1[data-section-mark="publishing"]::before { --section-mark: url("/assets/marks/publishing.svg"); background-color: #F3CB47; }
 h1[data-section-mark="research"]::before { --section-mark: url("/assets/marks/research.svg"); background-color: #782FB1; }
 h1[data-section-mark="roadmap"]::before { --section-mark: url("/assets/marks/roadmap.svg"); background-color: #F09416; }
-h1[data-section-mark="siqa"]::before { --section-mark: url("/assets/marks/siqa.svg"); background-color: #D03083; }
+h1[data-section-mark="siqa"]::before { --section-mark: url("/assets/marks/siqa.svg"); background-color: #782FB1; }
 h1[data-section-mark="manage"]::before { --section-mark: url("/assets/marks/manage.svg"); background-color: #F09416; }
 .side-nav a::before { margin-right: 0; }
 .nav-links a[href="/song-helper"]::before,
@@ -8850,7 +8885,7 @@ h1[data-section-mark="manage"]::before { --section-mark: url("/assets/marks/mana
 .nav-links a[href="/song-helper"]::before,
 .nav-links a[href="/song-lab"]::before,
 .footer-col a[href="/song-helper"]::before,
-.footer-col a[href="/song-lab"]::before { --section-mark: url("/assets/marks/song-lab.svg"); background-color: #D03083; }
+.footer-col a[href="/song-lab"]::before { --section-mark: url("/assets/marks/song-lab.svg"); background-color: #782FB1; }
 .nav-links a[href="/destination"]::before,
 .nav-links a[href="destination.html"]::before,
 .footer-col a[href="/destination"]::before { --section-mark: url("/assets/marks/roadmap.svg"); background-color: #F09416; }
@@ -8863,7 +8898,7 @@ h1[data-section-mark="manage"]::before { --section-mark: url("/assets/marks/mana
 .footer-col a[href="research.html"]::before { --section-mark: url("/assets/marks/research.svg"); background-color: #782FB1; }
 .nav-links a[href="/charts"]::before,
 .nav-links a[href="charts.html"]::before,
-.footer-col a[href="/charts"]::before { --section-mark: url("/assets/marks/siqa.svg"); background-color: #D03083; }
+.footer-col a[href="/charts"]::before { --section-mark: url("/assets/marks/siqa.svg"); background-color: #782FB1; }
 .nav-links [data-nav-group="out"] a[href="signup.html"]::before,
 .nav-links a[href="releases.html"]::before,
 .footer-col[data-footer-journey="release"] > a[href="signup.html"]::before { --section-mark: url("/assets/marks/release.svg"); background-color: #61B63A; }
@@ -8891,7 +8926,10 @@ h1[data-section-mark="manage"]::before { --section-mark: url("/assets/marks/mana
   }
 }
 
-body :is(h1, h2, h3, h4),
+body :is(h1, h2, h3, h4) {
+  font-family: "Space Grotesk", Satoshi, sans-serif;
+  font-weight: 500;
+}
 body .nav-links a,
 body .nav-group-toggle,
 body .nav-group-label,
@@ -8901,7 +8939,7 @@ body .public-header-login,
 body .btn,
 body a.btn,
 body button {
-  font-family: Satoshi, Inter, "Helvetica Neue", Arial, sans-serif;
+  font-family: Satoshi, "Helvetica Neue", Arial, sans-serif;
 }
 
 /* Honest labels. Color is a 1px mark. The words stay white on black. */
@@ -9167,4 +9205,232 @@ body .choice[data-edit-made-how]:active span { color: #000; }
   border-radius: 0;
   box-shadow: none;
   text-decoration: underline;
+}
+
+
+/* Folded homepage studio rules and the shared brand pass. */
+.home-portal .hero::before,
+.home-portal .hero-logo-live-stage,
+.home-portal .hero-logo-live-shimmer,
+.home-portal .hero-logo-live-note {
+  animation: none;
+}
+.home-portal .hero-logo-live-shimmer,
+.home-portal .hero-logo-live-note {
+  display: none;
+}
+.home-portal .hero::before { background: none; }
+.home-portal .hero,
+.home-portal .hf-five,
+.home-portal .hf-panel,
+.home-portal .pricing,
+.home-portal footer {
+  background: #000;
+  background-image: none;
+}
+.home-portal .hero {
+  padding-top: calc(var(--nav-h) + 28px);
+  padding-bottom: 28px;
+}
+.home-portal .hero .wrap,
+.home-portal .hf-wrap { max-width: 760px; }
+.home-portal .hero h1,
+.home-portal .hf-five-h,
+.home-portal .hf-panel h2,
+.home-portal .pricing-head h2 {
+  font-family: "Space Grotesk", Satoshi, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #f4f4f4;
+  text-shadow: none;
+}
+.home-portal .hero .sub,
+.home-portal .hf-lead,
+.home-portal .hf-panel p {
+  font-family: Satoshi, sans-serif;
+  font-weight: 400;
+  color: rgba(244, 244, 244, 0.74);
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 18px;
+}
+.hero-text,
+.nav-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 2px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: rgba(244, 244, 244, 0.72);
+  font-family: Satoshi, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+.hero-text:hover,
+.nav-text:hover { color: #fff; background: none; }
+.home-portal .nav-actions .nav-text::before,
+.home-portal .hero-ctas .btn-gold::before { content: none; display: none; }
+
+.journey { position: relative; margin: 8px auto 0; max-width: 720px; }
+.journey-phases {
+  margin: 0 0 14px;
+  color: rgba(244, 244, 244, 0.62);
+  font-size: 14px;
+}
+.journey-track {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 18px 0 0;
+  position: relative;
+}
+.journey-svg {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 22px;
+  width: 76%;
+  height: 8px;
+  pointer-events: none;
+  z-index: 0;
+}
+.journey-svg circle { display: none; }
+.journey-track li { position: relative; z-index: 1; text-align: center; }
+.journey-dot {
+  width: 12px;
+  height: 12px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #F3CB47;
+  box-shadow: 0 0 0 4px #000;
+  display: block;
+}
+.journey-track li:nth-child(even) .journey-dot { background: #782FB1; }
+.journey-track b {
+  display: block;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: #f4f4f4;
+}
+.journey-words {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.journey-words a {
+  color: rgba(244, 244, 244, 0.72);
+  font-size: 14px;
+  text-decoration: none;
+}
+.journey-words b {
+  font-weight: 500;
+  color: #fff;
+  margin-right: 6px;
+}
+.journey-words em { font-style: normal; }
+.journey-words a:hover { color: #fff; }
+@media (max-width: 640px) {
+  .journey-svg { display: none; }
+  .journey-track {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 0 0 4px;
+  }
+  .journey-track::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: #782FB1;
+  }
+  .journey-track li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    text-align: left;
+  }
+  .journey-dot { margin: 0; flex: 0 0 12px; }
+  .journey-track b { text-align: left; }
+}
+
+.price-sheet .btn,
+.price-later .btn {
+  background: transparent;
+  color: rgba(244, 244, 244, 0.55);
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 0 8px;
+  min-height: 0;
+  font-weight: 500;
+  font-size: 13px;
+}
+.price-sheet .btn:hover,
+.price-later .btn:hover,
+.price-sheet .btn:active,
+.price-later .btn:active {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+  transform: none;
+}
+.pricing .card { border-radius: 8px; }
+.home-portal .pricing .card,
+.home-portal .pricing .release-plan {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 800px) {
+  .pricing-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pricing-head p {
+    text-align: left;
+    max-width: none;
+  }
+}
+.artist-dev-link {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
+  color: rgba(244, 244, 244, 0.78);
+  text-align: center;
+  line-height: 1.45;
+}
+.artist-dev-link span { display: block; color: #fff; font-weight: 500; margin-bottom: 4px; }
+.artist-dev-link b { font-weight: 500; color: #F3CB47; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

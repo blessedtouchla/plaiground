@@ -2,7 +2,7 @@
    Link after site.css on paced posts. See docs/blog-visual-template.md.
    Pattern: wide hero, short paragraphs, full-width image breaks,
    a pull-quote, and an optional 2-up card or image row.
-   Palette stays Inter, black, purple, magenta. */
+   Palette stays Satoshi, Space Grotesk, black, gold, and brand purple. */
 
 .post-page .page-hero {
   padding-bottom: 22px;
@@ -230,7 +230,7 @@
   grid-column: 1 / -1;
   padding: 0;
   overflow: hidden;
-  border-color: rgba(255, 60, 142, 0.28);
+  border-color: rgba(255, 255, 255, 0.16);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
 }
 
