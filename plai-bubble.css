@@ -97,7 +97,7 @@
 
 .plai-bubble-msg.is-user {
   align-self: flex-end;
-  background: #7D3CFF;
+  background: #782FB1;
   color: #fff;
 }
 
@@ -133,7 +133,7 @@
 
 .plai-bubble-input:focus {
   outline: none;
-  border-color: #7D3CFF;
+  border-color: #782FB1;
 }
 
 .plai-bubble-input:disabled,
@@ -148,14 +148,14 @@
   border: none;
   border-radius: 999px;
   padding: 0 14px;
-  background: #7D3CFF;
+  background: #782FB1;
   color: #fff;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
 }
 
-.plai-bubble-send:hover:not(:disabled) { background: #8A4DFF; }
+.plai-bubble-send:hover:not(:disabled) { background: #782FB1; }
 
 .plai-bubble-actions {
   display: flex;
@@ -186,8 +186,8 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   color: #fff;
-  background: #7D3CFF;
-  box-shadow: 0 8px 24px rgba(125, 60, 255, 0.35);
+  background: #782FB1;
+  box-shadow: 0 8px 24px rgba(120, 47, 177, 0.35);
 }
 
 .plai-bubble-pill.is-text {
@@ -200,7 +200,7 @@
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
 }
 
-.plai-bubble-pill:hover { background: #8A4DFF; }
+.plai-bubble-pill:hover { background: #782FB1; }
 
 .plai-bubble-pill.is-text:hover { background: #22222C; }
 
@@ -232,10 +232,10 @@
 }
 
 .plai-bubble[data-state="reconnecting"] .plai-bubble-dot {
-  background: #F5C542;
+  background: #F3CB47;
 }
 
-.plai-bubble[data-state="error"] .plai-bubble-dot { background: #FF3C8E; }
+.plai-bubble[data-state="error"] .plai-bubble-dot { background: #782FB1; }
 
 .plai-bubble[data-state="talking"] .plai-bubble-dot {
   box-shadow: 0 0 0 4px rgba(63, 224, 122, 0.18);
@@ -351,21 +351,21 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  height: 40px;
+  height: 36px;
   padding: 0 14px;
-  border: 0;
-  border-radius: 8px;
+  border: none;
+  border-radius: 999px;
   background: #F3CB47;
-  color: #111;
+  color: #08060C;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   line-height: 1;
-  box-shadow: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-.plai-bubble-chip:hover { background: #f6d45c; }
+.plai-bubble-chip:hover { background: #F3CB47; }
 
 .plai-bubble-chip.is-on {
   box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.28);
