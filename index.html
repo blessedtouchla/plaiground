@@ -575,6 +575,164 @@
         border:0!important
       }
     }
+
+    /* Phase 1 homepage: one path, existing icons, brand colors. */
+    body.home-portal .nav-quiet{
+      color:rgba(244,244,244,.72)!important;
+      background:none!important;
+      border:0!important;
+      border-radius:0!important;
+      box-shadow:none!important;
+      font-family:Satoshi,"Helvetica Neue",Arial,sans-serif!important;
+      font-size:14px!important;
+      font-weight:500!important;
+      min-height:44px;
+      display:inline-flex;
+      align-items:center;
+      padding:0 4px!important
+    }
+    body.home-portal .nav-quiet:hover{color:#fff!important}
+    body.home-portal .plai-coach-float{display:none!important}
+    body.home-portal .hero-simple{
+      display:flex;flex-direction:column;align-items:center;text-align:center;max-width:640px
+    }
+    body.home-portal .home-plai{width:148px;height:auto;margin:0 auto 8px;display:block}
+    body.home-portal .home-plai-small{width:96px}
+    body.home-portal .hero-simple h1{
+      font-size:clamp(1.7rem,4.2vw,2.55rem)!important;
+      max-width:16em;
+      margin-bottom:18px!important
+    }
+    body.home-portal .hero-simple h1::before{content:none!important;display:none!important}
+    body.home-portal .hero-ctas{max-width:none}
+    body.home-portal .hero-ctas .btn-gold,
+    body.home-portal .home-close .btn-gold{
+      background:#F3CB47!important;
+      color:#111!important;
+      border:0!important;
+      border-radius:999px!important;
+      min-height:52px!important;
+      height:auto!important;
+      padding:0 28px!important;
+      font-weight:700!important
+    }
+    body.home-portal .hero-ctas .btn-gold::before,
+    body.home-portal .home-close .btn-gold::before{content:none!important;display:none!important}
+    body.home-portal .home-three{padding:28px 0 8px!important}
+    body.home-portal .home-three h2,
+    body.home-portal .home-after h2,
+    body.home-portal .home-cost h2,
+    body.home-portal .home-latest h2{
+      font-family:"Space Grotesk",Satoshi,sans-serif!important;
+      font-weight:500!important;
+      letter-spacing:-.03em!important;
+      color:#f4f4f4!important;
+      text-shadow:none!important;
+      font-size:clamp(1.6rem,4vw,2.2rem)!important;
+      margin:0 0 18px
+    }
+    body.home-portal .home-three .hf-trio-row{
+      display:grid!important;
+      grid-template-columns:repeat(3,minmax(0,1fr))!important;
+      gap:16px!important;
+      max-width:1080px!important;
+      width:100%!important;
+      flex-direction:row!important;
+      padding:0!important
+    }
+    body.home-portal .home-three .hf-trio-row a{
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:flex-start!important;
+      justify-content:flex-start!important;
+      gap:0!important;
+      min-height:0!important;
+      height:auto!important;
+      padding:22px 18px 20px!important;
+      border-radius:20px!important;
+      border:2px solid #F3CB47!important;
+      background:#14120a!important;
+      text-align:left!important
+    }
+    body.home-portal .home-three .hf-trio-row a:nth-child(2){border-color:#782FB1!important;background:#140e18!important}
+    body.home-portal .home-three .hf-trio-row a:nth-child(3){border-color:#F3CB47!important}
+    body.home-portal .home-three .hf-trio-row a::before{
+      width:40px!important;height:40px!important;flex:0 0 40px!important;
+      margin:0 0 12px!important;border-radius:12px!important
+    }
+    body.home-portal .home-three .hf-trio-row b{
+      display:block!important;
+      font-family:"Space Grotesk",Satoshi,sans-serif!important;
+      font-size:1.35rem!important;
+      margin:0 0 8px!important
+    }
+    body.home-portal .home-three .hf-trio-row em{
+      display:block!important;
+      flex:none!important;
+      text-align:left!important;
+      color:rgba(244,244,244,.78)!important;
+      font-size:15px!important;
+      line-height:1.4!important;
+      margin:0 0 8px!important
+    }
+    body.home-portal .home-after,
+    body.home-portal .home-cost,
+    body.home-portal .home-latest,
+    body.home-portal .home-close{padding:36px 0;text-align:center}
+    body.home-portal .home-steps{
+      list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;margin:0 auto;padding:8px 0 0;max-width:720px;position:relative
+    }
+    body.home-portal .home-steps::before{
+      content:"";position:absolute;left:10%;right:10%;top:18px;height:4px;background:#782FB1;border-radius:4px
+    }
+    body.home-portal .home-steps li{position:relative;z-index:1}
+    body.home-portal .home-steps b{
+      display:block;font-family:"Space Grotesk",Satoshi,sans-serif;font-weight:500;font-size:15px;color:#f4f4f4
+    }
+    body.home-portal .home-steps b::before{
+      content:"";display:block;width:16px;height:16px;margin:0 auto 10px;border-radius:50%;
+      background:#F3CB47;box-shadow:0 0 0 4px #000
+    }
+    body.home-portal .home-steps li:nth-child(even) b::before{background:#782FB1}
+    body.home-portal .home-cost p{
+      color:rgba(244,244,244,.78);font-size:16px;line-height:1.45;max-width:36rem;margin:0 auto 12px
+    }
+    body.home-portal .home-textlink{color:#F3CB47;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+    body.home-portal .home-latest-grid{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;max-width:1080px;margin:0 auto
+    }
+    body.home-portal .home-card{
+      display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;
+      background:#14120a;border:2px solid rgba(243,203,71,.7);color:inherit;text-decoration:none;min-height:180px
+    }
+    body.home-portal .home-card:nth-child(2){border-color:#782FB1;background:#140e18}
+    body.home-portal .home-card h3{
+      font-family:"Space Grotesk",Satoshi,sans-serif;font-weight:500;font-size:1.25rem;letter-spacing:-.02em;margin:0;color:#fff
+    }
+    body.home-portal .home-card p{margin:0;color:rgba(244,244,244,.76);font-size:15px;line-height:1.4}
+    body.home-portal .home-kicker{color:#F3CB47;font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:none}
+    body.home-portal .home-close .home-closeline{
+      font-family:"Space Grotesk",Satoshi,sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:500;
+      letter-spacing:-.03em;margin:8px 0 16px;color:#f4f4f4
+    }
+    @media (max-width:800px){
+      body.home-portal .home-three .hf-trio-row{grid-template-columns:1fr!important}
+      body.home-portal .home-steps{grid-template-columns:1fr;max-width:280px}
+      body.home-portal .home-steps::before{left:18px;right:auto;top:8px;bottom:8px;width:4px;height:auto}
+      body.home-portal .home-steps li{text-align:left;padding-left:36px}
+      body.home-portal .home-steps b::before{position:absolute;left:10px;top:2px;margin:0}
+      body.home-portal .home-latest-grid{grid-template-columns:1fr}
+      body.home-portal .hero-ctas .btn-gold,
+      body.home-portal .home-close .btn-gold{width:100%;max-width:320px}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      body.home-portal .home-plai{animation:home-plai-bob 3.2s ease-in-out infinite}
+    }
+    @keyframes home-plai-bob{50%{transform:translateY(-6px)}}
+    @media (prefers-reduced-motion:reduce){
+      body.home-portal .home-plai{animation:none!important}
+    }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PLAIGROUND", "url": "https://www.wannaplai.com/", "logo": "https://www.wannaplai.com/assets/plaiground-logo.png", "sameAs": ["https://www.instagram.com/plaigroundmusic/", "https://www.facebook.com/profile.php?id=61593116849937"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PLAIGROUND", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "url": "https://www.wannaplai.com/", "description": "Release music to Spotify and Apple Music, write with AI help, make cover art and an EPK, and sign split sheets. Join free with starter credits to try every tool.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free account with free starter credits. Tools use credits."}}</script>
@@ -638,96 +796,97 @@
         </button>
       </div>
       <div class="nav-actions">
-        <a class="btn btn-purple btn-sm" href="signup.html">Release Now</a>
+        <a class="nav-quiet" href="signup.html">Release Now</a>
       </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="wrap">
-        <div class="hero-logo-live" aria-hidden="true">
-          <div class="hero-logo-live-stage">
-            <img class="hero-logo-live-mark" src="assets/plaiground-wordmark-live.png" alt="" width="1400" height="381" fetchpriority="high" decoding="async" />
-            <span class="hero-logo-live-shimmer"></span>
-            <span class="hero-logo-live-note"></span>
-          </div>
-        </div>
-        <h1>Autopilot for your music career</h1>
-        <p class="sub">You make the music. We handle the rest.</p>
-        <p class="hero-for">For independent artists</p>
+      <div class="wrap hero-simple">
+        <img class="home-plai" src="/for-david-fv/img/plai-hello.webp" alt="Plai waving" width="331" height="401" />
+        <h1>PLAIGROUND runs the music business so you can make the music, with humans and AI working together.</h1>
         <div class="hero-ctas">
-          <a class="btn btn-gold btn-md ba-press" href="signup.html">Join free</a>
-          <a class="btn btn-ghost btn-md" href="/song-helper">Write a song free</a>
-        </div>
-        <a class="ba-start" href="#roadmap"><span class="ba-blink">&#9654;</span> Press start</a>
-      </div>
-    </section>
-
-    <section class="hf-five" aria-label="What PLAIGROUND does">
-      <div class="hf-wrap">
-        <h2 class="hf-five-h ba-h">We run the business. You make the music.</h2>
-        <ul class="hf-icons">
-          <li><a href="/persona.html"><b>Develop</b><em>Build the artist</em></a></li>
-          <li><a href="/song-helper"><b>Make</b><em>Write with Plai</em></a></li>
-          <li><a href="/contracts"><b>Protect</b><em>Splits and rights</em></a></li>
-          <li><a href="signup.html"><b>Release</b><em>Every major store</em></a></li>
-          <li><a href="/destination"><b>Manage</b><em>Track and grow</em></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="roadmap" class="hf-panel hf-road" aria-label="Build my free roadmap">
-      <div class="hf-wrap">
-        <img class="ba-plai ba-plai-hello" src="/for-david-fv/img/plai-hello.webp" alt="Plai waving" width="331" height="401" loading="eager" decoding="async" />
-        <p class="hf-kicker">Build my free roadmap</p>
-        <h2>Your next steps, mapped.</h2>
-        <p class="hf-lead">Tell us your stage and goal. Your roadmap shows exactly what to do next.</p>
-        <div class="ba-road-bar"><div class="ba-progress" role="img" aria-label="Level 1 of 3"><span class="ba-seg on"><i>Level 1</i><b>Your stage</b></span><span class="ba-seg"><i>Level 2</i><b>Your goal</b></span><span class="ba-seg"><i>Level 3</i><b>Your roadmap</b></span></div></div>
-        <p class="hf-step1">Step 1: Where is your song?</p>
-        <div class="hf-road-picks">
-          <a href="/destination?stage=idea">Just an idea</a>
-          <a href="/destination?stage=made">It's made</a>
-          <a href="/destination?stage=out">It's out</a>
+          <a class="btn btn-gold btn-md" href="signup.html">Join free</a>
         </div>
       </div>
     </section>
 
-    <section class="hf-panel hf-lab hf-compact" aria-label="Song Lab">
+    <section class="hf-panel hf-trio hf-compact home-three" aria-label="Make it, protect it, put it out">
       <div class="hf-wrap">
-        <img class="ba-plai ba-plai-dancing" src="/for-david-fv/img/plai-dancing.webp" alt="Plai dancing" width="335" height="298" loading="eager" decoding="async" />
-        <p class="hf-kicker">Song Lab</p>
-        <h2>Your story. Your song.</h2>
-        <p class="hf-lead">Write from scratch, fix a song, or flip it. You set the vision, Plai helps.</p>
-        <a class="hf-btn ba-press" href="/song-lab">Plai Song Lab</a>
-      </div>
-    </section>
-
-    <section class="hf-panel hf-trio hf-compact" aria-label="Make it, protect it, put it out">
-      <div class="hf-wrap hf-trio-row">
-        <a href="/song-lab"><b>Make it</b><em>Song Lab, Cover Art</em></a>
-        <a href="/contracts"><b>Protect it</b><em>Splits, copyright, publishing</em></a>
-        <a href="signup.html"><b>Put it out</b><em>Every major store, EPK</em></a>
-      </div>
-      <p class="hf-wrap hf-own">Your music stays yours. Splits signed before release.</p>
-    </section>
-
-    <section class="artist-dev-band" aria-label="Artist Development">
-      <div class="wrap">
-        <a class="artist-dev-link" href="persona.html"><span>Artist Development</span> We build the artist, not just the release. <b>See how</b></a>
-      </div>
-    </section>
-
-    <section class="hf-panel hf-booked hf-compact" id="get-booked" aria-label="Get booked">
-      <div class="hf-wrap hf-booked-row">
-        <img class="hf-booked-plai" src="/for-david-fv/img/plai-dancing.webp" alt="Plai dancing" width="335" height="298" loading="eager" decoding="async" />
-        <div class="hf-booked-copy">
-          <p class="hf-kicker">Grow</p>
-          <h2>Get booked</h2>
-          <p>Indie artist? Tell us your region, genre and budget, and we will match you with paid shows and events.</p>
-          <button type="button" class="ba-start hf-booked-btn" data-get-booked>&#9654; Get booked</button>
-          <p>This is a matching request, not a confirmed booking.</p>
+        <h2>Make it. Protect it. Put it out.</h2>
+        <div class="hf-trio-row">
+          <a href="/song-lab">
+            <b>Make it</b>
+            <em>Write, shape, and finish songs with Song Lab and Plai.</em>
+            <em>You set the words. Plai helps you get them into a song.</em>
+            <em>Cover art sits in the same place.</em>
+          </a>
+          <a href="/contracts">
+            <b>Protect it</b>
+            <em>Splits and rights, written down before a song goes out.</em>
+            <em>Song registration is part of this.</em>
+            <em>PLAIGROUND is an approved BMI publisher.</em>
+          </a>
+          <a href="signup.html">
+            <b>Put it out</b>
+            <em>When the song is ready, it goes through the release flow.</em>
+            <em>You submit it, we check it, then it can go to stores.</em>
+            <em>Each step is visible before the next one starts.</em>
+          </a>
         </div>
+      </div>
+    </section>
+
+    <section class="home-after" aria-label="What happens after you submit">
+      <div class="hf-wrap">
+        <h2>What happens after you submit</h2>
+        <ol class="home-steps">
+          <li><b>Submitted</b></li>
+          <li><b>In QC</b></li>
+          <li><b>Released to stores</b></li>
+          <li><b>Live</b></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="home-cost" aria-label="What is free and what costs money">
+      <div class="hf-wrap">
+        <h2>What's free, and what costs money (and why)</h2>
+        <p>A free account lets you use the tools.</p>
+        <p>When something costs us real money, like heavy AI use, it has a limit or a price. You see that before you pay.</p>
+        <p><a class="home-textlink" href="#pricing">Plans and packs</a></p>
+      </div>
+    </section>
+
+    <section class="home-latest" aria-label="Latest from PLAIGROUND">
+      <div class="hf-wrap">
+        <h2>Latest from PLAIGROUND</h2>
+        <div class="home-latest-grid">
+          <article class="home-card" data-latest-blog>
+            <p class="home-kicker" data-blog-date>Blog</p>
+            <h3><a data-blog-title href="/blog">Latest from the blog</a></h3>
+            <p data-blog-blurb>The newest post loads here.</p>
+          </article>
+          <a class="home-card" href="/siqa/2026">
+            <p class="home-kicker">SIQA</p>
+            <h3>SIQA AI Music Awards</h3>
+            <p>Talks and awards from SIQA 2026.</p>
+          </a>
+          <a class="home-card" href="https://www.instagram.com/plaigroundmusic" target="_blank" rel="noopener">
+            <p class="home-kicker">Instagram</p>
+            <h3>@plaigroundmusic</h3>
+            <p>Photos and notes from PLAIGROUND.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-close" aria-label="Join free">
+      <div class="hf-wrap">
+        <img class="home-plai home-plai-small" src="/for-david-fv/img/plai-dancing.webp" alt="" width="120" height="107" />
+        <p class="home-closeline">All free, all ways.</p>
+        <a class="btn btn-gold btn-md" href="signup.html">Join free</a>
       </div>
     </section>
 
@@ -873,6 +1032,8 @@
       </div>
     </section>
 
+
+
   </main>
 
   <footer>
@@ -978,6 +1139,40 @@
       </div>
     </details>
   </div>
+  <script>
+  (function () {
+    var slot = document.querySelector('[data-latest-blog]');
+    if (!slot) return;
+    function fill(article) {
+      var link = article.querySelector('h3 a');
+      var date = article.querySelector('.eyebrow');
+      var blurb = article.querySelector('p:not(.eyebrow)');
+      if (!link) return;
+      slot.querySelector('[data-blog-date]').textContent = date ? date.textContent.trim() : 'Blog';
+      var title = slot.querySelector('[data-blog-title]');
+      title.textContent = link.textContent.trim();
+      title.setAttribute('href', link.getAttribute('href'));
+      slot.querySelector('[data-blog-blurb]').textContent = blurb ? blurb.textContent.trim() : '';
+    }
+    function blocked(article) {
+      return /tonegrid|toolost|too lost|suno/i.test(article.textContent || '');
+    }
+    function read(url) {
+      return fetch(url, { credentials: 'same-origin' }).then(function (res) {
+        if (!res.ok) throw new Error('blog');
+        return res.text();
+      });
+    }
+    read('/blog').catch(function () { return read('/blog.html'); }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/html');
+      var articles = doc.querySelectorAll('.tease-grid article');
+      var i;
+      for (i = 0; i < articles.length; i += 1) {
+        if (!blocked(articles[i])) { fill(articles[i]); return; }
+      }
+    }).catch(function () {});
+  })();
+  </script>
   <script src="membership.js?v=20261017free"></script>
   <script src="site.js?v=20261024acc1"></script>
   <script src="plai-welcome.js?v=20260912w1"></script>
