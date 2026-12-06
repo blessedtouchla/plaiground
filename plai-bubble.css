@@ -3,10 +3,11 @@
 .plai-bubble {
   --plai-sticky-clearance: 0px;
   position: fixed;
-  right: 24px;
-  bottom: max(24px, calc(var(--plai-sticky-clearance) + 16px));
-  z-index: 4000;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  left: max(12px, env(safe-area-inset-left));
+  right: auto;
+  bottom: max(12px, calc(var(--plai-sticky-clearance) + env(safe-area-inset-bottom, 0px)));
+  z-index: 30;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   color: #fff;
   pointer-events: none;
 }
@@ -23,8 +24,9 @@
 
 .plai-bubble-panel {
   width: min(320px, calc(100vw - 48px));
-  background: #0C0C12;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #FFFFFF;
+  color: #161616;
+  border: 1px solid rgba(22, 22, 22, 0.12);
   border-radius: 18px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   padding: 16px 16px 14px;
@@ -61,7 +63,7 @@
 
 .plai-bubble-status strong {
   display: block;
-  color: #fff;
+  color: #161616;
   font-weight: 600;
   margin-bottom: 2px;
 }
@@ -97,14 +99,14 @@
 
 .plai-bubble-msg.is-user {
   align-self: flex-end;
-  background: #7D3CFF;
+  background: #782FB1;
   color: #fff;
 }
 
 .plai-bubble-msg.is-plai {
   align-self: flex-start;
-  background: #16161C;
-  color: #fff;
+  background: #F7F0FB;
+  color: #161616;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -120,10 +122,10 @@
   flex: 1;
   min-width: 0;
   height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(22, 22, 22, 0.2);
   border-radius: 999px;
-  background: #111111;
-  color: #fff;
+  background: #FFFFFF;
+  color: #161616;
   font-family: inherit;
   font-size: 13px;
   padding: 0 12px;
@@ -133,7 +135,7 @@
 
 .plai-bubble-input:focus {
   outline: none;
-  border-color: #7D3CFF;
+  border-color: #782FB1;
 }
 
 .plai-bubble-input:disabled,
@@ -148,14 +150,14 @@
   border: none;
   border-radius: 999px;
   padding: 0 14px;
-  background: #7D3CFF;
+  background: #782FB1;
   color: #fff;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
 }
 
-.plai-bubble-send:hover:not(:disabled) { background: #8A4DFF; }
+.plai-bubble-send:hover:not(:disabled) { background: #782FB1; }
 
 .plai-bubble-actions {
   display: flex;
@@ -186,8 +188,8 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   color: #fff;
-  background: #7D3CFF;
-  box-shadow: 0 8px 24px rgba(125, 60, 255, 0.35);
+  background: #782FB1;
+  box-shadow: 0 8px 24px rgba(120, 47, 177, 0.35);
 }
 
 .plai-bubble-pill.is-text {
@@ -200,7 +202,7 @@
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
 }
 
-.plai-bubble-pill:hover { background: #8A4DFF; }
+.plai-bubble-pill:hover { background: #782FB1; }
 
 .plai-bubble-pill.is-text:hover { background: #22222C; }
 
@@ -232,10 +234,10 @@
 }
 
 .plai-bubble[data-state="reconnecting"] .plai-bubble-dot {
-  background: #F5C542;
+  background: #F3CB47;
 }
 
-.plai-bubble[data-state="error"] .plai-bubble-dot { background: #FF3C8E; }
+.plai-bubble[data-state="error"] .plai-bubble-dot { background: #782FB1; }
 
 .plai-bubble[data-state="talking"] .plai-bubble-dot {
   box-shadow: 0 0 0 4px rgba(63, 224, 122, 0.18);
@@ -365,7 +367,7 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-.plai-bubble-chip:hover { background: #F5C542; }
+.plai-bubble-chip:hover { background: #F3CB47; }
 
 .plai-bubble-chip.is-on {
   box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.28);
@@ -379,10 +381,25 @@
 .plai-bubble[hidden] { display: none !important; }
 
 /* Phone: same collapsed gold chip, still above any sticky bottom bar. */
+@media (max-width: 899px) {
+  .plai-bubble-chip {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 0;
+    letter-spacing: 0;
+  }
+  .plai-bubble-chip::before {
+    content: "P";
+    font-size: 16px;
+    letter-spacing: 0;
+    color: #161616;
+  }
+}
 @media (max-width: 720px) {
   .plai-bubble {
-    right: 12px;
-    left: auto;
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
     top: auto;
   }
   .plai-bubble-shell {
