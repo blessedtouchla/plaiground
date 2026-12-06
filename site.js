@@ -380,6 +380,11 @@
     var links = header.querySelector(".nav-links");
     var actions = header.querySelector(".nav-actions");
     if (!inner || (!links && !actions)) return;
+    var join = actions && actions.querySelector("a");
+    if (join && /signup\.html/.test(join.getAttribute("href") || "")) {
+      join.className = "btn btn-gold btn-sm";
+      join.textContent = "Join free";
+    }
 
     var drawer = inner.querySelector(".nav-drawer");
     if (!drawer) {
@@ -752,7 +757,7 @@
   }
 
   function ensurePublicRoadmap(links) {
-    if (!links || !links.querySelectorAll) return;
+    if (!links || !links.querySelectorAll || links.getAttribute("data-home-groups") === "1") return;
     var existing = null;
     Array.prototype.forEach.call(links.querySelectorAll("a"), function (anchor) {
       if (existing) return;
@@ -903,7 +908,7 @@
   }
 
   function ensureWhatsNewPublic(links) {
-    if (!links || !links.querySelector) return;
+    if (!links || !links.querySelector || links.getAttribute("data-home-groups") === "1") return;
     if (!links.querySelector('[data-nav-group="whats-new"]')) {
       var group = makeNavGroup("whats-new", "What's new");
       var menu = group.querySelector(".nav-group-menu");
@@ -1110,18 +1115,64 @@
         var a = document.createElement("a"); a.setAttribute("href", x.href); a.textContent = x.label; buckets[id].push(a);
       });
     });
+    function pushUnique(bucket, node) {
+      if (!node) return;
+      var href = String(node.getAttribute("href") || "");
+      var label = String(node.textContent || "").replace(/\s+/g, " ").trim();
+      var dup = buckets[bucket].some(function (a) {
+        return String(a.getAttribute("href") || "") === href && String(a.textContent || "").replace(/\s+/g, " ").trim() === label;
+      });
+      if (!dup) buckets[bucket].unshift(node);
+    }
+    ["song-helper", "style-generator", "prompt-generator"].forEach(function (id) {
+      if (keep[id]) pushUnique("make", keep[id].querySelector("a"));
+    });
+    if (keep["whats-new"]) {
+      Array.prototype.forEach.call(keep["whats-new"].querySelectorAll("a"), function (a) { pushUnique("grow", a); });
+    }
+    var blog = null;
+    ["make", "protect", "out", "grow"].forEach(function (id) {
+      buckets[id] = buckets[id].filter(function (a) {
+        var href = String(a.getAttribute("href") || "");
+        var label = String(a.textContent || "").replace(/\s+/g, " ").trim();
+        if (label === "Blog" || /(?:^|\/)blog(?:\.html)?$/.test(href)) {
+          if (!blog) blog = a;
+          return false;
+        }
+        return true;
+      });
+    });
+    if (!blog) {
+      blog = document.createElement("a");
+      blog.setAttribute("href", "/blog.html");
+      blog.textContent = "Blog";
+    }
     while (links.firstChild) links.removeChild(links.firstChild);
-    if (keep["song-helper"]) links.appendChild(keep["song-helper"]);
-    if (keep["style-generator"]) links.appendChild(keep["style-generator"]);
-    if (keep["prompt-generator"]) links.appendChild(keep["prompt-generator"]);
-    if (keep["whats-new"]) links.appendChild(keep["whats-new"]);
-    HOME_GROUPS.forEach(function (g) {
-      if (!buckets[g.id].length) return;
-      var group = makeNavGroup(g.id, g.label);
+    var labels = { make: "Make", protect: "Protect", out: "Release", grow: "More" };
+    ["make", "protect", "out"].forEach(function (id) {
+      if (!buckets[id].length) return;
+      var group = makeNavGroup(id, labels[id]);
       var menu = group.querySelector(".nav-group-menu");
-      buckets[g.id].forEach(function (a) { a.removeAttribute("style"); menu.appendChild(a); });
+      buckets[id].forEach(function (a) { a.removeAttribute("style"); menu.appendChild(a); });
       links.appendChild(group);
     });
+    var blogWrap = document.createElement("div");
+    blogWrap.className = "nav-group nav-group-link";
+    blogWrap.setAttribute("data-nav-group", "stories");
+    blog.removeAttribute("style");
+    blogWrap.appendChild(blog);
+    links.appendChild(blogWrap);
+    var placed = {};
+    ["make", "protect", "out"].forEach(function (id) {
+      buckets[id].forEach(function (a) { placed[String(a.getAttribute("href") || "")] = 1; });
+    });
+    buckets.grow = buckets.grow.filter(function (a) { return !placed[String(a.getAttribute("href") || "")]; });
+    if (buckets.grow.length) {
+      var more = makeNavGroup("grow", labels.grow);
+      var moreMenu = more.querySelector(".nav-group-menu");
+      buckets.grow.forEach(function (a) { a.removeAttribute("style"); moreMenu.appendChild(a); });
+      links.appendChild(more);
+    }
     links.setAttribute("data-home-groups", "1");
   }
 
@@ -1207,23 +1258,24 @@
 
   function ensureCreateToolsPublic(links) {
     if (!links || !links.querySelector) return;
-    var after = links.querySelector('[data-nav-group="song-helper"]');
+    var menu = links.querySelector('[data-nav-group="make"] .nav-group-menu') || links;
     CREATE_TOOL_LINKS.forEach(function (item) {
-      var group = links.querySelector('[data-nav-group="' + item.group + '"]');
-      if (!group) {
-        group = document.createElement("div");
-        group.className = "nav-group nav-group-link";
-        group.setAttribute("data-nav-group", item.group);
+      var found = null;
+      Array.prototype.forEach.call(links.querySelectorAll("a"), function (anchor) {
+        if (found) return;
+        var href = anchor.getAttribute("href") || "";
+        if (href === item.href || href === item.href + ".html") found = anchor;
+      });
+      if (found) {
+        found.textContent = item.label;
+        return;
       }
-      var anchor = group.querySelector("a") || document.createElement("a");
+      var anchor = document.createElement("a");
       anchor.setAttribute("href", item.href);
       anchor.href = item.href;
       anchor.textContent = item.label;
       if (whatsNewCurrent(item.href)) anchor.setAttribute("aria-current", "page");
-      if (!anchor.parentNode) group.appendChild(anchor);
-      if (after && after.parentNode === links) links.insertBefore(group, after.nextSibling);
-      else links.appendChild(group);
-      after = group;
+      menu.appendChild(anchor);
     });
   }
 

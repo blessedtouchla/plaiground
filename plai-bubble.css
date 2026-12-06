@@ -3,9 +3,10 @@
 .plai-bubble {
   --plai-sticky-clearance: 0px;
   position: fixed;
-  right: 24px;
-  bottom: max(24px, calc(var(--plai-sticky-clearance) + 16px));
-  z-index: 4000;
+  left: max(12px, env(safe-area-inset-left));
+  right: auto;
+  bottom: max(12px, calc(var(--plai-sticky-clearance) + env(safe-area-inset-bottom, 0px)));
+  z-index: 30;
   font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   color: #fff;
   pointer-events: none;
@@ -380,10 +381,25 @@
 .plai-bubble[hidden] { display: none !important; }
 
 /* Phone: same collapsed gold chip, still above any sticky bottom bar. */
+@media (max-width: 899px) {
+  .plai-bubble-chip {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 0;
+    letter-spacing: 0;
+  }
+  .plai-bubble-chip::before {
+    content: "P";
+    font-size: 16px;
+    letter-spacing: 0;
+    color: #161616;
+  }
+}
 @media (max-width: 720px) {
   .plai-bubble {
-    right: 12px;
-    left: auto;
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
     top: auto;
   }
   .plai-bubble-shell {

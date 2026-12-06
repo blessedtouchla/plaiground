@@ -9279,9 +9279,10 @@ body .nav-inner {
   row-gap: 8px;
 }
 body .nav-links {
-  white-space: normal;
-  flex-wrap: wrap;
-  max-width: min(920px, 62vw);
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  max-width: none;
+  gap: 6px;
 }
 body .nav-links a, body .nav-group-toggle, body .btn {
   white-space: normal;
@@ -9297,6 +9298,164 @@ body .menu-toggle-bars {
     linear-gradient(#161616, #161616) 0 4.5px / 100% 2px no-repeat,
     linear-gradient(#161616, #161616) 0 9px / 100% 2px no-repeat;
 }
+body {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+.nav-group-menu,
+.nav-submenu,
+.nav.nav-open .nav-drawer {
+  background: #FFFFFF;
+  color: #161616;
+  border-color: rgba(22, 22, 22, 0.12);
+}
+.nav-group-menu > a,
+.nav-submenu a,
+.nav.nav-open .nav-links a,
+.nav.nav-open .nav-group-toggle {
+  color: #161616;
+}
+.nav-links a:hover,
+.nav-links a.active,
+.nav-group-toggle:hover {
+  color: #161616;
+}
+.hj-map {
+  padding-left: 72px;
+  padding-right: 72px;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+@media (max-width: 899px) {
+  body.home-portal .hero {
+    min-height: calc(100svh - 8px);
+    padding-bottom: 88px;
+    box-sizing: border-box;
+  }
+  .hw-top { padding-bottom: 96px; }
+}
+.st.on,
+.st.on b,
+.st.on span {
+  color: #FFFFFF;
+}
+body .side,
+body .flow-top,
+body .upload-page .upload-quiet-card,
+body .upload-page .upload-credits-card,
+body .upload-page .upload-lyrics-card,
+body .audio-bar,
+body .flow-card,
+body .modal,
+body dialog,
+body .sheet,
+body .owner-desk,
+body .admin-card {
+  background: #FFFFFF;
+  color: #161616;
+}
+body .side-nav a {
+  color: #2E2E2E;
+}
+body .side-nav a:hover {
+  background: #F7F0FB;
+  color: #161616;
+}
+body .side-nav a.on {
+  background: #782FB1;
+  color: #FFFFFF;
+}
+body.app .card,
+body.app .panel,
+body.app table,
+body.app .stat,
+body.app .dash-card,
+body.app .settings-card,
+body.app .account-card,
+body.flow-menu .card,
+body.flow-menu .panel,
+body .upload-page .card,
+body .upload-page fieldset {
+  background: #FFFFFF;
+  color: #161616;
+  border-color: rgba(22, 22, 22, 0.14);
+}
+body .menu-toggle,
+body .menu-toggle-text {
+  color: #161616;
+  border-color: rgba(22, 22, 22, 0.28);
+}
+body .menu-toggle-bars {
+  background:
+    linear-gradient(#161616, #161616) 0 0 / 100% 2px no-repeat,
+    linear-gradient(#161616, #161616) 0 4.5px / 100% 2px no-repeat,
+    linear-gradient(#161616, #161616) 0 9px / 100% 2px no-repeat;
+}
+@media (min-width: 1181px) {
+  body .public-menu-toggle { display: none !important; }
+}
 @media (max-width: 800px) {
   body .nav-links { max-width: none; }
+}
+body .side.side-fresh,
+body .release-board,
+body .dash-shortcut,
+body .catalog-stats,
+body.attest-page .choice,
+body.attest-page .choice[data-made-how],
+body.attest-page .attest-actions,
+body.attest-page .flow-actions,
+body .auth-toggle,
+body .field input,
+body .field select,
+body .field textarea,
+body .artist-platform-row select,
+body .artist-platform-row input {
+  background: #FFFFFF;
+  color: #161616;
+  border-color: rgba(22, 22, 22, 0.16);
+}
+body .release-sleeve:not(.is-filled) .art.release-sleeve-face {
+  background: #FFF8E8;
+  border-color: #F3CB47;
+  color: #161616;
+}
+body .side.side-fresh .side-nav a,
+body .side.side-fresh .side-nav a.side-roadmap,
+body .side.side-fresh .side-nav a.side-roadmap:hover {
+  color: #161616;
+  background: transparent;
+}
+body .side.side-fresh .side-nav a.on,
+body .side.side-fresh .side-nav a.side-roadmap.on,
+body .side.side-fresh .side-nav a:hover {
+  background: #F7F0FB;
+  color: #161616;
+}
+body .side.side-fresh .side-nav a.on {
+  background: #782FB1;
+  color: #FFFFFF;
+}
+body .side.side-fresh .side-nav .side-label,
+body .side.side-fresh .side-nav [data-whats-new="label"] {
+  color: #782FB1;
+}
+body .upload-page .upload-type-toggle,
+body.app .tabs,
+body .stage-chip,
+body .upload-page .stage-chip.chip-audio,
+body .upload-page .stage-chip.chip-cover {
+  background: #FFFFFF;
+  color: #161616;
+  border-color: rgba(22, 22, 22, 0.2);
+}
+body .upload-page .upload-type-toggle a.on,
+body .app .tabs a.on,
+body .stage-chip.is-on {
+  background: #782FB1;
+  color: #FFFFFF;
+}
+body .field select.details-select {
+  background-color: #FFFFFF;
+  color: #161616;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23161616' d='M1 1.2 6 6.2 11 1.2'/></svg>");
 }
