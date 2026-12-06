@@ -23,8 +23,9 @@
 
 .plai-bubble-panel {
   width: min(320px, calc(100vw - 48px));
-  background: #0C0C12;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #FFFFFF;
+  color: #161616;
+  border: 1px solid rgba(22, 22, 22, 0.12);
   border-radius: 18px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   padding: 16px 16px 14px;
@@ -61,7 +62,7 @@
 
 .plai-bubble-status strong {
   display: block;
-  color: #fff;
+  color: #161616;
   font-weight: 600;
   margin-bottom: 2px;
 }
@@ -103,8 +104,8 @@
 
 .plai-bubble-msg.is-plai {
   align-self: flex-start;
-  background: #16161C;
-  color: #fff;
+  background: #F7F0FB;
+  color: #161616;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -120,10 +121,10 @@
   flex: 1;
   min-width: 0;
   height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(22, 22, 22, 0.2);
   border-radius: 999px;
-  background: #111111;
-  color: #fff;
+  background: #FFFFFF;
+  color: #161616;
   font-family: inherit;
   font-size: 13px;
   padding: 0 12px;

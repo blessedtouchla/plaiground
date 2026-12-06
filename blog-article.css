@@ -67,7 +67,7 @@
 }
 
 .post-col .post-lede {
-  color: #fff;
+  color: #161616;
   font-size: clamp(1.4rem, 2.5vw, 1.75rem);
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -76,7 +76,7 @@
 }
 
 .post-col .post-beat {
-  color: #fff;
+  color: #161616;
   font-size: clamp(1.25rem, 2.2vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -84,7 +84,7 @@
 }
 
 .post-col h2 {
-  color: #fff;
+  color: #161616;
   font-size: clamp(1.65rem, 3vw, 2.15rem);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -97,7 +97,7 @@
 }
 
 .post-col strong {
-  color: #fff;
+  color: #161616;
   font-weight: 600;
 }
 
@@ -107,7 +107,7 @@
 }
 
 .post-col a:not(.btn):hover {
-  color: #fff;
+  color: #5C2488;
 }
 
 .post-break {
