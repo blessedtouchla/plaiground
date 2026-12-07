@@ -28,6 +28,10 @@ assert.ok(!/[—–]/.test(main + css + js));
 assert.ok(!/Suno|ToneGrid|TooLost|Too Lost|human first/i.test(main + js));
 assert.ok(/prefers-reduced-motion:\s*reduce/.test(css));
 assert.ok(js.includes('HookWarmup') && js.includes('sampleTitles'));
+assert.ok(!main.includes('class="pg-door"'), 'boxed door grid is gone');
+assert.ok(main.includes('id="pg-pop-make"') && main.includes('id="pg-pop-protect"') && main.includes('id="pg-pop-out"') && main.includes('id="pg-pop-around"'));
+assert.ok(main.includes('A cartoon playground under a cream sky'));
+assert.ok(css.includes('.pg-flag') && css.includes('.pg-balloon'));
 assert.ok(html.includes('lib/hook-warmup.js'));
 
 function cleanPath(value) {

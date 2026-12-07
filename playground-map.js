@@ -140,3 +140,39 @@
     });
   }
 })();
+
+(function () {
+  var scene = document.querySelector('[data-pg-scene]');
+  var spots = document.querySelectorAll('[data-pg-open]');
+  function point(id) {
+    if (scene) scene.setAttribute('data-point', id || '');
+  }
+  Array.prototype.forEach.call(spots, function (btn) {
+    var id = btn.getAttribute('data-pg-open');
+    var dialog = document.getElementById('pg-pop-' + id);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function () {
+      if (!dialog || !dialog.showModal) return;
+      dialog.showModal();
+      btn.setAttribute('aria-expanded', 'true');
+    });
+    btn.addEventListener('mouseenter', function () { point(id); });
+    btn.addEventListener('focus', function () { point(id); });
+    btn.addEventListener('mouseleave', function () { point(''); });
+    btn.addEventListener('blur', function () { point(''); });
+    if (!dialog) return;
+    dialog.addEventListener('close', function () {
+      btn.setAttribute('aria-expanded', 'false');
+      point('');
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('[data-pg-close]'), function (close) {
+      close.addEventListener('click', function () { dialog.close(); });
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('a[href="#pricing"]'), function (link) {
+      link.addEventListener('click', function () { dialog.close(); });
+    });
+  });
+})();
