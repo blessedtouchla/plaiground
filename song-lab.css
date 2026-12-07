@@ -18,8 +18,8 @@ body.song-lab-notebook {
 html, body.song-lab-notebook { margin: 0; }
 body.song-lab-notebook {
   padding-top: 96px;
-  font-family: var(--sans); color: var(--paper); min-height: 100vh;
-  background-color: oklch(0.19 0.018 45);
+  font-family: var(--sans); color: var(--ink); min-height: 100vh;
+  background-color: #FFFFFF;
   background-image:
     radial-gradient(ellipse 70% 45% at 50% 0%, oklch(0.55 0.1 70 / 0.28), transparent 70%),
     radial-gradient(ellipse 60% 50% at 100% 100%, oklch(0.45 0.12 350 / 0.12), transparent 70%),
@@ -141,20 +141,20 @@ main { padding: 18px 20px 24px; max-width: 1280px; margin: 0 auto; }
 
 /* Lobby. Warm desk, lamp pool, colored bays. Home screen only. */
 body.song-lab-notebook {
-  --desk: oklch(0.19 0.018 45);
-  --desk-2: oklch(0.25 0.028 50);
-  --paper-lab: oklch(0.965 0.028 92);
-  --ink-lab: oklch(0.3 0.1 265);
-  --console: oklch(0.14 0.008 260);
-  --console-2: oklch(0.21 0.01 260);
-  --pad-edge: oklch(0.2 0.008 260);
+  --desk: #FFFFFF;
+  --desk-2: #FFF8E8;
+  --paper-lab: #161616;
+  --ink-lab: #161616;
+  --console: #FFFFFF;
+  --console-2: #F7F0FB;
+  --pad-edge: rgba(22, 22, 22, 0.16);
   --led: oklch(0.64 0.25 27);
   --gold: oklch(0.82 0.16 85);
   --hl-yellow: oklch(0.9 0.19 108);
   --hl-blue: oklch(0.82 0.12 220);
   --hl-green: oklch(0.86 0.2 142);
   --hl-pink: oklch(0.78 0.18 350);
-  --muted: oklch(0.75 0.03 80);
+  --muted: #3A3A3A;
   --font-marker: "Permanent Marker", "Comic Sans MS", cursive;
   --font-hand: "Kalam", "Segoe Print", cursive;
   --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -611,8 +611,45 @@ body.song-lab-notebook.on-home #screen-home { display: block; }
 
 /* About Song Lab block: answer-first text and quick answers for search and AI readers (added Dec 1, 2026). */
 body.song-lab-notebook .lab-about { max-width: 64rem; margin: 28px auto 0; padding: 18px 12px 28px; border-top: 1px dashed rgba(255,255,255,.2); }
-body.song-lab-notebook .lab-about h2 { font-family: var(--font-label, var(--sans)); font-size: 18px; letter-spacing: .04em; margin: 0 0 10px; color: var(--paper); }
-body.song-lab-notebook .lab-about .seo-answer { color: var(--paper); font-size: 18px; }
-body.song-lab-notebook .lab-about .seo-faq-item { margin: 0 0 10px; font-size: 17px; line-height: 1.5; color: oklch(0.965 0.028 92 / 0.88); }
+body.song-lab-notebook .lab-about h2 { font-family: var(--font-label, var(--sans)); font-size: 18px; letter-spacing: .04em; margin: 0 0 10px; color: var(--ink); }
+body.song-lab-notebook .savebar,
+body.song-lab-notebook header.desk-top,
+body.song-lab-notebook .chat,
+body.song-lab-notebook .map,
+body.song-lab-notebook .couch-form textarea,
+body.song-lab-notebook .how-strip {
+  background: #FFFFFF;
+  color: #161616;
+}
+body.song-lab-notebook .desk-auth,
+body.song-lab-notebook .desk-book,
+body.song-lab-notebook .plai-style button,
+body.song-lab-notebook .what-title,
+body.song-lab-notebook .home-head,
+body.song-lab-notebook .age-note,
+body.song-lab-notebook .lobby-aside,
+body.song-lab-notebook .chat h3,
+body.song-lab-notebook .lab-about,
+body.song-lab-notebook .lab-about .seo-answer,
+body.song-lab-notebook .lab-about .seo-more a {
+  color: #161616;
+}
+body.song-lab-notebook #desk-save,
+body.song-lab-notebook .hook-go {
+  background: #F3CB47;
+  color: #161616;
+  border-color: #F3CB47;
+}
+body.song-lab-notebook .reply .say,
+body.song-lab-notebook .tabs button,
+body.song-lab-notebook .btn:not(.btn-gold):not(.btn-purple) {
+  background: #FFFFFF;
+  color: #161616;
+  border-color: rgba(22, 22, 22, 0.28);
+}
+body.song-lab-notebook .btn-gold { background: #F3CB47; color: #161616; }
+body.song-lab-notebook .btn-purple { background: #782FB1; color: #FFFFFF; }
+body.song-lab-notebook .lab-about .seo-answer { color: #161616; font-size: 18px; }
+body.song-lab-notebook .lab-about .seo-faq-item { margin: 0 0 10px; font-size: 17px; line-height: 1.5; color: #2E2E2E; }
 body.song-lab-notebook .lab-about .seo-more { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
-body.song-lab-notebook .lab-about .seo-more a { min-height: 44px; display: inline-flex; align-items: center; color: var(--paper); text-decoration: underline; }
+body.song-lab-notebook .lab-about .seo-more a { min-height: 44px; display: inline-flex; align-items: center; color: #782FB1; text-decoration: underline; }
