@@ -1124,8 +1124,8 @@
   document.querySelectorAll('[data-door]').forEach(function (button) {
     button.addEventListener('click', function () {
       var door = button.getAttribute('data-door');
-      if (door === 'improve') { window.location.href = '/ai-lyrics-generator?start=page'; return; }
-      if (door === 'transform') { window.location.href = '/ai-lyrics-generator?start=based'; return; }
+      if (door === 'improve') { window.location.href = '/lyric-helper?start=page'; return; }
+      if (door === 'transform') { window.location.href = '/lyric-helper?start=based'; return; }
       if (door === 'couch') {
         state.screen = 'home';
         render();

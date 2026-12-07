@@ -57,7 +57,7 @@ const pages = {
   'cover-art.html': '/album-cover-maker',
   'epk.html': '/epk-maker',
   'split-sheet-template.html': '/split-sheet-template',
-  'song-helper.html': '/ai-lyrics-generator'
+  'song-helper.html': '/lyric-helper'
 };
 
 const related = [
@@ -68,7 +68,7 @@ const related = [
   '/album-cover-maker',
   '/epk-maker',
   '/split-sheet-template',
-  '/ai-lyrics-generator',
+  '/lyric-helper',
   '/ipi-guide',
   '/how-it-works'
 ];
@@ -140,7 +140,7 @@ assert.strictEqual(new Set(locs).size, locs.length, 'sitemap locs are unique');
   'https://www.wannaplai.com/ai-labels',
   'https://www.wannaplai.com/album-cover-maker',
   'https://www.wannaplai.com/epk-maker',
-  'https://www.wannaplai.com/ai-lyrics-generator',
+  'https://www.wannaplai.com/lyric-helper',
   'https://www.wannaplai.com/blog/how-to-get-your-music-on-spotify',
   'https://www.wannaplai.com/blog/distributor-for-ai-assisted-music',
   'https://www.wannaplai.com/blog/what-is-an-ipi-number',
@@ -157,6 +157,7 @@ assert.strictEqual(new Set(locs).size, locs.length, 'sitemap locs are unique');
 // Redirected or duplicate URLs must stay out of the sitemap (Search Console: "Google chose different canonical than user").
 [
   'https://www.wannaplai.com/battle',
+  'https://www.wannaplai.com/ai-lyrics-generator',
   'https://www.wannaplai.com/epk',
   'https://www.wannaplai.com/cover-art',
   'https://www.wannaplai.com/split-sheet-template'
@@ -175,10 +176,25 @@ assert.strictEqual(new Set(locs).size, locs.length, 'sitemap locs are unique');
   'blog-epk-examples.html'
 ].forEach(function (file) {
   const html = read(file);
-  const toolHits = ['/distribution', '/split-sheets', '/split-sheet-template', '/guides/get-on-spotify', '/ai-labels', '/album-cover-maker', '/epk-maker', '/ai-lyrics-generator'].filter(function (href) {
+  const toolHits = ['/distribution', '/split-sheets', '/split-sheet-template', '/guides/get-on-spotify', '/ai-labels', '/album-cover-maker', '/epk-maker', '/lyric-helper'].filter(function (href) {
     return html.includes('href="' + href + '"');
   });
   assert.ok(toolHits.length >= 2, file + ' should link back to tool pages');
 });
+
+const aboutDesc = read('about.html').match(/<meta name="description" content="([^"]+)"/)[1];
+const contactDesc = read('contact.html').match(/<meta name="description" content="([^"]+)"/)[1];
+const publishingDesc = read('publishing.html').match(/<meta name="description" content="([^"]+)"/)[1];
+assert.notStrictEqual(aboutDesc, contactDesc);
+assert.notStrictEqual(aboutDesc, publishingDesc);
+assert.notStrictEqual(contactDesc, publishingDesc);
+[aboutDesc, contactDesc, publishingDesc].forEach(function (desc) {
+  assert.ok(desc.length >= 70 && desc.length <= 165, desc);
+  assert.ok(!/—|–/.test(desc));
+  assert.ok(!/A&amp;R, press kits, pitching, and distribution/.test(desc));
+});
+assert.ok(/transparency/.test(aboutDesc));
+assert.ok(/one business day/.test(contactDesc));
+assert.ok(/split sheet/.test(publishingDesc) && /societies/i.test(publishingDesc));
 
 console.log('seo-pages.test.js ok');
