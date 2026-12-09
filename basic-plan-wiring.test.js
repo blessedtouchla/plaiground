@@ -13,8 +13,9 @@ function run() {
   assert.ok(index.indexOf('href="signup.html?plan=basic"') !== -1);
   assert.ok(index.indexOf('data-plan="basic"') !== -1);
   assert.ok(index.indexOf('Join free') !== -1);
-  assert.ok(index.indexOf('$0') !== -1);
-  assert.ok(index.indexOf('$2.49') !== -1);
+  assert.ok(index.indexOf('Release your music free') !== -1);
+  assert.ok(index.indexOf('All free, all ways.') !== -1);
+  assert.ok(index.indexOf('$2.49') === -1);
   assert.ok(!/for life|for the life of the account/i.test(index));
   assert.ok(index.indexOf('Unlimited releases') === -1);
 

@@ -3654,7 +3654,7 @@
     return 'month';
   }
 
-  var PRO_ALBUM_UPGRADE_COPY = 'A longer album may need an extra one-time fee. The amount is shown before you pay. Nothing is charged until you submit.';
+  var PRO_ALBUM_UPGRADE_COPY = 'Albums are included with your free account. Nothing is charged to submit. All free, all ways.';
 
   function showCreatorAlbumUpgrade(me) {
     var interval = billingIntervalOf(me);
@@ -3662,7 +3662,7 @@
     setPanelHidden(box, false);
     var link = document.querySelector('[data-album-pro-confirm]');
     if (link && link.setAttribute) {
-      link.setAttribute('href', 'plan-confirm.html?plan=pro&interval=' + encodeURIComponent(interval));
+      link.setAttribute('href', 'signup.html');
     }
     setStatus('tg-status', PRO_ALBUM_UPGRADE_COPY);
     markStatusError(true);

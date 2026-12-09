@@ -261,7 +261,7 @@
       status: 'live',
       href: '/#pricing',
       link: 'Sync add-on',
-      what: 'A sync add-on for film, TV, games, and ads. The price is on Plans and Pricing. No placement promise.',
+      what: 'Sync sits with your free account, for film, TV, games, and ads. No placement promise.',
       get: 'The sync add-on. No placement promise. People check the work.',
       who: 'Plai, with people checking the work.',
       why: {

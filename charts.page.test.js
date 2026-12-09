@@ -264,7 +264,7 @@ function run() {
     assert.ok(!/<a class="logo"[^>]*href="index\.html"/.test(header[0]), file + ' logo must not use a relative index.html');
     assert.ok(/href="\/login\.html">Log in<\/a>/.test(header[0]), file + ' Log in is root-absolute');
     assert.ok(/href="\/how-it-works\.html">How it works<\/a>/.test(header[0]), file + ' Menu How it works is root-absolute');
-    assert.ok(/href="\/index\.html#pricing">Plans and Pricing<\/a>/.test(header[0]), file + ' Menu Plans and Pricing is root-absolute');
+    assert.ok(/href="\/index\.html#pricing">All free<\/a>/.test(header[0]), file + ' Menu All free is root-absolute');
     assert.ok(/href="\/faq\.html">FAQ<\/a>/.test(header[0]), file + ' Menu FAQ is root-absolute');
   });
 
