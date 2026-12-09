@@ -53,7 +53,7 @@ function run() {
   assert.ok(/class="btn btn-gold btn-md" href="signup\.html">Join free</.test(indexHero[0]), 'homepage gold CTA is Join free');
   assert.ok(!/<section class="hero"[\s\S]*Join for free/.test(index), 'hero does not keep a second Join for free primary');
   assert.ok(!/Put my team to work/.test(indexHero[0]), 'hero keeps a single primary');
-  assert.ok(/class="steps distro-pipe"[\s\S]*<p class="eyebrow">Distribution<\/p>[\s\S]*\$2\.49 per song[\s\S]*href="signup\.html">Distribute my song</.test(index), 'homepage store section names Distribution and the release button');
+  assert.ok(/Release your music free/.test(index), 'homepage leads with a free release');
 
   const how = read('how-it-works.html');
   const howAppCopy = read('how.html');
@@ -62,7 +62,7 @@ function run() {
   assert.ok(/id="distribute"/.test(how) && /We also get the release on the stores\./.test(how), 'store delivery stays a supporting line');
   const howHero = how.match(/<section class="page-hero[\s\S]*?<\/section>/) || [''];
   assert.ok(!/\$2\.49/.test(howHero[0]), 'how-it-works does not lead with the per-song price');
-  assert.ok(/<p class="eyebrow">Distribution<\/p>[\s\S]*\$2\.49 per song[\s\S]*Distribution is optional[\s\S]*href="signup\.html">Distribute my song</.test(how), 'distribute section names the phase, the price, and the release button');
+  assert.ok(/All free, all ways\./.test(how), 'how-it-works says releasing is free');
   assert.ok(/id="after-upload"/.test(how) && /Package the act\./.test(how), 'After upload track packages the act');
   assert.ok(how.includes('<h3>Upload</h3>') && how.includes('<h3>Release</h3>') && how.includes('<h3>Get paid</h3>'), 'Distribute steps stay Upload / Release / Get paid');
   assert.ok(/Label clearly/.test(how) && /A&amp;R optional/.test(how), 'After upload names label, then optional A&R');
@@ -227,7 +227,7 @@ function run() {
   PUBLIC_PAGES.forEach(function (file) {
     const html = read(file);
     assert.ok(/<a class="logo"[^>]*href="(?:\/index\.html|index\.html|\/)"/.test(html), file + ' top-left wordmark must be a real public homepage link');
-    assert.ok(html.includes('href="index.html#pricing">Plans and Pricing</a>'), file + ' must rename Pricing to Plans and Pricing');
+    assert.ok(html.includes('href="index.html#pricing">All free</a>'), file + ' must rename Pricing to All free');
     assert.ok(!html.includes('Learn more: Basic'), file + ' does not list Basic as a plan hero');
     assert.ok(!html.includes('Learn more: Creator'), file + ' does not list Creator as a plan hero');
     assert.ok(!html.includes('Learn more: Pro'), file + ' does not list Pro as a plan hero');
@@ -254,7 +254,7 @@ function run() {
     assert.ok(/data-nav-group="listen"[\s\S]*SIQA Charts/.test(nav[0]), file + ' Listen keeps SIQA Charts');
     assert.ok(/data-nav-group="stories"[\s\S]*href="[^"]*blog\.html"[^>]*>Blog<\/a>/.test(nav[0]), file + ' Stories is Blog');
     assert.ok(!/href="[^"]*video-collect\.html"/.test(nav[0]) && !/href="[^"]*sync\.html"/.test(nav[0]), file + ' public nav does not add Sync or Video Collect');
-    assert.ok(nav[0].includes('href="index.html#pricing">Plans and Pricing</a>'), file + ' Plans and Pricing must stay a real compare-page link');
+    assert.ok(nav[0].includes('href="index.html#pricing">All free</a>'), file + ' All free must stay a real compare-page link');
     assert.ok(!nav[0].includes('Learn more: Basic') && !nav[0].includes('Learn more: Creator') && !nav[0].includes('Learn more: Pro'), file + ' Product nav does not nest Basic / Creator / Pro as plan heroes');
     const header = html.match(/<header class="nav">[\s\S]*?<\/header>/);
     assert.ok(header && /class="public-header-tools"[\s\S]*Log in/.test(header[0]), file + ' Log in stays a top header link');
@@ -289,23 +289,23 @@ function run() {
   assert.ok(/Payouts only after real royalties arrive/i.test(royalties), 'payouts wait for real royalties');
   assert.ok(/Every artist can see totals and withdraw them/i.test(royalties), 'every artist can see totals and withdraw');
   assert.ok(/Payouts are quarterly, with a \$10 minimum/i.test(royalties), 'royalties page keeps the quarterly $10 minimum');
-  assert.ok(/shown before you pay/i.test(royalties), 'optional prices are shown before you pay');
+  assert.ok(/All free, all ways\./.test(royalties), 'royalties page says every service is free');
   assert.ok(!/\$14\.99/.test(royalties) && !/\$19\.99/.test(royalties), 'royalties page does not restate old plan prices');
   assert.ok(!/Keep 100% of your royalties/i.test(royalties), 'do not invent keep-100% copy');
 
   const faqPaid = read('faq.html');
   assert.ok(faqPaid.includes('href="royalties.html">How you get paid</a>'), 'FAQ links to How you get paid');
   assert.ok(/PLAIGROUND takes no commission/i.test(faqPaid), 'FAQ commission answer matches the lock');
-  assert.ok(read('index.html').includes('href="royalties.html">How you get paid</a>'), 'Plans and Pricing landing links Get paid to the royalties page');
+  assert.ok(read('index.html').includes('href="royalties.html">How you get paid</a>'), 'All free landing links Get paid to the royalties page');
   assert.ok(read('how-it-works.html').includes('href="royalties.html">How you get paid</a>'), 'How it works Get paid step links the royalties page');
   assert.ok(read('creator.html').includes('href="royalties.html">How you get paid</a>'), 'Creator Learn more links Get paid to the royalties page');
   assert.ok(read('basic.html').includes('href="royalties.html">How you get paid</a>'), 'Basic Learn more links the royalties page from the existing payout copy');
 
-  assert.ok(index.includes('class="plans price-ladder"'), 'landing still has the public price ladder');
-  assert.ok(index.includes('plan-name">Free account</div>'), 'free account is the $0 card');
-  assert.ok(/class="distro-addon">Distribute: <strong>\$2\.49<\/strong> per song \(add-on after you create an account\)/.test(index), 'distribute is a short add-on line, not a plan card');
+  assert.ok(index.includes('id="pricing"'), 'landing keeps the membership anchor');
+  assert.ok(/Release your music free/.test(index), 'membership leads with a free release');
+  assert.ok(/All free, all ways\./.test(index), 'membership uses the free tagline');
   assert.ok(!/plan-name">Distribute</.test(index) && !/offer-distro/.test(index), 'distribute is not a peer pricing card');
-  assert.ok(index.includes('plan-name">A&amp;R Act Pack</div>') && index.includes('$149') && /one-time/i.test(index), 'A&R Act Pack is the locked $149 one-time card');
+  assert.ok(!/\$149/.test(index) && !/\$2\.49/.test(index), 'homepage does not list paid packages');
   assert.ok(!/plan-name">(?:Basic|Creator|Pro)<\/div>/.test(index), 'Basic / Creator / Pro are not the pricing hero');
   assert.ok(!/data-checkout-plan/.test(index), 'homepage does not start a Stripe checkout for the old plans');
   assert.ok(!/for life|\/forever/i.test(index), 'homepage does not say for life');
@@ -382,27 +382,11 @@ function run() {
   assert.ok(!/catalog migration/i.test(read('lib/stripe-plans.js').match(/creator:\s*'[^']+'/)[0]), 'shared Creator plan detail must not include catalog migration');
   assert.ok(!/catalog migration/i.test(read('creator.html')), 'Creator Learn more must not claim catalog migration');
   assert.ok(!/catalog migration/i.test(read('basic.html')), 'Basic Learn more must not claim catalog migration');
-  const freeCard = index.match(/plan-name">Free account[\s\S]*?<\/article>/);
-  const packCard = index.match(/plan-name">A&amp;R Act Pack[\s\S]*?<\/article>/);
-  assert.ok(freeCard && /\$0/.test(freeCard[0]) && !/catalog migration/i.test(freeCard[0]), 'free account card is $0 and does not sell catalog migration');
-  assert.ok(/class="distro-addon"[\s\S]*\$2\.49/.test(index) && !/data-checkout-plan/.test(index), 'distribute line shows $2.49 without a live checkout');
-  assert.ok(packCard && /\$149/.test(packCard[0]) && /one-time/i.test(packCard[0]) && !/draft/i.test(packCard[0]) && !/data-checkout-plan/.test(packCard[0]), 'Act Pack card is $149 one-time and does not charge');
-  assert.ok(/Persona kit/.test(packCard[0]) && /one update/i.test(packCard[0]) && /Release QC/.test(packCard[0]) && /Compliance routing/.test(packCard[0]) && /Plai Research/.test(packCard[0]), 'Act Pack card lists the locked contents');
   const priceSheet = index.match(/<section class="pricing"[\s\S]*?<\/section>/);
-  assert.ok(priceSheet && /\$0/.test(priceSheet[0]) && /\$2\.49/.test(priceSheet[0]) && /\$149/.test(priceSheet[0]) && /\$299/.test(priceSheet[0]) && /\$199/.test(priceSheet[0]) && /\$99/.test(priceSheet[0]) && /\$59\/mo/.test(priceSheet[0]) && /\$179\/mo/.test(priceSheet[0]) && /\$449\/mo/.test(priceSheet[0]) && /\$29\/mo/.test(priceSheet[0]) && /\$19\/mo/.test(priceSheet[0]) && /\$75\/hr/.test(priceSheet[0]) && /15-20% service fee/.test(priceSheet[0]), 'pricing lists the approved catalog');
-  assert.ok(priceSheet && !/\$79/.test(priceSheet[0]) && !/Growth campaign|Sync package|Unchanged|Cost \+ 15-20%/.test(priceSheet[0]), 'old prices and changelog labels stay off the homepage sheet');
-  assert.ok(/Apply free/.test(priceSheet[0]) && /No charge to apply/.test(priceSheet[0]) && /Human \+ AI/.test(priceSheet[0]) && /Human-involved, AI-powered/.test(priceSheet[0]), 'waitlist packages use Apply free');
-  assert.ok(!/Coming soon \/ join waitlist/.test(priceSheet[0]) && !/Join the waitlist/.test(priceSheet[0]), 'price sheet does not keep the old waitlist line');
-  assert.ok(/data-apply-package="Persona package"/.test(priceSheet[0]) && /data-apply-package="Content engine"/.test(priceSheet[0]) && /data-apply-package="Launch Prep"/.test(priceSheet[0]) && /data-apply-package="Fan growth setup"/.test(priceSheet[0]) && /data-apply-package="Starter"/.test(priceSheet[0]) && /data-apply-package="Grow"/.test(priceSheet[0]) && /data-apply-package="Full management"/.test(priceSheet[0]) && /data-apply-package="Coaching"/.test(priceSheet[0]), 'named waitlist packages open Apply free');
-  assert.ok(packCard && !/data-apply-package/.test(packCard[0]) && /Talk to A&amp;R/.test(packCard[0]), 'Act Pack stays a purchase path');
-  assert.ok(/Optional\. Your free account stays free\./.test(priceSheet[0]), 'monthly plans are optional and the free account stays free');
-  assert.ok(/<details class="price-later">/.test(priceSheet[0]), 'extra prices sit in one coming soon list');
-  assert.ok(/fee on the placement, not a royalty cut/.test(priceSheet[0]), 'sync percent is a placement fee');
-  assert.ok(/\$149 \+ \$2\.49 \(\$151\.49\)/.test(priceSheet[0]), 'bundle note shows Act Pack plus the first song');
-  assert.ok(/Distribution is not required to buy A&amp;R/.test(priceSheet[0]), 'A&R does not require Distro');
-  assert.ok(/No placement promise/.test(priceSheet[0]), 'Sync package makes no placement promise');
-  assert.ok(!/pricing on request/i.test(index), 'pricing does not say pricing on request');
-  assert.ok(!/data-checkout-plan/.test(priceSheet[0]), 'price sheet does not start checkout');
+  assert.ok(priceSheet && /Release your music free/.test(priceSheet[0]) && /All free, all ways\./.test(priceSheet[0]), 'membership section is the free account message');
+  assert.ok(priceSheet && !/\$\d/.test(priceSheet[0]), 'membership section lists no dollar price');
+  assert.ok(!/data-checkout-plan/.test(priceSheet[0]), 'membership section does not start checkout');
+  assert.ok(!/pricing on request/i.test(index), 'membership does not say pricing on request');
   const indexHeader = index.match(/<header class="nav">[\s\S]*?<\/header>/);
   assert.ok(indexHeader && !/Growth campaign|Sync package|href="[^"]*sync\.html"/.test(indexHeader[0]), 'Growth and Sync stay off the public header');
   assert.ok(!/plan-name">(?:Basic|Creator|Pro)/.test(how), 'How it works does not restage Basic / Creator / Pro cards');
@@ -501,7 +485,7 @@ function run() {
   assert.ok(chartsFooter && /href="\/signup\.html">Release now<\/a>/.test(chartsFooter[0]) && /href="\/ar\.html">A&amp;R<\/a>/.test(chartsFooter[0]) && /href="\/charts">SIQA Charts<\/a>/.test(chartsFooter[0]), 'charts footer keeps root-absolute journey links');
   const blogFooter = read('blog-30-day-plan.html').match(/<footer>[\s\S]*?<\/footer>/);
   assert.ok(blogFooter && /<h4>Create<\/h4>/.test(blogFooter[0]) && /<h4>Protect<\/h4>/.test(blogFooter[0]) && /<h4>Account<\/h4>/.test(blogFooter[0]), 'blog pages use the same journey footer');
-  assert.ok(blogFooter && /href="\/ar\.html">A&amp;R<\/a>/.test(blogFooter[0]) && /href="\/signup\.html">Release now<\/a>/.test(blogFooter[0]) && /href="\/index\.html#pricing">Plans and Pricing<\/a>/.test(blogFooter[0]), 'blog footer links stay root-absolute on /blog paths');
+  assert.ok(blogFooter && /href="\/ar\.html">A&amp;R<\/a>/.test(blogFooter[0]) && /href="\/signup\.html">Release now<\/a>/.test(blogFooter[0]) && /href="\/index\.html#pricing">All free<\/a>/.test(blogFooter[0]), 'blog footer links stay root-absolute on /blog paths');
   const PLAINOW_FOOTER = '<a href="https://www.plainow.com" target="_blank" rel="noopener">PLAINOW</a>';
   assert.ok(indexFooter && /<h4>Company<\/h4>[\s\S]*href="https:\/\/www\.plainow\.com" target="_blank" rel="noopener">PLAINOW<\/a>/.test(indexFooter[0]), 'homepage Company footer links PLAINOW once');
   assert.strictEqual((indexFooter[0].match(/https:\/\/www\.plainow\.com/g) || []).length, 1, 'homepage footer has one PLAINOW link');

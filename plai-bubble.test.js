@@ -641,7 +641,7 @@ function runQuickChips() {
     box.children[1].click();
     const seen = logText(ui);
     assert.ok(seen.indexOf('How does distribution work?') !== -1, 'the chip is sent as the user message');
-    assert.ok(seen.indexOf('It is $2.49 per song to 50+ platforms.') !== -1, 'distribution answer uses the verified price');
+    assert.ok(seen.indexOf('All free, all ways.') !== -1, 'distribution answer says the account is free');
     assert.ok(seen.indexOf('No promise of streams or payouts.') !== -1, 'distribution answer does not promise streams');
     const jump = queryOne(ui.root(), '.plai-bubble-jump');
     assert.ok(jump && jump.getAttribute('href') === '/how-it-works.html', 'distribution answer links how it works');

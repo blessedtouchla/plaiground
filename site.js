@@ -1207,7 +1207,7 @@
 
     var prefix = needsRootPublicHref() ? "/" : "";
     var how = takeAnchor(found, "how", prefix + "how-it-works.html", "How it works");
-    var plans = takeAnchor(found, "plans", prefix + "index.html#pricing", "Plans and Pricing");
+    var plans = takeAnchor(found, "plans", prefix + "index.html#pricing", "All free");
     var basic = takeAnchor(found, "basic", prefix + "basic.html", "Learn more: Basic");
     var creator = takeAnchor(found, "creator", prefix + "creator.html", "Learn more: Creator");
     var pro = takeAnchor(found, "pro", prefix + "pro.html", "Learn more: Pro");
@@ -1306,7 +1306,7 @@
       title: "Release",
       links: [
         { href: "signup.html", label: "Release now" },
-        { href: "index.html#pricing", label: "Plans and Pricing" },
+        { href: "index.html#pricing", label: "All free" },
         { href: "/copyright", label: "Copyright and publishing" },
         { href: "/claim", label: "Claim my human parts" }
       ]

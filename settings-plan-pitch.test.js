@@ -26,8 +26,9 @@ function run() {
   assert.ok(settings.includes('checkout.js'), 'Settings reuses checkout.js');
 
   const confirm = read('plan-confirm.html');
-  assert.ok(confirm.includes('data-checkout-switch'), 'Submit on the confirm page starts the switch');
-  assert.ok(confirm.includes('data-plan-confirm-submit'), 'confirm page has Submit');
+  assert.ok(confirm.includes('href="signup.html"'), 'confirm page goes to free signup');
+  assert.ok(confirm.includes('data-plan-confirm-submit'), 'confirm page has a next step');
+  assert.ok(!confirm.includes('data-checkout-switch'), 'confirm page does not start a paid switch');
   assert.ok(confirm.includes('data-checkout-status'), 'Stripe errors stay on the confirm page');
   assert.ok(!/data-require-membership|data-require-paid/i.test(confirm), 'confirm page must not dump to login');
   assert.ok(confirm.includes('checkout.js'), 'confirm page reuses checkout.js');
@@ -59,11 +60,10 @@ function run() {
   assert.ok(account.includes('billing.stripe.com'), 'portal redirect stays on Stripe Billing Portal');
   assert.ok(account.includes('dashboard.stripe.com'), 'portal redirect refuses the Stripe Dashboard');
   assert.ok(!/location\.(href|replace).*dashboard\.stripe\.com/.test(account), 'Update card must not open the Stripe Dashboard');
-  assert.ok(account.includes('You pay the difference now'), 'confirm copy names the difference');
-  assert.ok(account.includes('Next period you pay') || account.includes('new price next period'), 'confirm copy names the next-period price');
-  assert.ok(account.includes('Due now:'), 'confirm title can show the Stripe due-now amount');
-  assert.ok(account.includes('No refund for unused time'), 'downgrade copy stays no refund');
-  assert.ok(account.includes('data.checkout && !data.existing'), 'Checkout copy is only for first-time unpaid');
+  assert.ok(account.includes('All free, all ways.'), 'confirm copy says the account is free');
+  assert.ok(!account.includes('You pay the difference now'), 'confirm copy does not quote a charge');
+  assert.ok(!/Due now:/.test(account), 'confirm does not show a due-now price');
+  assert.ok(!account.includes('data.checkout && !data.existing'), 'confirm does not send people to Checkout');
   assert.ok(!/Due now: \$19\.99/.test(account), 'confirm must not hardcode a full Pro monthly due-now');
   assert.ok(!/Due now: \$199/.test(account), 'confirm must not hardcode a full Pro yearly due-now');
 
@@ -192,9 +192,9 @@ function run() {
   billingButton.listeners.click({ preventDefault() {} });
 
   const index = read('index.html');
-  assert.ok(index.includes('$2.49'), 'public distribute price is $2.49 per song');
-  assert.ok(index.includes('$149'), 'public A&R Act Pack stays $149');
-  assert.ok(index.includes('$299') && index.includes('$179/mo') && index.includes('$29/mo') && index.includes('Fan growth setup'), 'public catalog shows Persona, Grow, Sync, and Fan growth setup');
+  assert.ok(index.includes('Release your music free'), 'homepage leads with a free release');
+  assert.ok(index.includes('All free, all ways.'), 'homepage uses the free tagline');
+  assert.ok(!/\$\d/.test(index), 'homepage shows no dollar prices');
   assert.ok(!index.includes('$79') && !/Growth campaign|Sync package/.test(index), 'old EPK, Growth campaign, and Sync package prices are gone');
   assert.ok(!index.includes('$14.99'), 'monthly Creator is not the public price');
   assert.ok(!index.includes('$19.99'), 'monthly Pro is not the public price');
