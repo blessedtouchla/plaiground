@@ -1470,7 +1470,8 @@
     { "source": "/blog/ai-songwriter-helper", "destination": "/blog-ai-songwriter-helper.html" },
     { "source": "/blog/album-cover-from-a-photo", "destination": "/blog-album-cover-from-a-photo.html" },
     { "source": "/blog/plai-vs-distrokid", "destination": "/blog-plai-vs-distrokid.html" },
-    { "source": "/blog/plai-vs-too-lost", "destination": "/blog-plai-vs-too-lost.html" }
+    { "source": "/blog/plai-vs-too-lost", "destination": "/blog-plai-vs-too-lost.html" },
+    { "source": "/blog/kaix-2026-song", "destination": "/blog-kaix-2026-song.html" }
   ],
   "headers": [
     {
