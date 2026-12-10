@@ -16,15 +16,15 @@
     },
     {
       q: 'How does distribution work?',
-      a: 'Distribution is optional. The Release Plan is $2.49 a month or $24.99 a year, unlimited songs to every major store. Split sheets are signed before delivery. No promise of streams or payouts.',
+      a: 'Release your music free. Distribution is included with your account, to every major store. Split sheets are signed before delivery. No promise of streams or payouts. All free, all ways.',
       href: '/how-it-works.html',
       link: 'How it works',
     },
     {
       q: 'What does it cost?',
-      a: 'Join free. You keep 100% of your recording royalties. Publishing is optional, under a separate agreement. Distribution is on the Release Plan, $2.49 a month, and optional. Monthly plans are coming soon.',
+      a: 'Release your music free. One free account covers every PLAIGROUND service. You keep 100% of your recording royalties. Publishing is optional, under a separate agreement. All free, all ways.',
       href: '/pricing',
-      link: 'Plans and pricing',
+      link: 'All free',
     },
     {
       q: 'How do I protect my song?',

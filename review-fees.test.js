@@ -52,8 +52,8 @@ function run() {
   assert.ok(submitted.indexOf('Distribution is included. Nothing extra was charged on this release.') !== -1);
   assert.ok(review.indexOf('Nothing is charged on this screen.') !== -1);
   assert.ok(review.indexOf('Included in membership') === -1);
-  assert.ok(split.indexOf('$0 · included') !== -1);
-  assert.ok(split.indexOf('$2.49 per song, optional') !== -1, 'split sheet distribution is $2.49 per song, optional');
+  assert.ok(split.indexOf('Included with your free account') !== -1);
+  assert.ok(split.indexOf('Free with your account') !== -1, 'split sheet distribution is free with the account');
   assert.ok(split.indexOf('included in membership') === -1);
   assert.ok(split.indexOf('None taken by PLAIGROUND') !== -1);
   assert.ok(split.indexOf('Publishing registration') !== -1);

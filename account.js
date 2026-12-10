@@ -69,7 +69,7 @@
     return '';
   }
 
-  var FREE_ACCOUNT_DETAIL = 'One free account for everyone. There is no monthly plan. Artists keep 100% of their recording royalties. Publishing is optional, under a separate agreement. Management plans keep their prices. Apply free. No charge to apply.';
+  var FREE_ACCOUNT_DETAIL = 'One free account for everyone. Release your music free. Every PLAIGROUND service is free with it, all under one PLAIGROUND. All free, all ways.';
   var PLAN_PITCH = {
     creator: 'Free account',
     pro: 'Free account',
@@ -1268,110 +1268,15 @@
       });
   }
 
-  function dollars(cents) {
-    var n = Number(cents);
-    if (!Number.isFinite(n)) return '';
-    return '$' + (n / 100).toFixed(2);
-  }
-
-  function nextPeriodPrice(plan, interval, cents) {
-    var fromServer = dollars(cents);
-    if (fromServer) return fromServer;
-    var next = String(plan || '').trim().toLowerCase();
-    var billed = String(interval || '').trim().toLowerCase();
-    if (next === 'creator' && billed === 'month') return '$14.99';
-    if (next === 'creator' && billed === 'year') return '$149.00';
-    if (next === 'pro' && billed === 'month') return '$19.99';
-    if (next === 'pro' && billed === 'year') return '$199.00';
-    return '';
-  }
-
-  function upgradeChargeCopy(due, next) {
-    if (due && next) {
-      return 'You pay the difference now: ' + due + '. Next period you pay ' + next + '. Same billing date.';
-    }
-    if (due) return 'You pay the difference now: ' + due + '. Then the new price next period.';
-    return 'You pay the difference now, then the new price next period.';
-  }
-
   function bindPlanConfirm() {
     var root = document.querySelector('[data-plan-confirm]');
     if (!root) return;
-    var params;
-    try {
-      params = new URLSearchParams(global.location.search);
-    } catch (err) {
-      params = { get: function () { return ''; } };
-    }
-    var plan = String(params.get('plan') || '').trim().toLowerCase();
-    var interval = String(params.get('interval') || 'month').trim().toLowerCase();
-    if (interval === 'yearly') interval = 'year';
-    if (interval === 'monthly') interval = 'month';
     var title = document.querySelector('[data-plan-confirm-title]');
     var change = document.querySelector('[data-plan-confirm-change]');
     var charge = document.querySelector('[data-plan-confirm-charge]');
-    var submit = document.querySelector('[data-plan-confirm-submit]');
-    var status = document.querySelector('[data-checkout-status]');
-    if (plan !== 'creator' && plan !== 'pro') {
-      setText(title, 'The account is free');
-      setText(change, 'There is no monthly plan to switch. The account is free. Management plans keep their prices. Apply free. No charge to apply.');
-      if (submit) submit.hidden = true;
-      return;
-    }
-    if (submit) {
-      submit.setAttribute('data-checkout-plan', plan);
-      submit.setAttribute('data-checkout-interval', interval);
-      submit.setAttribute('data-checkout-switch', '');
-    }
-    setText(title, 'Confirm ' + planPitch(plan, interval));
-    setText(change, 'Switch to ' + planPitch(plan, interval) + '.' + (plan === 'pro' ? ' ' + PLAN_DETAIL.pro : ''));
-    setText(charge, 'You pay the difference now, then the new price next period. Downgrades take effect now with no refund.');
-    if (typeof global.fetch !== 'function') return;
-    global.fetch('/api/create-checkout-session', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ action: 'preview', plan: plan, interval: interval }),
-    })
-      .then(function (response) {
-        return response.json().then(function (data) {
-          return { ok: response.ok, data: data || {} };
-        }).catch(function () {
-          return { ok: false, data: {} };
-        });
-      })
-      .then(function (result) {
-        var data = result.data || {};
-        if (!result.ok) {
-          if (status) {
-            status.textContent = '';
-            status.hidden = true;
-          }
-          return;
-        }
-        var from = planPitch(data.currentPlan || data.from_plan, data.currentInterval || data.from_interval);
-        var to = planPitch(data.plan || plan, data.interval || interval);
-        if (data.unchanged) {
-          setText(change, 'You are already on ' + to + '.');
-          setText(charge, 'Submit will not charge again.');
-          return;
-        }
-        setText(change, 'Switch from ' + from + ' to ' + to + '.' + (plan === 'pro' ? ' ' + PLAN_DETAIL.pro : ''));
-        if (data.proration === 'none') {
-          setText(title, 'No refund');
-          setText(charge, 'This is a downgrade. The change takes effect now. No refund for unused time.');
-          return;
-        }
-        if (data.checkout && !data.existing) {
-          setText(charge, 'Submit continues to Stripe Checkout to start this plan.');
-          return;
-        }
-        var due = dollars(data.amount_due);
-        var next = nextPeriodPrice(data.plan || plan, data.interval || interval, data.recurring_amount);
-        if (due) setText(title, 'Due now: ' + due);
-        setText(charge, upgradeChargeCopy(due, next));
-      })
-      .catch(function () {});
+    setText(title, 'Release your music free');
+    setText(change, FREE_ACCOUNT_DETAIL);
+    setText(charge, 'All free, all ways.');
   }
 
   function fetchBillingState() {

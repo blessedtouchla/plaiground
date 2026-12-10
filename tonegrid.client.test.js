@@ -2020,9 +2020,9 @@ async function run() {
     page.albumCountGo.listeners.click({ preventDefault() {} });
     await flush();
     assert.strictEqual(page.liveRows.length, 0, 'Creator cannot start a 9-track album');
-    assert.ok(/extra one-time fee/i.test(page.status.textContent));
+    assert.ok(/All free, all ways\./.test(page.status.textContent));
     assert.ok(!/14\.99|19\.99/.test(page.status.textContent), 'album note does not restate old membership prices');
-    assert.ok(page.albumProConfirm.getAttribute('href').indexOf('plan-confirm.html?plan=pro') !== -1);
+    assert.ok(page.albumProConfirm.getAttribute('href').indexOf('signup.html') !== -1);
     assert.ok(!/data-checkout-plan/.test(page.albumProConfirm.getAttribute('href') || ''));
     assert.strictEqual(page.albumTracksPanel.hidden, true);
 
@@ -5135,7 +5135,7 @@ async function run() {
   assert.ok(!source.includes('lyric_text'));
   assert.ok(uploadHtml.includes('data-album-count'));
   assert.ok(uploadHtml.includes('data-album-count-go'));
-  assert.ok(uploadHtml.includes('plan-confirm.html?plan=pro'));
+  assert.ok(uploadHtml.includes('href="signup.html"'));
   assert.ok(!uploadHtml.includes('data-checkout-plan="pro"'), 'album upgrade must not open a second Checkout');
   assert.ok(!/catalog-migrate|catalogMigrate/.test(source + uploadHtml));
   assert.ok(source.includes("return 'We could not reach the store. Try again.';"));

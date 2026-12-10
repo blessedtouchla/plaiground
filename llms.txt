@@ -5,7 +5,7 @@
 ## Tools
 
 - [Song Lab](https://www.wannaplai.com/song-lab): plai's AI lyrics generator. Tell plai what happened, then write from scratch, vent it in The Booth, or paste lyrics to fix and polish. Writing is free without an account.
-- [Lyric Helper](https://www.wannaplai.com/ai-lyrics-generator): a step-by-step song builder with three steps (idea, style, lyrics) and Battle, a verse trade.
+- [Lyric Helper](https://www.wannaplai.com/lyric-helper): a step-by-step song builder with three steps (idea, style, lyrics) and Battle, a verse trade.
 - [Album cover maker](https://www.wannaplai.com/album-cover-maker): makes square cover art sized for Spotify and Apple Music, labeled AI-assisted.
 - [EPK maker](https://www.wannaplai.com/epk-maker): builds an electronic press kit with bio, songs, photos and contact in one link.
 - [Music split sheet template](https://www.wannaplai.com/split-sheets): the one page for a music split sheet, with a [free one-page PDF](https://www.wannaplai.com/assets/guides/plai-split-sheet-template.pdf). Older template URLs redirect here.
@@ -37,6 +37,8 @@
 - [How to make an album cover from a photo](https://www.wannaplai.com/blog/album-cover-from-a-photo): a square cover from a photo you have the rights to use.
 - [plai vs DistroKid](https://www.wannaplai.com/blog/plai-vs-distrokid): neutral facts from each company's own pages, checked Dec 1, 2026.
 - [plai vs Too Lost](https://www.wannaplai.com/blog/plai-vs-too-lost): neutral facts from each company's own pages, checked Dec 1, 2026.
+- [Congratulations, KAIX 2026 creators](https://www.wannaplai.com/blog/kaix-2026-song): PLAIGROUND Media. The full song for the creators who screened at KAIX 2026 in Seoul, with lyrics in Korean and English.
+- [Wait, That Used AI? Week 1: Emilia Pérez and The Brutalist](https://www.wannaplai.com/blog/wait-that-used-ai-week-1): PLAIGROUND Media. How three films used AI as a tool: a singing range in Emilia Pérez, Hungarian vowels in The Brutalist and blue Fremen eyes in Dune: Part Two.
 
 ## Charts
 
