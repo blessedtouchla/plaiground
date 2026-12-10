@@ -28,11 +28,16 @@ assert.ok(!read('site.css').includes('song-lab-notebook'));
 assert.strictEqual(fs.readdirSync(path.join(root, 'api')).filter(function (name) { return name.endsWith('.js'); }).length, 12);
 
 assert.ok(vercel.rewrites.some(function (row) { return row.source === '/song-lab' && row.destination === '/song-lab.html'; }));
-assert.ok(vercel.rewrites.some(function (row) { return row.source === '/ai-lyrics-generator' && row.destination === '/song-helper.html'; }));
+assert.ok(vercel.rewrites.some(function (row) { return row.source === '/lyric-helper' && row.destination === '/song-helper.html'; }));
 assert.ok(vercel.rewrites.some(function (row) { return row.source === '/battle' && row.destination === '/battle.html'; }));
-assert.ok(vercel.redirects.some(function (row) {
-  return row.source === '/battle' && row.destination === '/ai-lyrics-generator?start=battle' && !row.has;
-}));
+function firstOpenRedirect(source) {
+  return vercel.redirects.find(function (row) { return row.source === source && !row.has; });
+}
+assert.strictEqual(firstOpenRedirect('/battle').destination, '/lyric-helper?start=battle');
+assert.strictEqual(firstOpenRedirect('/battle/').destination, '/lyric-helper?start=battle');
+assert.strictEqual(firstOpenRedirect('/battle.html').destination, '/lyric-helper?start=battle');
+assert.strictEqual(firstOpenRedirect('/ai-lyrics-generator').destination, '/lyric-helper');
+assert.strictEqual(firstOpenRedirect('/ai-lyrics-generator').statusCode, 301);
 assert.ok(vercel.redirects.some(function (row) {
   return row.source === '/battle' && row.destination === 'https://www.wannaplai.com/battle' && row.permanent === true;
 }));
