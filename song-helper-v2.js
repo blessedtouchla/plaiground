@@ -88,6 +88,9 @@
   var partStop = '';
   var recipeFocus = 'lead';
   var recipeState = { lead: '', flavor: '', done: false, skipped: false };
+  var beatChoice = null;
+  var beatBag = null;
+  var beatOpen = false;
   var basedOn = false;
   var basedGuideOn = false;
   var basedVibe = null;
@@ -108,7 +111,7 @@
     sleepStatus: '',
     parts: { hook: '', 'verse-1': '', 'verse-2': '', bridge: '' },
   };
-  var cumbiaBeat = { ctx: null, timer: 0, next: 0, step: 0, playing: false, clap: null };
+  var cumbiaBeat = { ctx: null, timer: 0, next: 0, step: 0, playing: false, clap: null, bpm: 92 };
   var KIND_MOOD = {
     love: 'in love',
     heartbreak: 'heartbroken',
@@ -996,6 +999,9 @@
     var say = document.createElement('p');
     say.className = 'sh-help';
     say.textContent = (stop.id === 'listen' ? 'Plai says: ' : '') + stop.prompt;
+    if (beatChoice && stop.id !== 'riddim' && stop.id !== 'listen' && stop.id !== 'hook' && stop.id !== 'verse-1' && stop.id !== 'swap') {
+      say.textContent = beatNote() + ' ' + String(stop.prompt || '').replace(/still on that melody/ig, 'on this beat');
+    }
     box.appendChild(say);
     if (riddimState.block) {
       var block = document.createElement('p');
@@ -1105,6 +1111,18 @@
       field.appendChild(span);
       field.appendChild(area);
       box.appendChild(field);
+      if (stop.id === 'verse-1') {
+        var swapJump = document.createElement('button');
+        swapJump.type = 'button';
+        swapJump.className = 'btn btn-purple btn-md sh-beat-jump';
+        swapJump.textContent = 'Swap the beat';
+        swapJump.addEventListener('click', function () {
+          riddimState.parts['verse-1'] = area.value;
+          beatOpen = true;
+          setRiddimStop('swap');
+        });
+        box.appendChild(swapJump);
+      }
     }
     if (stop.id === 'done') {
       ['hook', 'verse-1', 'verse-2', 'bridge'].forEach(function (id) {
@@ -1119,6 +1137,24 @@
       });
     }
     var index = riddimIndex(stop.id);
+    if (stop.id === 'swap') {
+      renderBeatPanel(box, {
+        open: beatOpen,
+        onOpen: function () {
+          beatOpen = true;
+          paintRiddimRoad(boxHost);
+        },
+        onPick: function (choice) {
+          rememberBeat(choice);
+          beatOpen = false;
+          setRiddimStop(modes.RIDDIM_STOPS[index + 1].id);
+        },
+        onSkip: function () {
+          beatOpen = false;
+          setRiddimStop(modes.RIDDIM_STOPS[index + 1].id);
+        }
+      });
+    }
     var actions = document.createElement('div');
     actions.className = 'sh-side-actions';
     if (index > 0) {
@@ -1133,7 +1169,7 @@
       });
       actions.appendChild(back);
     }
-    if (stop.optional) {
+    if (stop.optional && stop.id === 'angle') {
       var skip = document.createElement('button');
       skip.type = 'button';
       skip.className = 'btn btn-ghost btn-md';
@@ -1144,7 +1180,7 @@
       });
       actions.appendChild(skip);
     }
-    if (index < modes.RIDDIM_STOPS.length - 1) {
+    if (index < modes.RIDDIM_STOPS.length - 1 && stop.id !== 'swap') {
       var next = document.createElement('button');
       next.type = 'button';
       next.className = 'btn btn-purple btn-md sh-riddim-next';
@@ -1240,7 +1276,7 @@
           }, wait);
         })(step, at);
         cumbiaBeat.step = (step + 1) % 4;
-        cumbiaBeat.next += 60 / 92;
+        cumbiaBeat.next += 60 / (cumbiaBeat.bpm || 92);
       }
     }, 50);
     return true;
@@ -1348,6 +1384,10 @@
     say.className = 'sh-help';
     var mixedTip = (stop.id === 'hook' || stop.id === 'verse-1' || stop.id === 'verse-2' || stop.id === 'bridge') ? recipeTip(stop.id) : '';
     say.textContent = mixedTip || ('Plai says: ' + stop.prompt);
+    if (beatChoice && stop.id !== 'hook' && stop.id !== 'verse-1' && stop.id !== 'swap') {
+      var carried = String(mixedTip || stop.prompt || '').replace(/still on the cumbia beat/ig, 'on this beat');
+      say.textContent = beatNote() + (carried ? ' ' + carried : '');
+    }
     box.appendChild(say);
     if (stop.id === 'hook') {
       var beats = document.createElement('div');
@@ -1366,9 +1406,9 @@
       beatHelp.className = 'sh-help';
       beatHelp.textContent = 'Beats 2 and 4 are the clap.';
       box.appendChild(beatHelp);
-      var beatNote = document.createElement('p');
-      beatNote.className = 'sh-help sh-cumbia-beat-note';
-      beatNote.hidden = true;
+      var beatStatus = document.createElement('p');
+      beatStatus.className = 'sh-help sh-cumbia-beat-note';
+      beatStatus.hidden = true;
       var play = document.createElement('button');
       play.type = 'button';
       play.className = 'btn btn-ghost btn-md';
@@ -1382,12 +1422,12 @@
           return;
         }
         if (!startCumbiaBeat()) {
-          beatNote.hidden = false;
-          beatNote.textContent = 'This browser could not plai the beat. You can still type the hook.';
+          beatStatus.hidden = false;
+          beatStatus.textContent = 'This browser could not plai the beat. You can still type the hook.';
           return;
         }
-        beatNote.hidden = true;
-        beatNote.textContent = '';
+        beatStatus.hidden = true;
+        beatStatus.textContent = '';
         play.textContent = 'Stop the beat';
         play.setAttribute('aria-pressed', 'true');
       });
@@ -1395,7 +1435,7 @@
       playRow.className = 'sh-side-actions';
       playRow.appendChild(play);
       box.appendChild(playRow);
-      box.appendChild(beatNote);
+      box.appendChild(beatStatus);
       if (cumbiaBeat.playing) markCumbiaBeat(cumbiaBeat.step === 0 ? 3 : cumbiaBeat.step - 1);
     }
     if (stop.id === 'verse-1' && modes.CUMBIA_MOMENTS) {
@@ -1434,6 +1474,18 @@
       field.appendChild(span);
       field.appendChild(area);
       box.appendChild(field);
+      if (stop.id === 'verse-1') {
+        var swapJump = document.createElement('button');
+        swapJump.type = 'button';
+        swapJump.className = 'btn btn-purple btn-md sh-beat-jump';
+        swapJump.textContent = 'Swap the beat';
+        swapJump.addEventListener('click', function () {
+          cumbiaState.parts['verse-1'] = area.value;
+          beatOpen = true;
+          setCumbiaStop('swap');
+        });
+        box.appendChild(swapJump);
+      }
     }
     if (stop.id === 'sleep') {
       var save = document.createElement('button');
@@ -1465,6 +1517,24 @@
       });
     }
     var index = cumbiaIndex(stop.id);
+    if (stop.id === 'swap') {
+      renderBeatPanel(box, {
+        open: beatOpen,
+        onOpen: function () {
+          beatOpen = true;
+          paintCumbiaRoad(boxHost);
+        },
+        onPick: function (choice) {
+          rememberBeat(choice);
+          beatOpen = false;
+          setCumbiaStop(modes.CUMBIA_STOPS[index + 1].id);
+        },
+        onSkip: function () {
+          beatOpen = false;
+          setCumbiaStop(modes.CUMBIA_STOPS[index + 1].id);
+        }
+      });
+    }
     var actions = document.createElement('div');
     actions.className = 'sh-side-actions';
     function keepTyped() {
@@ -1482,7 +1552,7 @@
       });
       actions.appendChild(back);
     }
-    if (stop.optional) {
+    if (stop.optional && stop.id === 'bridge') {
       var skip = document.createElement('button');
       skip.type = 'button';
       skip.className = 'btn btn-ghost btn-md';
@@ -1493,7 +1563,7 @@
       });
       actions.appendChild(skip);
     }
-    if (index < modes.CUMBIA_STOPS.length - 1) {
+    if (index < modes.CUMBIA_STOPS.length - 1 && stop.id !== 'swap') {
       var next = document.createElement('button');
       next.type = 'button';
       next.className = 'btn btn-purple btn-md';
@@ -2075,13 +2145,126 @@
     paintGo();
   }
 
+  function verseWords() {
+    var bits = [];
+    (pageSections || []).forEach(function (row) {
+      if (row && (row.id === 'verse-1' || row.id === 'hook')) bits.push(row.text || '');
+    });
+    if (riddimState && riddimState.parts) bits.push(riddimState.parts['verse-1'] || '');
+    if (cumbiaState && cumbiaState.parts) bits.push(cumbiaState.parts['verse-1'] || '');
+    document.querySelectorAll('[data-part-text="verse-1"], .sh-riddim-road textarea, .sh-cumbia-road textarea').forEach(function (area) {
+      bits.push(area.value || '');
+    });
+    return bits.join('\n');
+  }
+
+  function currentBeatName() {
+    if (beatChoice && beatChoice.genre) return beatChoice.genre;
+    if (recipeState.lead) return recipeState.lead;
+    if (mode === 'reggae') return 'Reggae';
+    if (mode === 'cumbia') return 'Cumbia';
+    return fieldValue('genre') || '';
+  }
+
+  function beatNote() {
+    if (!beatChoice) return '';
+    return 'Beat from here: ' + beatChoice.label + '. ' + beatChoice.detail;
+  }
+
+  function rememberBeat(choice) {
+    var design = window.StyleDesign;
+    if (!design || !design.applyBeat || !choice) return;
+    beatChoice = choice;
+    if (choice.bpm) cumbiaBeat.bpm = choice.bpm;
+    beatBag = null;
+    beatBag = design.applyBeat(collectV2Style(), choice);
+    if (beatBag.design) styleDesign = beatBag.design;
+    if (recipeState.done && !recipeState.skipped && recipeState.lead) {
+      recipeState.lead = choice.genre;
+      var leadBox = $('sh-recipe-lead');
+      if (leadBox) leadBox.value = choice.genre;
+      saveRecipe();
+    }
+    try {
+      var prev = JSON.parse(localStorage.getItem('plaiground.songHelper.story') || '{}') || {};
+      prev.beat = { id: choice.id };
+      localStorage.setItem('plaiground.songHelper.story', JSON.stringify(prev));
+    } catch (err) {}
+    if (styleShown && window.SunoStyle) showV2StylePrompt(collectV2Style(), { quiet: true });
+    paintStyleDesign();
+  }
+
+  function restoreBeat() {
+    var saved = {};
+    try {
+      var story = JSON.parse(localStorage.getItem('plaiground.songHelper.story') || '{}') || {};
+      saved = story.beat || {};
+    } catch (err) { saved = {}; }
+    if (!saved || !saved.id || !window.StyleDesign || !window.StyleDesign.beatById) return;
+    var choice = window.StyleDesign.beatById(saved.id);
+    if (!choice) return;
+    beatChoice = choice;
+    if (choice.bpm) cumbiaBeat.bpm = choice.bpm;
+    beatBag = window.StyleDesign.applyBeat({ instruments: [] }, choice);
+    if (beatBag.design) styleDesign = beatBag.design;
+  }
+
+  function renderBeatPanel(parent, opts) {
+    if (!parent) return;
+    var options = opts || {};
+    var wrap = document.createElement('div');
+    wrap.className = 'sh-beat-swap';
+    var say = document.createElement('p');
+    say.className = 'sh-help';
+    say.textContent = beatChoice
+      ? beatNote()
+      : 'If the words went somewhere new, pick a beat that fits what you sang.';
+    wrap.appendChild(say);
+    if (!options.open) {
+      var openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'btn btn-purple btn-md';
+      openBtn.textContent = 'Swap the beat';
+      openBtn.addEventListener('click', function () { if (options.onOpen) options.onOpen(); });
+      wrap.appendChild(openBtn);
+    } else {
+      var group = document.createElement('div');
+      group.className = 'sh-feeling-chips';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', 'Beat feels');
+      var design = window.StyleDesign;
+      var choices = design && design.suggestBeats ? design.suggestBeats(verseWords(), currentBeatName()) : [];
+      choices.forEach(function (choice) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sh-chip sh-beat-choice';
+        var name = document.createElement('span');
+        name.textContent = choice.label;
+        var detail = document.createElement('small');
+        detail.textContent = choice.detail;
+        button.appendChild(name);
+        button.appendChild(detail);
+        button.addEventListener('click', function () { if (options.onPick) options.onPick(choice); });
+        group.appendChild(button);
+      });
+      wrap.appendChild(group);
+    }
+    var skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'btn btn-ghost btn-md';
+    skip.textContent = 'Keep this beat';
+    skip.addEventListener('click', function () { if (options.onSkip) options.onSkip(); });
+    wrap.appendChild(skip);
+    parent.appendChild(wrap);
+  }
+
   function collectV2Style() {
     var page = window.SongFlowPage;
     var raw = page && page.flowState ? page.flowState() : null;
     var ids = raw && window.SongFlow && window.SongFlow.styleIds ? window.SongFlow.styleIds(raw) : null;
     var genre = fieldValue('genre') || '';
     if (!genre && raw && raw.genres && raw.genres[0]) genre = GENRE_LABELS[raw.genres[0]] || '';
-    return withStyleDesign({
+    var bag = withStyleDesign({
       genre: genre,
       mood: readMood() || '',
       region: craft.region || '',
@@ -2093,6 +2276,14 @@
       era: '',
       flow: ids
     });
+    if (beatBag) {
+      if (beatBag.genre) bag.genre = beatBag.genre;
+      if (beatBag.tempo) bag.tempo = beatBag.tempo;
+      if (beatBag.energy) bag.energy = beatBag.energy;
+      if (beatBag.vocal) bag.vocal = beatBag.vocal;
+      if (beatBag.design && window.StyleDesign && window.StyleDesign.active(beatBag.design)) bag.design = beatBag.design;
+    }
+    return bag;
   }
 
   function withStyleDesign(bag) {
@@ -4792,6 +4983,9 @@
       err.setAttribute('data-part-error', row.id);
       article.appendChild(head);
       var partTip = recipeTip(partKey(row));
+      if (beatChoice && (row.id === 'verse-2' || row.id === 'bridge')) {
+        partTip = beatNote() + (partTip ? ' ' + partTip : '');
+      }
       if (partTip) {
         var tip = document.createElement('p');
         tip.className = 'sh-help sh-recipe-tip';
@@ -5650,7 +5844,7 @@
     }
   }
 
-  var ROAD_STOPS = ['mood', 'story', 'recipe', 'hook', 'verse-1', 'verse-2', 'bridge', 'done'];
+  var ROAD_STOPS = ['mood', 'story', 'recipe', 'hook', 'verse-1', 'swap', 'verse-2', 'bridge', 'done'];
 
   function quietMotion() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5880,6 +6074,33 @@
         try { card.scrollIntoView({ block: 'start', behavior: quietMotion() }); } catch (err2) {}
       }
     });
+    if (row.id === 'verse-1') {
+      renderBeatPanel(article, {
+        open: beatOpen,
+        onOpen: function () {
+          beatOpen = true;
+          partStop = 'swap';
+          renderSections();
+          dressJourney();
+        },
+        onPick: function (choice) {
+          var live = article.querySelector('[data-part-text="verse-1"]');
+          var found = findPart('verse-1');
+          if (found && live) found.text = live.value;
+          rememberBeat(choice);
+          beatOpen = false;
+          partStop = 'verse-2';
+          renderSections();
+          dressJourney();
+        },
+        onSkip: function () {
+          beatOpen = false;
+          partStop = 'verse-2';
+          renderSections();
+          dressJourney();
+        }
+      });
+    }
     article.appendChild(next);
   }
 
@@ -6252,6 +6473,7 @@
   var haveBtn = $('sh-choice-have');
   if (haveBtn) bindPress(haveBtn, function () { setBranch('have'); });
   restoreRecipe();
+  restoreBeat();
   bindRecipe();
   paintBranch();
   if (window.HookWarmup && $('sh-hook')) {

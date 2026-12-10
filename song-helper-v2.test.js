@@ -1200,10 +1200,10 @@ function runReggae() {
   assert.ok(!/Suno|ToneGrid/i.test(prompt));
   const html = read('song-helper.html');
   assert.ok(html.includes('Write, Reggae, Cumbia, Funny'));
-  assert.ok(html.includes('lib/song-modes.js?v=20261202cumbia'));
+  assert.ok(html.includes('lib/song-modes.js?v=20261210beat'));
   assert.ok(html.includes('lib/hook-warmup.js?v=20261121warm'));
-  assert.ok(html.includes('song-helper-v2.js?v=20261204recipe'));
-  assert.ok(html.includes('song-helper.css?v=20261204recipe'));
+  assert.ok(html.includes('song-helper-v2.js?v=20261210beat'));
+  assert.ok(html.includes('song-helper.css?v=20261210beat'));
   assert.ok(html.includes('lib/song-pass.js?v=20261015answers'));
   assert.ok(read('song-helper-v2.js').includes('Say what happened before you name the song.'));
   assert.ok(read('song-helper-v2.js').includes('mountAnswerList'));
@@ -1217,7 +1217,9 @@ function runReggae() {
   assert.ok(read('song-helper-v2.js').includes('vault-save'));
   assert.ok(read('song-helper-v2.js').includes('Plai says:'));
   const stopIds = modes.RIDDIM_STOPS.map(function (row) { return row.id; });
-  assert.deepStrictEqual(stopIds, ['riddim', 'listen', 'hook', 'verse-1', 'verse-2', 'bridge', 'done', 'angle', 'dub']);
+  assert.deepStrictEqual(stopIds, ['riddim', 'listen', 'hook', 'verse-1', 'swap', 'verse-2', 'bridge', 'done', 'angle', 'dub']);
+  assert.strictEqual(stopIds.indexOf('swap'), stopIds.indexOf('verse-1') + 1);
+  assert.strictEqual(modes.riddimStop('swap').label, 'Swap the beat');
   assert.strictEqual(modes.riddimStop('listen').prompt, 'Listen for about 20 seconds. Then hum or la la a melody before you write any words.');
   assert.ok(/Idea Vault/.test(modes.riddimStop('listen').memo));
   assert.strictEqual(modes.riddimStop('hook').prompt, 'Fit words to that melody.');
@@ -1272,7 +1274,9 @@ function runCumbia() {
   assert.strictEqual(cumbia.lane, 'create');
   assert.ok(!cumbia.transform);
   const stopIds = modes.CUMBIA_STOPS.map(function (row) { return row.id; });
-  assert.deepStrictEqual(stopIds, ['hook', 'verse-1', 'sleep', 'verse-2', 'bridge', 'done']);
+  assert.deepStrictEqual(stopIds, ['hook', 'verse-1', 'swap', 'sleep', 'verse-2', 'bridge', 'done']);
+  assert.strictEqual(stopIds.indexOf('swap'), stopIds.indexOf('verse-1') + 1);
+  assert.strictEqual(modes.cumbiaStop('swap').label, 'Swap the beat');
   assert.strictEqual(modes.cumbiaStop('hook').label, 'Hook');
   assert.ok(/Clap on 2 and 4/.test(modes.cumbiaStop('hook').prompt));
   assert.ok(/accent on 2 and 4/.test(modes.cumbiaStop('hook').prompt));
@@ -1368,6 +1372,8 @@ function runExperience() {
   assert.ok(html.includes('id="sh-x-road"'), 'song road stays on the page');
   assert.ok(html.includes('>Mood<') && html.includes('>Done<'), 'road stops stay labeled');
   assert.ok(html.indexOf('data-stop="recipe"') !== -1 && html.indexOf('data-stop="recipe"') < html.indexOf('data-stop="hook"'), 'recipe sits before the hook');
+  assert.ok(html.indexOf('data-stop="verse-1"') < html.indexOf('data-stop="swap"') && html.indexOf('data-stop="swap"') < html.indexOf('data-stop="verse-2"'), 'swap the beat sits after verse 1');
+  assert.ok(html.includes('>Swap the beat<'), 'swap the beat is on the road');
   assert.ok(html.includes('id="sh-recipe"') && html.includes('>Recipe<'), 'recipe step is on the page');
   assert.ok(v2.includes("What's your recipe?"), 'plai asks for the recipe');
   assert.ok(html.includes('id="sh-recipe-lead"') && html.includes('id="sh-recipe-flavor"'), 'both recipe blanks are on the page');
@@ -1385,6 +1391,12 @@ function runExperience() {
   assert.ok(!/—|–/.test(hookTip));
   assert.ok(!/\bSuno\b/.test(hookTip));
   assert.ok(v2.includes('recipeTip') && v2.includes('finishRecipe'), 'the road saves and uses the recipe');
+  assert.ok(v2.includes('Swap the beat') && v2.includes('Keep this beat') && v2.includes('renderBeatPanel'), 'every road can swap the beat after verse 1');
+  assert.ok(v2.includes("setRiddimStop('swap')") && v2.includes("setCumbiaStop('swap')"), 'reggae and cumbia roads open the swap step');
+  var beatCopy = 'Swap the beat. Keep this beat. If the words went somewhere new, pick a beat that fits what you sang. Beat from here:';
+  assert.ok(v2.includes('If the words went somewhere new, pick a beat that fits what you sang.'));
+  assert.ok(!/—|–/.test(beatCopy));
+  assert.ok(!/Suno|ToneGrid|TooLost/i.test(beatCopy));
   assert.ok(html.includes('id="sh-mood-next"'), 'mood scene has a next button');
   assert.ok(page.includes("next.textContent = 'Next scene'"), 'interview moves by scene');
   assert.ok(page.includes('SongHelperExperience'), 'talk scenes still call the host');
