@@ -1804,6 +1804,58 @@ body.song-helper-page .hook-label { margin: 8px 0 0; color: #F3CB47; }
 /* Finished lyrics on phones: keep full width. overflow-wrap:anywhere shrinks
    min-content to one letter, so flex and grid parents squeezed the lyrics
    into a one-word column. break-word wraps long words without that. */
+.sh-beat-jump {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  justify-content: center;
+  align-items: center;
+}
+.sh-beat-swap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+.sh-beat-swap .sh-feeling-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sh-beat-swap .btn,
+.sh-beat-swap .sh-chip {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.sh-beat-swap .btn-ghost {
+  background: #1a1028;
+  color: #fff;
+  border: 1.5px solid #1a1028;
+}
+.sh-beat-swap .sh-beat-choice {
+  background: #111;
+  color: #fff;
+  border: 1px solid #7D3CFF;
+  border-radius: 16px;
+}
+.sh-beat-choice {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  text-align: left;
+  padding: 12px 16px;
+}
+.sh-beat-choice small {
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  opacity: 0.85;
+}
+
 @media (max-width: 640px) {
   #sh-page-ready,
   .sh-page-clean,
