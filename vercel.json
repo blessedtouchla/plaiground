@@ -214,6 +214,30 @@
       "permanent": true
     },
     {
+      "source": "/lyric-helper",
+      "has": [{ "type": "host", "value": "wannaplai.com" }],
+      "destination": "https://www.wannaplai.com/lyric-helper",
+      "permanent": true
+    },
+    {
+      "source": "/lyric-helper/",
+      "has": [{ "type": "host", "value": "wannaplai.com" }],
+      "destination": "https://www.wannaplai.com/lyric-helper",
+      "permanent": true
+    },
+    {
+      "source": "/ai-lyrics-generator",
+      "has": [{ "type": "host", "value": "wannaplai.com" }],
+      "destination": "https://www.wannaplai.com/ai-lyrics-generator",
+      "permanent": true
+    },
+    {
+      "source": "/ai-lyrics-generator/",
+      "has": [{ "type": "host", "value": "wannaplai.com" }],
+      "destination": "https://www.wannaplai.com/ai-lyrics-generator",
+      "permanent": true
+    },
+    {
       "source": "/my-lyrics",
       "has": [{ "type": "host", "value": "wannaplai.com" }],
       "destination": "https://www.wannaplai.com/my-lyrics",
@@ -342,18 +366,28 @@
       "statusCode": 301
     },
     {
+      "source": "/ai-lyrics-generator",
+      "destination": "/lyric-helper",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-lyrics-generator/",
+      "destination": "/lyric-helper",
+      "statusCode": 301
+    },
+    {
       "source": "/battle.html",
-      "destination": "/ai-lyrics-generator?start=battle",
+      "destination": "/lyric-helper?start=battle",
       "statusCode": 301
     },
     {
       "source": "/battle",
-      "destination": "/ai-lyrics-generator?start=battle",
+      "destination": "/lyric-helper?start=battle",
       "statusCode": 301
     },
     {
       "source": "/battle/",
-      "destination": "/ai-lyrics-generator?start=battle",
+      "destination": "/lyric-helper?start=battle",
       "statusCode": 301
     },
     {
@@ -1322,6 +1356,8 @@
     { "source": "/release-week", "destination": "/release-week.html" },
     { "source": "/release-week/", "destination": "/release-week.html" },
     { "source": "/ai-lyrics-generator", "destination": "/song-helper.html" },
+    { "source": "/lyric-helper", "destination": "/song-helper.html" },
+    { "source": "/lyric-helper/", "destination": "/song-helper.html" },
     { "source": "/song-lab", "destination": "/song-lab.html" },
     { "source": "/song-lab/", "destination": "/song-lab.html" },
     { "source": "/style-generator", "destination": "/style-generator.html" },

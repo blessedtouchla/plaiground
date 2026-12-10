@@ -5,7 +5,7 @@
 ## Tools
 
 - [Song Lab](https://www.wannaplai.com/song-lab): plai's AI lyrics generator. Tell plai what happened, then write from scratch, vent it in The Booth, or paste lyrics to fix and polish. Writing is free without an account.
-- [Lyric Helper](https://www.wannaplai.com/ai-lyrics-generator): a step-by-step song builder with three steps (idea, style, lyrics) and Battle, a verse trade.
+- [Lyric Helper](https://www.wannaplai.com/lyric-helper): a step-by-step song builder with three steps (idea, style, lyrics) and Battle, a verse trade.
 - [Album cover maker](https://www.wannaplai.com/album-cover-maker): makes square cover art sized for Spotify and Apple Music, labeled AI-assisted.
 - [EPK maker](https://www.wannaplai.com/epk-maker): builds an electronic press kit with bio, songs, photos and contact in one link.
 - [Music split sheet template](https://www.wannaplai.com/split-sheets): the one page for a music split sheet, with a [free one-page PDF](https://www.wannaplai.com/assets/guides/plai-split-sheet-template.pdf). Older template URLs redirect here.
