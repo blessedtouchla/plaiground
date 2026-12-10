@@ -21,7 +21,7 @@ assert.ok(/class="btn btn-gold btn-md" href="signup\.html"/.test(main));
 assert.ok(main.includes('Join free'));
 assert.ok(main.includes('href="#pricing"'));
 assert.ok(html.includes('id="pricing"'));
-assert.ok(html.includes('Persona package'));
+assert.ok(!html.includes('Persona package'), 'no paid persona package on the free homepage');
 assert.ok(main.includes('href="/song-lab">Song Lab</a>'));
 assert.ok(main.includes('href="/ai-lyrics-generator"'));
 assert.ok(!/[—–]/.test(main + css + js));
