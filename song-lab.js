@@ -1190,6 +1190,12 @@
     bootReady = false;
     var hash = (location.hash || '#home').slice(1);
     var query = new URLSearchParams(location.search);
+    var asked = query.get('mode') || '';
+    if (asked === 'tribute' || asked === 'homage') {
+      var who = query.get('for') || '';
+      window.location.replace('/lyric-helper?mode=tribute' + (who ? ('&for=' + encodeURIComponent(who)) : ''));
+      return;
+    }
     songs = Lab.cloneSongs();
     state.line = -1;
     state.justPicked = -1;

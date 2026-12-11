@@ -220,6 +220,51 @@ body.song-helper-page .plai-bubble {
   box-shadow: 0 8px 24px rgba(125, 60, 255, 0.28);
 }
 
+.sh-choice-tribute {
+  background: #F3CB47;
+  color: #161616;
+  border: 2.5px solid #161616;
+  min-height: 72px;
+  box-shadow: 4px 4px 0 #161616;
+}
+
+.sh-choice-tribute b {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.sh-choice-tribute small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 560;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.sh-choice-tribute.on {
+  background: #782FB1;
+  color: #fff;
+  border-color: #161616;
+}
+
+.sh-shell[data-tribute="1"] #sh-v2-title {
+  color: #F3CB47;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+}
+
+.sh-tribute-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.sh-tribute-moods .sh-chip {
+  min-height: 44px;
+  min-width: 44px;
+}
+
 .sh-choice:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;

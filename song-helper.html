@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=20261023menu2" />
-  <link rel="stylesheet" href="song-helper.css?v=20261210beat" />
+  <link rel="stylesheet" href="song-helper.css?v=20261211tribute" />
   <link rel="stylesheet" href="lyrics-studio.css?v=20261117flow" />
   <link rel="stylesheet" href="stage.css?v=20261017stage" />
   <link rel="stylesheet" href="plai-bubble.css" />
@@ -115,7 +115,9 @@
       </nav>
       <section class="sh-craft" id="sh-start">
         <h2 class="sh-craft-title">Idea</h2>
+        <p class="sh-help">How do you want to start?</p>
         <div class="sh-idea-choices" role="group" aria-label="Where the song starts">
+          <button type="button" class="sh-choice sh-choice-tribute" id="sh-choice-tribute" aria-pressed="false"><span class="honest-check" aria-hidden="true"></span><span><b>Tribute Song</b><small>Who it is for, a few real moments, then the song.</small></span></button>
           <button type="button" class="sh-choice" id="sh-choice-scratch" aria-pressed="false"><span class="honest-check" aria-hidden="true"></span><span>Start from scratch</span></button>
           <button type="button" class="sh-choice" id="sh-choice-hook" aria-pressed="false"><span class="honest-check" aria-hidden="true"></span><span>Start from the hook</span></button>
           <button type="button" class="sh-choice" id="sh-choice-based" aria-pressed="false"><span class="honest-check" aria-hidden="true"></span><span>Based on a real song</span></button>
@@ -281,7 +283,7 @@
           <div class="sh-feeling-chips" id="sh-feelings" role="group" aria-label="Feelings"></div>
           <h3 class="sh-subhead">How you write</h3>
           <div class="sh-modes" id="sh-modes" role="group" aria-label="Create modes"></div>
-          <p class="sh-help" id="sh-mode-note">Write, Reggae, Cumbia, Funny, Mad Libs, Superhero, Poem, and Battle are how you write. They are not another feeling. Flip it and Funkify wait until a draft is on the page.</p>
+          <p class="sh-help" id="sh-mode-note">Tribute Song, Write, Reggae, Cumbia, Funny, Mad Libs, Superhero, Poem, and Battle are how you write. They are not another feeling. Flip it and Funkify wait until a draft is on the page.</p>
         </div>
         <label class="sh-field" id="sh-mood-custom" hidden>
           <span>Your mood</span>
@@ -940,7 +942,7 @@
   <script src="lib/style-design.js?v=20261210beat"></script>
   <script src="lib/style-clues.js?v=20261009story"></script>
   <script src="lib/suno-style.js?v=20261009story"></script>
-  <script src="lib/song-modes.js?v=20261210beat"></script>
+  <script src="lib/song-modes.js?v=20261211tribute"></script>
   <script src="lib/slang.js?v=20261009story"></script>
   <script src="lib/spark.js?v=20261014tabs"></script>
   <script src="lib/song-questions.js?v=20261009story"></script>
@@ -948,7 +950,7 @@
   <script src="lyrics-account.js?v=20261022acct"></script>
   <script src="lib/features.js?v=20261017tiles"></script>
   <script src="lib/hook-warmup.js?v=20261121warm"></script>
-  <script src="song-helper-v2.js?v=20261210beat"></script>
+  <script src="song-helper-v2.js?v=20261211tribute"></script>
   <script src="/lib/artist-dev.js?v=20261019fix1"></script>
   <script src="song-helper-dev.js?v=20261014have"></script>
   <script src="apply.js"></script>

@@ -76,6 +76,8 @@ assert.ok(!css.includes('scroll-snap'));
 assert.ok(css.includes(".dot.fill"));
 assert.ok(css.includes('.dot.extra'));
 assert.ok(!css.includes('.dot.bad') && !css.includes('.dot.red'));
+assert.ok(html.includes('class="tribute-door" href="/lyric-helper?mode=tribute"'));
+assert.ok(js.includes("window.location.replace('/lyric-helper?mode=tribute'"));
 assert.ok(read('song-helper-v2.js').includes("window.location.assign('/song-lab#desk')"));
 assert.ok(read('song-helper-v2.js').includes("bindPress(scratchBtn, function () { setBranch('scratch'); })"));
 assert.ok(read('api/song-helper.js').includes("action === 'couch-turn'"));
