@@ -68,6 +68,59 @@ body.home-portal .pg-actions {
   width: 100%;
 }
 
+body.home-portal .pg-tribute {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 76px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  text-decoration: none;
+  text-align: left;
+  color: #161616;
+  background: #F3CB47;
+  border: 2.5px solid #161616;
+  border-radius: 28px 18px 32px 20px;
+  box-shadow: 4px 4px 0 #161616;
+}
+
+body.home-portal .pg-tribute-mark {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: #FFFDF6;
+  border: 2.5px solid #161616;
+  border-radius: 46% 40% 48% 42%;
+}
+
+body.home-portal .pg-tribute-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+body.home-portal .pg-tribute b {
+  font-family: "Space Grotesk", Satoshi, sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+body.home-portal .pg-tribute small {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+body.home-portal .pg-tribute:focus-visible {
+  outline: 3px solid #782FB1;
+  outline-offset: 3px;
+}
+
 body.home-portal .hero-ctas .btn-gold,
 body.home-portal .hero-ctas .btn-gold:hover,
 body.home-portal .hero-ctas .btn-gold:focus-visible {
@@ -502,6 +555,7 @@ body.home-portal .pg-scene[data-point="out"] .pg-scene-plai { transform: transla
 body.home-portal .pg-scene[data-point="around"] .pg-scene-plai { transform: translate(42px, -8px) rotate(11deg); }
 
 body.home-portal .pg-spot:focus-visible,
+body.home-portal .pg-tribute:focus-visible,
 body.home-portal .pg-obj:focus-visible,
 body.home-portal .pg-pop-x:focus-visible,
 body.home-portal .pg-chip:focus-visible,
@@ -553,10 +607,17 @@ body.home-portal .pg-spot:hover .pg-spot-name {
     grid-row: 1;
     justify-self: center;
   }
+  body.home-portal .pg-tribute {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    max-width: none;
+    margin: 0 0 12px;
+  }
   body.home-portal .pg-actions { align-items: center; width: auto; }
   body.home-portal .pg-toy {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 2;
     margin-top: 0;
     text-align: left;
   }
@@ -566,6 +627,7 @@ body.home-portal .pg-spot:hover .pg-spot-name {
   body.home-portal .pg-obj:hover svg { transform: translateY(-6px) rotate(-4deg) scale(1.05); }
   body.home-portal .pg-chip:hover,
   body.home-portal .pg-title:hover,
+  body.home-portal .pg-tribute:hover,
   body.home-portal .hero-ctas .btn-gold:hover {
     transform: translateY(-3px) rotate(-1deg);
   }
@@ -577,6 +639,7 @@ body.home-portal .pg-toy-plai.is-pop { animation: pg-pop 0.45s ease; }
 
 body.home-portal .pg-chip:active,
 body.home-portal .pg-title:active,
+body.home-portal .pg-tribute:active,
 body.home-portal .pg-obj:active {
   transform: scale(0.96);
 }
@@ -615,6 +678,7 @@ body.home-portal .pg-obj:active {
   body.home-portal .pg-title,
   body.home-portal .pg-obj,
   body.home-portal .pg-obj svg,
+  body.home-portal .pg-tribute,
   body.home-portal .hero-ctas .btn-gold {
     animation: none !important;
     transition: none !important;
@@ -623,8 +687,10 @@ body.home-portal .pg-obj:active {
   body.home-portal .pg-chip:hover,
   body.home-portal .pg-title:hover,
   body.home-portal .pg-obj:hover svg,
+  body.home-portal .pg-tribute:hover,
   body.home-portal .hero-ctas .btn-gold:hover,
   body.home-portal .pg-chip:active,
+  body.home-portal .pg-tribute:active,
   body.home-portal .pg-obj:active {
     transform: none !important;
   }

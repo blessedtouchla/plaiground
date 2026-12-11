@@ -339,7 +339,7 @@
       kind: kind,
       part: part,
       live: liveAnswers(),
-      mood: readMood(),
+      mood: (mode === 'tribute' && fieldValue('mood')) || readMood(),
       idea: idea.slice(0, storyMax()),
       sparkTitle: sparkSeed && sparkSeed.title ? String(sparkSeed.title).slice(0, 80) : '',
       sparkAngle: (sparkSeed && sparkSeed.angle ? String(sparkSeed.angle) : idea).slice(0, storyMax()),
@@ -357,6 +357,7 @@
       originalTitle: fieldValue('originalTitle'),
       comment: fieldValue('comment'),
       name: fieldValue('name'),
+      loves: fieldValue('loves'),
       lines: fieldValue('lines') || pastedOrDraft(),
       year: fieldValue('year'),
       kind: fieldValue('kind') || 'composition',
@@ -561,7 +562,13 @@
   function paintModeRow(host, lane) {
     if (!host) return;
     host.textContent = '';
-    modes.MODES.forEach(function (item) {
+    var list = modes.MODES.slice();
+    if (lane === 'create') {
+      list = list.filter(function (item) { return item.id !== 'tribute'; });
+      var tribute = modes.modeById('tribute');
+      if (tribute && tribute.id === 'tribute') list.unshift(tribute);
+    }
+    list.forEach(function (item) {
       var itemLane = modeLane(item);
       var show = itemLane === lane || (lane === 'remix' && item.id === 'superhero');
       if (lane === 'create' && itemLane !== 'create') show = false;
@@ -581,7 +588,10 @@
           stopCumbiaBeat();
           mode = '';
           var shell = document.getElementById('sh-shell');
-          if (shell) shell.classList.remove('is-v2');
+          if (shell) {
+            shell.classList.remove('is-v2');
+            shell.removeAttribute('data-tribute');
+          }
           var panel = $('sh-v2');
           if (panel) panel.hidden = true;
           paintModes();
@@ -605,6 +615,7 @@
   }
 
   function setMode(id) {
+    if (id === 'homage') id = 'tribute';
     stopCumbiaBeat();
     if (id === 'battle') {
       var battleUrl = '/battle';
@@ -615,12 +626,22 @@
       return;
     }
     mode = id;
+    if (id === 'tribute') {
+      branch = '';
+      storyBox = false;
+      basedOn = false;
+      ideaLane = '';
+    }
     parodyAck = false;
     undoStack = [];
     if (id !== 'superhero' && id !== 'flip' && id !== 'funkify') lastDraft = null;
     var info = modes.modeById(id);
     var shell = document.getElementById('sh-shell');
-    if (shell) shell.classList.toggle('is-v2', id !== 'write');
+    if (shell) {
+      shell.classList.toggle('is-v2', id !== 'write');
+      if (id === 'tribute') shell.setAttribute('data-tribute', '1');
+      else shell.removeAttribute('data-tribute');
+    }
     var panel = $('sh-v2');
     panel.hidden = id === 'write';
     $('sh-v2-blurb').textContent = info.blurb;
@@ -631,7 +652,7 @@
     paintModes();
     paintFields();
     paintSlang();
-    goLabel = id === 'parody' ? 'Check the parody' : (id === 'cover' ? 'Show the steps' : (id === 'hook' ? 'Write the hook' : (id === 'flip' ? 'Flip the draft' : (id === 'funkify' ? 'Funkify the draft' : (id === 'reggae' ? 'Write the reggae draft' : (id === 'cumbia' ? 'Write the cumbia draft' : 'Make the draft'))))));
+    goLabel = id === 'parody' ? 'Check the parody' : (id === 'cover' ? 'Show the steps' : (id === 'hook' ? 'Write the hook' : (id === 'flip' ? 'Flip the draft' : (id === 'funkify' ? 'Funkify the draft' : (id === 'reggae' ? 'Write the reggae draft' : (id === 'cumbia' ? 'Write the cumbia draft' : (id === 'tribute' ? 'Write the tribute' : 'Make the draft')))))));
     lyricsReady = false;
     styleShown = false;
     v2StyleOpen = false;
@@ -649,6 +670,16 @@
     paintGo();
     paintSourceNotes();
     paintBranch();
+    var title = $('sh-v2-title');
+    if (title && !hookLocked) title.textContent = id === 'tribute' ? 'Tribute Song' : 'Questions, then the first draft';
+    if (id === 'tribute') {
+      var nameEl = document.querySelector('#sh-v2-fields [data-field="name"]');
+      if (nameEl && tributeWho && !String(nameEl.value || '').trim()) nameEl.value = tributeWho;
+      revealStep('sh-v2');
+      if (nameEl) {
+        try { nameEl.focus({ preventScroll: true }); } catch (errFocus) {}
+      }
+    }
   }
 
   function paintGo() {
@@ -701,6 +732,64 @@
       el.addEventListener('input', function () { paintV2Answers(); });
     }
     host.appendChild(label);
+  }
+
+  function syncTributeMoods() {
+    var mood = fieldValue('mood');
+    var chips = document.querySelectorAll('#sh-v2-fields .sh-tribute-moods .sh-chip');
+    Array.prototype.forEach.call(chips, function (child) {
+      var on = child.textContent === mood;
+      child.classList.toggle('on', on);
+      child.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function paintTributeFields(host) {
+    addField(host, {
+      id: 'name',
+      label: 'Who is this for?',
+      placeholder: 'A person, a pet, a place',
+    });
+    addField(host, {
+      id: 'loves',
+      label: 'One to three real moments, or things you love about them',
+      kind: 'area',
+      rows: 5,
+      placeholder: 'The way they laugh\nA Tuesday you still remember\nSomething they always did',
+      story: true,
+    });
+    var feelLabel = document.createElement('p');
+    feelLabel.className = 'sh-label';
+    feelLabel.textContent = 'How should it feel?';
+    host.appendChild(feelLabel);
+    var chips = document.createElement('div');
+    chips.className = 'sh-tribute-moods';
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'How should it feel?');
+    (modes.TRIBUTE_MOODS || []).forEach(function (item) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sh-chip';
+      button.textContent = item.label;
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', function () {
+        var mood = host.querySelector('[data-field="mood"]');
+        if (mood) mood.value = item.label;
+        syncTributeMoods();
+        paintV2Answers();
+      });
+      chips.appendChild(button);
+    });
+    host.appendChild(chips);
+    addField(host, {
+      id: 'mood',
+      label: 'Or say the feeling in your words',
+      placeholder: 'warm and a little silly',
+    });
+    var note = document.createElement('p');
+    note.className = 'sh-help';
+    note.textContent = 'Not affiliated with, endorsed by, or speaking for the person you name. Your moments stay yours.';
+    host.appendChild(note);
   }
 
   function paintFields() {
@@ -759,7 +848,7 @@
         ],
       });
     }
-    var rabbit = !sourceMode && craft.rabbit && mode !== 'review' && mode !== 'hook' && mode !== 'madlibs';
+    var rabbit = !sourceMode && craft.rabbit && mode !== 'review' && mode !== 'hook' && mode !== 'madlibs' && mode !== 'tribute';
     if (rabbit) {
       addField(host, { id: 'place', label: 'A real place', placeholder: 'the kitchen at 2am', story: true });
       addField(host, { id: 'object', label: 'An object you can touch', placeholder: 'a chipped mug', story: true });
@@ -808,7 +897,8 @@
     if (mode === 'cumbia') paintCumbiaRoad(host);
     if (mode === 'madlibs') addField(host, { id: 'verb', label: 'A verb', placeholder: 'wait' });
     if (mode === 'review') addField(host, { id: 'lines', label: 'Your lines', kind: 'area', placeholder: 'One line per row' });
-    if (mode === 'homage' || mode === 'superhero') addField(host, { id: 'name', label: mode === 'superhero' ? 'Your name, as the hero' : 'Who the tribute is for' });
+    if (mode === 'superhero') addField(host, { id: 'name', label: 'Your name, as the hero' });
+    if (mode === 'tribute') paintTributeFields(host);
     if (mode === 'bars') {
       addField(host, { id: 'barStyle', label: 'Style', kind: 'select', value: 'east', options: modes.BAR_STYLES });
       addField(host, {
@@ -858,6 +948,7 @@
     }
     seedFields();
     restoreV2Fields();
+    if (mode === 'tribute') syncTributeMoods();
   }
 
   function paintReggaeGuide(host, id) {
@@ -2266,7 +2357,7 @@
     if (!genre && raw && raw.genres && raw.genres[0]) genre = GENRE_LABELS[raw.genres[0]] || '';
     var bag = withStyleDesign({
       genre: genre,
-      mood: readMood() || '',
+      mood: (mode === 'tribute' && fieldValue('mood')) || readMood() || '',
       region: craft.region || '',
       energy: '',
       tempo: '',
@@ -2732,7 +2823,7 @@
       showError(problem);
       return;
     }
-    var quiet = { cover: true, review: true, parody: true, 'public-domain': true };
+    var quiet = { cover: true, review: true, parody: true, 'public-domain': true, tribute: true };
     if (!skipping && !followSkipped && window.SongPass && !quiet[mode]) {
       var asks = window.SongPass.followups(v2Bag());
       if (asks.length) {
@@ -3758,7 +3849,7 @@
   }
 
   function paintBranch() {
-    if (window.SongHelperPage && window.SongHelperPage.hasDraft && window.SongHelperPage.hasDraft() && !branch && !storyBox) {
+    if (mode !== 'tribute' && window.SongHelperPage && window.SongHelperPage.hasDraft && window.SongHelperPage.hasDraft() && !branch && !storyBox) {
       branch = 'scratch';
       if (!ideaLane) ideaLane = 'own';
       if (!kind) {
@@ -3790,8 +3881,9 @@
     showEl('sh-live', false);
     showEl('sh-craft', !!drafted);
     showEl('sh-part-pick', false);
-    var writeSurface = feelReady && (!mode || mode === 'write') && (!!draftReady && pageFlow && pageFlow.opened() || drafted);
-    var v2On = (source && sourceModeOn()) || (feelReady && !!mode && mode !== 'write' && mode !== 'battle');
+    var tributeOn = mode === 'tribute';
+    var writeSurface = !tributeOn && feelReady && (!mode || mode === 'write') && (!!draftReady && pageFlow && pageFlow.opened() || drafted);
+    var v2On = tributeOn || (source && sourceModeOn()) || (feelReady && !!mode && mode !== 'write' && mode !== 'battle');
     var shell = document.getElementById('sh-shell');
     if (shell) shell.classList.toggle('is-v2', v2On);
     var finishedLyrics = window.SongHelperPage && window.SongHelperPage.lyricsOpen && window.SongHelperPage.lyricsOpen();
@@ -3833,6 +3925,11 @@
     if (haveBtn) {
       haveBtn.classList.toggle('on', branch === 'have');
       haveBtn.setAttribute('aria-pressed', branch === 'have' ? 'true' : 'false');
+    }
+    var tributeBtn = $('sh-choice-tribute');
+    if (tributeBtn) {
+      tributeBtn.classList.toggle('on', tributeOn);
+      tributeBtn.setAttribute('aria-pressed', tributeOn ? 'true' : 'false');
     }
     paintIdeaLane();
     paintSourceNotes();
@@ -4038,6 +4135,12 @@
       return;
     }
     if (next !== 'source' && next !== 'have' && next !== 'based' && next !== 'hook') return;
+    if (mode === 'tribute') {
+      mode = '';
+      var tributeShell = document.getElementById('sh-shell');
+      if (tributeShell) tributeShell.removeAttribute('data-tribute');
+      paintModes();
+    }
     var wasStory = storyBox;
     storyBox = false;
     basedGuideOn = false;
@@ -6430,7 +6533,23 @@
     host.parentNode.insertBefore(box, host);
   }
   var notebookStart = '';
-  try { notebookStart = new URLSearchParams(window.location.search).get('start') || ''; } catch (errStart) { notebookStart = ''; }
+  var tributeWho = '';
+  var tributeBoot = false;
+  try {
+    var bootQuery = new URLSearchParams(window.location.search);
+    notebookStart = bootQuery.get('start') || '';
+    var askedMode = bootQuery.get('mode') || '';
+    if (askedMode === 'tribute' || askedMode === 'homage') {
+      tributeBoot = true;
+      tributeWho = bootQuery.get('for') || '';
+    }
+  } catch (errStart) { notebookStart = ''; }
+
+  function openTribute(who) {
+    tributeWho = String(who || '').slice(0, 80);
+    setMode('tribute');
+    tributeWho = '';
+  }
   if (notebookStart === 'scratch') {
     window.location.replace('/song-lab#desk');
     return;
@@ -6454,6 +6573,14 @@
   if (sourceBtn) bindPress(sourceBtn, function () { setBranch('source'); });
   var hookStart = $('sh-choice-hook');
   if (hookStart) bindPress(hookStart, function () { setBranch('hook'); });
+  var tributeStart = $('sh-choice-tribute');
+  if (tributeStart) bindPress(tributeStart, function () {
+    if (mode === 'tribute') {
+      revealStep('sh-v2');
+      return;
+    }
+    openTribute();
+  });
   document.querySelectorAll('#sh-hook [data-singer]').forEach(function (button) {
     bindPress(button, function () {
       singer = button.getAttribute('data-singer') || '';
@@ -6519,4 +6646,5 @@
   loadStatus();
   loadSlang();
   loadSpark();
+  if (tributeBoot) openTribute(tributeWho);
 }());

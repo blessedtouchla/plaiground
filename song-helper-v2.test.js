@@ -58,9 +58,12 @@ function concrete(extra) {
 
 function runModes() {
   const ids = modes.MODES.map(function (mode) { return mode.id; });
-  ['write', 'hook', 'flip', 'funkify', 'funny', 'madlibs', 'review', 'parody', 'public-domain', 'cover', 'homage', 'superhero', 'bars', 'poem', 'battle'].forEach(function (id) {
+  ['write', 'hook', 'flip', 'funkify', 'funny', 'madlibs', 'review', 'parody', 'public-domain', 'cover', 'tribute', 'superhero', 'bars', 'poem', 'battle'].forEach(function (id) {
     assert.ok(ids.indexOf(id) !== -1, id);
   });
+  assert.strictEqual(modes.modeById('tribute').label, 'Tribute Song');
+  assert.strictEqual(modes.modeById('homage').id, 'tribute');
+  assert.ok(!ids.includes('homage'), 'homage is the old name for Tribute Song');
   assert.strictEqual(modes.modeById('hook').label, 'Hook');
   assert.strictEqual(modes.modeById('flip').label, 'Flip it');
   assert.strictEqual(modes.modeById('flip').transform, true);
@@ -340,7 +343,23 @@ function runModes() {
   assert.strictEqual(suno.ok, false);
 
   const homage = modes.buildSample(concrete({ mode: 'homage', name: 'Mina' }));
+  assert.strictEqual(homage.mode, 'tribute');
   assert.ok(homage.draft.notes.some(function (note) { return /not affiliated/i.test(note); }));
+  const tribute = modes.buildSample({
+    mode: 'tribute',
+    name: 'Mina',
+    loves: 'She kept the porch light on\nTuesday soup',
+    mood: 'Warm',
+    craft: { rabbit: false },
+  });
+  assert.strictEqual(tribute.ok, true);
+  assert.strictEqual(tribute.draft.title, 'For Mina');
+  assert.ok(modes.allLines(tribute.draft).some(function (line) {
+    return line.text === 'She kept the porch light on' && line.source === 'user';
+  }));
+  const tributeThin = modes.buildSample({ mode: 'tribute', name: '', loves: '', place: '', object: '', quote: '', craft: { rabbit: true } });
+  assert.strictEqual(tributeThin.ok, false);
+  assert.ok(/who this tribute is for/i.test(tributeThin.error));
 
   const sparked = modes.normalizeInput({
     mode: 'flip',
@@ -1200,10 +1219,10 @@ function runReggae() {
   assert.ok(!/Suno|ToneGrid/i.test(prompt));
   const html = read('song-helper.html');
   assert.ok(html.includes('Write, Reggae, Cumbia, Funny'));
-  assert.ok(html.includes('lib/song-modes.js?v=20261210beat'));
+  assert.ok(html.includes('lib/song-modes.js?v=20261211tribute'));
   assert.ok(html.includes('lib/hook-warmup.js?v=20261121warm'));
-  assert.ok(html.includes('song-helper-v2.js?v=20261210beat'));
-  assert.ok(html.includes('song-helper.css?v=20261210beat'));
+  assert.ok(html.includes('song-helper-v2.js?v=20261211tribute'));
+  assert.ok(html.includes('song-helper.css?v=20261211tribute'));
   assert.ok(html.includes('lib/song-pass.js?v=20261015answers'));
   assert.ok(read('song-helper-v2.js').includes('Say what happened before you name the song.'));
   assert.ok(read('song-helper-v2.js').includes('mountAnswerList'));
