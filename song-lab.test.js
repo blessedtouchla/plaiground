@@ -33,9 +33,9 @@ assert.ok(vercel.rewrites.some(function (row) { return row.source === '/battle' 
 function firstOpenRedirect(source) {
   return vercel.redirects.find(function (row) { return row.source === source && !row.has; });
 }
-assert.strictEqual(firstOpenRedirect('/battle').destination, '/lyric-helper?start=battle');
-assert.strictEqual(firstOpenRedirect('/battle/').destination, '/lyric-helper?start=battle');
-assert.strictEqual(firstOpenRedirect('/battle.html').destination, '/lyric-helper?start=battle');
+assert.strictEqual(firstOpenRedirect('/battle'), undefined);
+assert.strictEqual(firstOpenRedirect('/battle/'), undefined);
+assert.strictEqual(firstOpenRedirect('/battle.html'), undefined);
 assert.strictEqual(firstOpenRedirect('/ai-lyrics-generator').destination, '/lyric-helper');
 assert.strictEqual(firstOpenRedirect('/ai-lyrics-generator').statusCode, 301);
 assert.ok(vercel.redirects.some(function (row) {

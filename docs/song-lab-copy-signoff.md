@@ -199,3 +199,23 @@ Homepage Persona copy is unchanged. Price rows only gained a billing label.
 | Creative tools | You must be 18+ to use this page. |
 | Get booked | This is a matching request, not a confirmed booking. |
 | Homepage pricing and signup | Join free. Get starter credits to try every tool. |
+
+## Battle the bot (preview, Dec 13, 2026)
+
+The homepage is unchanged. Battle is one page. No price, no credits, and the word Suno is not on the page.
+
+| Where | Copy |
+|---|---|
+| Title | Battle the bot |
+| Lead | Type a verse, or say it. Then the bot says one back. |
+| Age | You must be 18+ to use this page. |
+| Verse box | Your verse |
+| Placeholder | Type your verse |
+| Mic | Speak your verse |
+| Button | Submit |
+| Reply heading | The bot |
+| Reply button | Read aloud |
+| Safety | No slurs, hate, threats, or sexual content about a real person. |
+| Empty | Type or say a verse first. |
+| Failed reply | The bot did not answer. Try again. |
+| Song Lab link | Battle the bot |

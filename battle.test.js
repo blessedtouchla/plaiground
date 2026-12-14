@@ -447,59 +447,34 @@ function runPage() {
   const vercel = JSON.parse(read('vercel.json'));
   const nav = html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0];
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
-  const intro = html.match(/<p class="sh-intro">[\s\S]*?<\/p>/)[0];
+  const lead = html.match(/<p class="bt-lead">[\s\S]*?<\/p>/)[0];
 
-  assert.ok(html.includes('Trade verses'));
+  assert.ok(html.includes('Battle the bot'));
   assert.ok(html.includes('You must be 18+ to use this page.'));
   assert.ok(!html.includes('noindex'));
   assert.ok(html.includes('name="company_website"'));
-  assert.ok(html.includes('Friendly cypher'));
-  assert.ok(html.includes('Competitive'));
-  assert.ok(html.includes('Clean roast'));
-  assert.ok(html.includes('data-value="2"'));
-  assert.ok(html.includes('data-value="3"'));
-  assert.ok(html.includes('data-value="4"'));
-  assert.ok(html.includes('Who starts'));
-  assert.ok(html.includes('>Girl<'));
-  assert.ok(html.includes('>Boy<'));
-  assert.ok(html.includes('id="bt-more"'));
-  assert.ok(html.includes('id="bt-more-panel" hidden'));
-  assert.ok(html.includes('Shape the beat'));
-  const voiceChunk = html.slice(html.indexOf('Your voice'), html.indexOf('<h3>Rounds</h3>'));
-  assert.ok(!/class="sh-chip on"/.test(voiceChunk));
-  assert.ok(js.includes('Pick boy or girl so the vocal is not guessed.'));
-  assert.ok(js.includes('state.voice'));
-  assert.ok(html.includes('>Human<'));
-  assert.ok(html.includes('>AI<'));
-  assert.ok(html.includes('id="bt-undo"'));
-  assert.ok(html.includes('>Undo<'));
-  assert.ok(html.includes('id="bt-regen"'));
-  assert.ok(html.includes('>Regenerate<'));
   assert.ok(html.includes('id="bt-verse"'));
-  assert.ok(html.includes('Copy lyrics'));
-  assert.ok(!html.includes('Copy for Suno'));
-  assert.ok(html.includes('id="bt-intro"'));
-  assert.ok(html.includes('id="bt-outro"'));
-  assert.ok(html.includes('Style prompt'));
-  assert.ok(!html.includes('Style prompt for Suno'));
-  assert.ok(html.includes(core.CREDIT_NOTE));
-  assert.ok(html.includes('href="/song-helper?from=battle"'));
-  assert.ok(html.includes('href="/cover-art"'));
+  assert.ok(html.includes('id="bt-mic"'));
+  assert.ok(html.includes('>Submit</button>'));
+  assert.ok(html.includes('Read aloud'));
+  assert.ok(html.includes('class="bt-robot"'));
+  assert.ok(js.includes('webkitSpeechRecognition'));
+  assert.ok(js.includes('speechSynthesis'));
+  assert.ok(js.includes("rounds: 2"));
+  assert.ok(js.includes("vibe: 'friendly'"));
+  assert.ok(!html.includes('Friendly cypher'));
+  assert.ok(!html.includes('id="bt-credit"'));
+  assert.ok(!/credit/i.test(html));
+  assert.ok(!/Suno/i.test(html));
+  assert.ok(!/\$/.test(html));
   assert.ok(html.includes('No slurs, hate, threats'));
-  assert.ok(html.includes('Clean roast stays PG-13.'));
-  assert.ok(!/\$/.test(intro));
-  assert.ok(!/distribution/i.test(intro));
+  assert.ok(!/\$/.test(lead));
   assert.ok(!/first ever|guaranteed|checked by people/i.test(html + js));
   assert.ok(!/Grok/.test(html), 'Grok stays off the page chrome');
   assert.ok(!/Powered by Grok/i.test(html + js));
   assert.ok(!html.includes('XAI_API_KEY') && !js.includes('XAI_API_KEY'));
   assert.ok(!html.includes('api.x.ai') && !js.includes('api.x.ai'));
   assert.ok(js.includes('/api/battle'));
-  assert.ok(js.includes('formatSunoLyrics'));
-  assert.ok(js.includes('creditCounts'));
-  assert.ok(js.includes('undoLastReply'));
-  assert.ok(js.includes('helperSession'));
-  assert.ok(js.includes('core.PREVIEW_NOTICE') || js.includes('data.notice'));
   assert.ok(!/battle/i.test(nav), 'the battle page nav does not link to itself');
   assert.ok(/<h4>Create<\/h4>[\s\S]*href="\/battle">Battle<\/a>/.test(footer), 'battle page footer lists Battle with the other Create tools');
   assert.ok(!/battle\.html/i.test(footer));
@@ -516,7 +491,7 @@ function runPage() {
   assert.ok(api.includes('normalizeBattle'));
 
   fs.readdirSync(__dirname).filter(function (name) { return name.endsWith('.html'); }).forEach(function (file) {
-    if (file === 'battle.html' || file === 'index.html' || file === 'login.html') return;
+    if (file === 'battle.html' || file === 'index.html' || file === 'login.html' || file === 'song-lab.html' || file === 'song-helper.html') return;
     const page = read(file).replace(/<footer[\s\S]*?<\/footer>/gi, '');
     assert.ok(!page.includes('href="/battle"') && !page.includes('href="/battle/') && !page.includes('battle.html'), file + ' body stays off the battle page');
   });
@@ -534,7 +509,6 @@ function runPage() {
   const helperJs = read('song-helper.js');
   assert.ok(helperJs.includes("params.get('from') !== 'battle'"));
   assert.ok(helperJs.includes('battleDraft'));
-  assert.ok(helperJs.includes('else showStep();'));
 }
 
 async function run() {

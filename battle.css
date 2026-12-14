@@ -1,71 +1,158 @@
-/* Verse battle. Sits on the Song Helper styles. */
+/* Battle the bot. One picture, one verse box, one reply. */
 
-.bt-thread {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 4px 0 16px;
+.bt-page {
+  padding: 28px 16px 64px;
 }
 
-.bt-turn {
-  border-radius: 16px;
-  padding: 14px 16px;
-  background: #111;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.bt-wrap {
+  width: min(640px, 100%);
+  margin: 0 auto;
 }
 
-.bt-turn.is-human {
-  box-shadow: inset 3px 0 0 #f3cb47;
+.bt-page h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
-.bt-turn.is-ai {
-  box-shadow: inset 3px 0 0 #7d3cff;
-}
-
-.bt-who {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 700;
+.bt-lead,
+.bt-age,
+.bt-safe,
+.bt-note {
+  margin: 0 0 12px;
   color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-.bt-turn.is-human .bt-who { color: #f3cb47; }
-.bt-turn.is-ai .bt-who { color: #c4a6ff; }
+.bt-robot {
+  margin: 8px auto 18px;
+  width: min(280px, 78vw);
+}
 
-.bt-verse {
-  margin: 6px 0 0;
+.bt-robot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bt-field {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.bt-compose {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.bt-compose textarea {
+  flex: 1;
+  min-height: 140px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #14141c;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.bt-mic,
+.bt-submit,
+.bt-read {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 14px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bt-mic {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1028;
+  color: #f3cb47;
+  border: 2px solid #f3cb47;
+}
+
+.bt-mic[aria-pressed="true"] {
+  background: #f3cb47;
+  color: #161616;
+}
+
+.bt-submit,
+.bt-read {
+  padding: 0 18px;
+}
+
+.bt-submit {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  background: #782fb1;
+  color: #fff;
+}
+
+.bt-read {
+  margin-top: 12px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.bt-error {
+  margin: 10px 0 0;
+  color: #ff8a8a;
+}
+
+.bt-safe {
+  margin-top: 14px;
+}
+
+.bt-reply {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #14141c;
+  border: 1px solid rgba(243, 203, 71, 0.45);
+}
+
+.bt-reply h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.bt-comeback {
+  margin: 0;
   white-space: pre-wrap;
   font-size: 17px;
   line-height: 1.45;
 }
 
-.bt-check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  color: var(--muted-2);
-  font-size: 14px;
-  font-weight: 600;
+.bt-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
-.bt-check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--purple);
-}
-
-#bt-export .sh-record {
-  margin-top: 8px;
-}
-
-#bt-credit-note {
-  margin-top: 8px;
-}
-
-#bt-helper,
-#bt-cover {
-  text-align: center;
+@media (hover: hover) {
+  .bt-submit:hover,
+  .bt-read:hover,
+  .bt-mic:hover {
+    filter: brightness(1.08);
+  }
 }
