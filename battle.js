@@ -87,7 +87,7 @@
   }
 
   function showReply(text, notice) {
-    lastVerse = text || '';
+    lastVerse = String(text || '').replace(/[\u2014\u2013]/g, ',');
     if (comeback) comeback.textContent = lastVerse;
     if (note) {
       var keep = notice && !/grok|suno|credit/i.test(notice) ? notice : '';
@@ -117,7 +117,7 @@
           rounds: 2,
           vibe: 'roast',
           starter: 'human',
-          topic: 'Rap battle comeback. Punchy rhymes. Playful roast. Answer their bars.',
+          topic: 'Battle rap only. Short punchy rhymes. Playful clean roast. No poem.',
           beat: 'boom-bap',
           energy: 'high',
           name: '',
