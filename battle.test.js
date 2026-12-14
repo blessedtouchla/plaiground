@@ -461,7 +461,8 @@ function runPage() {
   assert.ok(js.includes('webkitSpeechRecognition'));
   assert.ok(js.includes('speechSynthesis'));
   assert.ok(js.includes("rounds: 2"));
-  assert.ok(js.includes("vibe: 'friendly'"));
+  assert.ok(js.includes("vibe: 'roast'"));
+  assert.ok(js.includes('Rap battle comeback'));
   assert.ok(!html.includes('Friendly cypher'));
   assert.ok(!html.includes('id="bt-credit"'));
   assert.ok(!/credit/i.test(html));

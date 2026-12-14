@@ -115,9 +115,11 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           rounds: 2,
-          vibe: 'friendly',
+          vibe: 'roast',
           starter: 'human',
-          topic: '',
+          topic: 'Rap battle comeback. Punchy rhymes. Playful roast. Answer their bars.',
+          beat: 'boom-bap',
+          energy: 'high',
           name: '',
           variant: 0,
           transcript: [{ role: 'human', text: text }],
