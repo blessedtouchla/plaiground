@@ -134,6 +134,7 @@
 .bt-reply h2 {
   margin: 0 0 8px;
   font-size: 1.25rem;
+  color: #f4f4f8;
 }
 
 .bt-comeback {
@@ -141,6 +142,7 @@
   white-space: pre-wrap;
   font-size: 17px;
   line-height: 1.45;
+  color: #f4f4f8;
 }
 
 .bt-hp {
