@@ -781,41 +781,114 @@
       min-height:100vh;
       min-height:100dvh;
       display:flex!important;
+      flex-direction:column;
       align-items:center;
-      justify-content:center;
+      justify-content:flex-start;
       box-sizing:border-box;
       text-align:center;
-      padding:calc(var(--nav-h) + 20px) 20px 56px!important;
-      background:#FFFFFF!important;
-      background-image:radial-gradient(rgba(22,22,22,.14) .7px, transparent .8px)!important;
-      background-size:18px 18px!important;
-      overflow:hidden
+      padding:calc(var(--nav-h) + 12px) 16px 18px!important;
+      background-color:#FFF4FB!important;
+      background-image:
+        radial-gradient(circle at 8% 14%, rgba(243,203,71,.5), transparent 26%),
+        radial-gradient(circle at 94% 8%, rgba(120,47,177,.32), transparent 28%),
+        radial-gradient(circle at 88% 76%, rgba(236,84,168,.26), transparent 24%),
+        radial-gradient(circle at 8% 82%, rgba(77,140,220,.26), transparent 26%),
+        radial-gradient(#782FB1 1.15px, transparent 1.3px),
+        radial-gradient(#F3CB47 1.15px, transparent 1.3px),
+        radial-gradient(#EC54A8 1px, transparent 1.2px),
+        radial-gradient(#4D8CDC 1px, transparent 1.2px)!important;
+      background-size:auto, auto, auto, auto, 26px 26px, 26px 26px, 32px 32px, 30px 30px!important;
+      background-position:0 0, 0 0, 0 0, 0 0, 0 0, 13px 13px, 6px 18px, 18px 6px!important;
+      overflow:visible
     }
     body.home-portal .home-simple-lock{
-      width:min(680px, 100%);
-      margin:0 auto;
+      width:min(720px, 100%);
+      margin:auto;
       display:flex;
       flex-direction:column;
       align-items:center
     }
+    body.home-portal .home-stage{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      grid-template-areas:"mic logo book" "battle logo art";
+      align-items:center;
+      justify-items:center;
+      gap:8px 14px;
+      width:min(640px, 100%);
+      margin:0 auto 8px
+    }
+    body.home-portal .home-door-mic{grid-area:mic}
+    body.home-portal .home-door-book{grid-area:book}
+    body.home-portal .home-stage .home-simple-logo{grid-area:logo}
+    body.home-portal .home-door-battle{grid-area:battle}
+    body.home-portal .home-door-art{grid-area:art}
     body.home-portal .home-simple-logo{
-      width:min(320px, 78vw);
+      width:min(280px, 46vw);
       height:auto;
       display:block;
-      margin:0 auto 14px
+      margin:0
     }
-    body.home-portal .hero.home-simple h1{
-      font-family:"Space Grotesk",Satoshi,"Helvetica Neue",Arial,sans-serif!important;
-      font-weight:700!important;
-      font-size:clamp(2.5rem, 9vw, 4.6rem)!important;
-      line-height:.95!important;
-      letter-spacing:-.045em!important;
-      color:#161616!important;
-      text-shadow:none!important;
-      margin:0 0 12px!important;
-      max-width:100%
+    body.home-portal .home-simple-name{
+      position:absolute!important;
+      width:1px!important;
+      height:1px!important;
+      padding:0!important;
+      margin:-1px!important;
+      overflow:hidden!important;
+      clip:rect(0,0,0,0)!important;
+      white-space:nowrap!important;
+      border:0!important;
+      font-size:1px!important
     }
     body.home-portal .hero.home-simple h1::before{content:none!important;display:none!important}
+    body.home-portal .home-door{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      gap:6px;
+      min-width:88px;
+      min-height:112px;
+      padding:4px 2px 2px;
+      color:#161616;
+      text-decoration:none;
+      border-radius:18px;
+      transition:transform .16s ease
+    }
+    body.home-portal .home-door-face{
+      width:76px;
+      height:76px;
+      display:grid;
+      place-items:center;
+      background:#FFFDF8;
+      border:3px solid #161616;
+      border-radius:22px;
+      box-shadow:4px 4px 0 #782FB1
+    }
+    body.home-portal .home-door-book .home-door-face{box-shadow:4px 4px 0 #4D8CDC}
+    body.home-portal .home-door-battle .home-door-face{box-shadow:4px 4px 0 #EC54A8}
+    body.home-portal .home-door-art .home-door-face{box-shadow:4px 4px 0 #F3CB47}
+    body.home-portal .home-door-face svg{width:54px;height:54px;display:block}
+    body.home-portal .home-door-label{
+      font-family:"Space Grotesk",Satoshi,"Helvetica Neue",Arial,sans-serif;
+      font-weight:700;
+      font-size:.98rem;
+      letter-spacing:-.02em;
+      line-height:1.15;
+      color:#161616
+    }
+    @media (max-width:640px){
+      body.home-portal .home-stage{
+        grid-template-columns:1fr 1fr;
+        grid-template-areas:"logo logo" "mic book" "battle art";
+        gap:10px 12px
+      }
+      body.home-portal .home-simple-logo{width:min(260px, 72vw)}
+      body.home-portal .home-door{min-height:118px}
+      body.home-portal .home-door-face{width:84px;height:84px}
+      body.home-portal .home-door-face svg{width:58px;height:58px}
+    }
     body.home-portal .home-simple-free,
     body.home-portal .home-simple-people,
     body.home-portal .home-simple-fun,
@@ -837,49 +910,123 @@
     body.home-portal .home-simple-people,
     body.home-portal .home-simple-fun{font-size:clamp(1.2rem, 4.2vw, 1.65rem);font-weight:600}
     body.home-portal .home-simple-people{margin-bottom:4px}
-    body.home-portal .home-simple-fun{margin-bottom:22px}
+    body.home-portal .home-simple-fun{margin-bottom:16px}
+    body.home-portal .home-battle-row{
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      gap:10px;
+      margin:0 0 16px;
+      width:min(100%, 460px)
+    }
+    body.home-portal .home-bot{
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      min-width:84px;
+      min-height:96px;
+      text-decoration:none;
+      border-radius:24px
+    }
+    body.home-portal .home-bot-art{
+      display:block;
+      width:96px;
+      height:auto;
+      transform-origin:50% 100%;
+      animation:home-bot-bob 2.6s ease-in-out infinite
+    }
+    @keyframes home-bot-bob{
+      0%,100%{transform:translateY(0) rotate(-3deg)}
+      50%{transform:translateY(-7px) rotate(3deg)}
+    }
     body.home-portal .home-simple-battle,
     body.home-portal .home-simple-ig{
       display:inline-flex!important;
       align-items:center;
       justify-content:center;
       gap:10px;
-      min-height:56px;
+      min-height:64px;
       width:min(100%, 320px);
-      padding:0 22px;
+      padding:0 26px;
       box-sizing:border-box;
-      border-radius:999px!important;
-      border:2.5px solid #161616!important;
+      border-radius:22px!important;
+      border:3.5px solid #161616!important;
       text-decoration:none!important;
       font-family:"Space Grotesk",Satoshi,"Helvetica Neue",Arial,sans-serif!important;
       font-weight:700!important;
-      font-size:1.12rem!important;
+      font-size:1.2rem!important;
       letter-spacing:-.02em!important;
-      line-height:1.1
+      line-height:1.1;
+      transition:transform .16s ease, box-shadow .16s ease
     }
     body.home-portal .home-simple-battle{
-      margin:0 0 20px;
       background:#F3CB47!important;
       color:#161616!important;
-      box-shadow:4px 4px 0 #782FB1!important
+      box-shadow:6px 6px 0 #782FB1!important
     }
     body.home-portal .home-simple-battle::before,
     body.home-portal .home-simple-ig::before{content:none!important;display:none!important}
     body.home-portal .home-simple-close{
       font-size:clamp(1.2rem, 4.4vw, 1.6rem);
-      margin-bottom:18px
+      margin-bottom:16px
     }
     body.home-portal .home-simple-ig{
-      background:#FFFFFF!important;
+      background:#FFFDF8!important;
       color:#161616!important;
-      box-shadow:4px 4px 0 #F3CB47!important
+      box-shadow:6px 6px 0 #F3CB47!important
     }
     body.home-portal .home-simple-ig svg{flex:0 0 auto;color:#782FB1}
+    body.home-portal .home-ground{
+      width:min(640px, 100%);
+      height:auto;
+      display:block;
+      margin:14px auto 0;
+      pointer-events:none
+    }
+    body.home-portal .home-door:focus-visible,
+    body.home-portal .home-bot:focus-visible,
     body.home-portal .home-simple-battle:focus-visible,
     body.home-portal .home-simple-ig:focus-visible{outline:3px solid #782FB1;outline-offset:3px}
-    @media (hover:hover){
-      body.home-portal .home-simple-battle:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #782FB1!important}
-      body.home-portal .home-simple-ig:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #F3CB47!important}
+    @media (max-width:520px){
+      body.home-portal .home-battle-row{flex-direction:column;align-items:center}
+      body.home-portal .home-bot-art{width:88px}
+      body.home-portal .home-simple-battle,
+      body.home-portal .home-simple-ig{width:min(250px, calc(100% - 8px))}
+      body.home-portal .hero.home-simple{padding-bottom:28px!important}
+    }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference){
+      body.home-portal .home-simple-battle:hover,
+      body.home-portal .home-simple-ig:hover,
+      body.home-portal .home-door:hover{
+        transform:translateY(-5px) scale(1.03)
+      }
+      body.home-portal .home-simple-battle:hover{box-shadow:8px 8px 0 #782FB1!important}
+      body.home-portal .home-simple-ig:hover{box-shadow:8px 8px 0 #F3CB47!important}
+      body.home-portal .home-door:hover .home-door-face{transform:translateY(-3px)}
+    }
+    body.home-portal .home-simple-battle:active,
+    body.home-portal .home-simple-ig:active,
+    body.home-portal .home-door:active{
+      transform:translateY(3px) scale(.96)
+    }
+    @media (prefers-reduced-motion:reduce){
+      body.home-portal .home-bot-art,
+      body.home-portal .home-simple-battle,
+      body.home-portal .home-simple-ig,
+      body.home-portal .home-door,
+      body.home-portal .home-door-face{
+        animation:none!important;
+        transition:none!important
+      }
+      body.home-portal .home-simple-battle:hover,
+      body.home-portal .home-simple-ig:hover,
+      body.home-portal .home-door:hover,
+      body.home-portal .home-simple-battle:active,
+      body.home-portal .home-simple-ig:active,
+      body.home-portal .home-door:active,
+      body.home-portal .home-door:hover .home-door-face{
+        transform:none!important
+      }
     }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PLAIGROUND", "url": "https://www.wannaplai.com/", "logo": "https://www.wannaplai.com/assets/plaiground-logo.png", "sameAs": ["https://www.instagram.com/plaigroundmusic/", "https://www.facebook.com/profile.php?id=61593116849937"]}</script>
@@ -952,17 +1099,69 @@
   <main>
     <section class="hero home-simple" aria-labelledby="home-name">
       <div class="home-simple-lock">
-        <img class="home-simple-logo" src="assets/plaiground-logo.png" alt="" width="520" height="180" />
-        <h1 id="home-name">PLAIGROUND</h1>
+        <div class="home-stage">
+          <a class="home-door home-door-mic" href="/signup">
+            <span class="home-door-face" aria-hidden="true"><svg viewBox="0 0 88 88"><rect x="30" y="10" width="28" height="40" rx="14" fill="#F3CB47" stroke="#161616" stroke-width="4"/><path d="M22 40c0 16 10 24 22 24s22-8 22-24" fill="none" stroke="#782FB1" stroke-width="4" stroke-linecap="round"/><path d="M44 64v12M32 76h24" stroke="#161616" stroke-width="4" stroke-linecap="round"/></svg></span>
+            <span class="home-door-label">Release free</span>
+          </a>
+          <a class="home-door home-door-book" href="/publishing">
+            <span class="home-door-face" aria-hidden="true"><svg viewBox="0 0 88 88"><rect x="16" y="16" width="46" height="58" rx="6" fill="#FFFDF8" stroke="#161616" stroke-width="4"/><path d="M26 32h26M26 44h20M26 56h16" stroke="#4D8CDC" stroke-width="3" stroke-linecap="round"/><path d="M54 46l16-20 8 6-16 20z" fill="#EC54A8" stroke="#161616" stroke-width="3" stroke-linejoin="round"/></svg></span>
+            <span class="home-door-label">Free publishing</span>
+          </a>
+          <img class="home-simple-logo" src="assets/plaiground-logo.png" alt="" width="520" height="180" />
+          <a class="home-door home-door-battle" href="/lyric-helper?start=battle">
+            <span class="home-door-face" aria-hidden="true"><svg viewBox="0 0 88 88"><circle cx="44" cy="26" r="14" fill="#782FB1" stroke="#161616" stroke-width="4"/><circle cx="39" cy="25" r="2.4" fill="#FFFDF8"/><circle cx="49" cy="25" r="2.4" fill="#FFFDF8"/><path d="M39 31c3 3 7 3 10 0" fill="none" stroke="#F3CB47" stroke-width="2.5" stroke-linecap="round"/><rect x="32" y="42" width="24" height="20" rx="6" fill="#F3CB47" stroke="#161616" stroke-width="4"/><circle cx="20" cy="48" r="9" fill="#EC54A8" stroke="#161616" stroke-width="3"/><circle cx="68" cy="48" r="9" fill="#EC54A8" stroke="#161616" stroke-width="3"/></svg></span>
+            <span class="home-door-label">Battle the bot</span>
+          </a>
+          <a class="home-door home-door-art" href="/album-cover-maker">
+            <span class="home-door-face" aria-hidden="true"><svg viewBox="0 0 88 88"><path d="M44 14c16 0 28 11 28 24 0 8-5 14-12 14h-6c-3 0-5 2-5 5 0 7-6 13-15 13-12 0-22-10-22-24S28 14 44 14z" fill="#FFFDF8" stroke="#161616" stroke-width="4"/><circle cx="34" cy="32" r="5" fill="#782FB1"/><circle cx="48" cy="26" r="5" fill="#F3CB47"/><circle cx="58" cy="38" r="5" fill="#EC54A8"/><circle cx="46" cy="46" r="5" fill="#4D8CDC"/></svg></span>
+            <span class="home-door-label">Cover art</span>
+          </a>
+        </div>
+        <h1 id="home-name" class="home-simple-name">PLAIGROUND</h1>
         <p class="home-simple-free">All Free, All Ways</p>
         <p class="home-simple-people">By the people, 4 the People</p>
         <p class="home-simple-fun">Have Fun while making music🤩</p>
-        <a class="home-simple-battle" href="/lyric-helper?start=battle">Try the battle bot</a>
+        <div class="home-battle-row">
+          <a class="home-bot" href="/lyric-helper?start=battle" aria-label="Try the battle bot">
+            <svg class="home-bot-art" viewBox="0 0 120 150" aria-hidden="true">
+              <line x1="60" y1="18" x2="60" y2="8" stroke="#161616" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="60" cy="8" r="6" fill="#F3CB47" stroke="#161616" stroke-width="3"/>
+              <rect x="28" y="20" width="64" height="52" rx="22" fill="#782FB1" stroke="#161616" stroke-width="4"/>
+              <rect x="40" y="34" width="40" height="22" rx="11" fill="#FFFDF8" stroke="#161616" stroke-width="3"/>
+              <circle cx="52" cy="45" r="4" fill="#161616"/>
+              <circle cx="68" cy="45" r="4" fill="#161616"/>
+              <path d="M52 58c4 5 12 5 16 0" fill="none" stroke="#F3CB47" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="34" cy="50" r="5" fill="#EC54A8" stroke="#161616" stroke-width="2"/>
+              <circle cx="86" cy="50" r="5" fill="#EC54A8" stroke="#161616" stroke-width="2"/>
+              <rect x="36" y="76" width="48" height="40" rx="12" fill="#F3CB47" stroke="#161616" stroke-width="4"/>
+              <rect x="52" y="88" width="16" height="14" rx="3" fill="#4D8CDC" stroke="#161616" stroke-width="3"/>
+              <path d="M36 90 L18 98" stroke="#161616" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="16" cy="100" r="8" fill="#FFFDF8" stroke="#161616" stroke-width="3"/>
+              <path d="M84 84 L104 66" stroke="#161616" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="106" cy="64" r="8" fill="#FFFDF8" stroke="#161616" stroke-width="3"/>
+              <rect x="42" y="116" width="14" height="18" rx="4" fill="#4D8CDC" stroke="#161616" stroke-width="3"/>
+              <rect x="64" y="116" width="14" height="18" rx="4" fill="#4D8CDC" stroke="#161616" stroke-width="3"/>
+            </svg>
+          </a>
+          <a class="home-simple-battle" href="/lyric-helper?start=battle">Try the battle bot</a>
+        </div>
         <p class="home-simple-close">Free distribution, free publishing, free the people!</p>
         <a class="home-simple-ig" href="https://www.instagram.com/plaigroundmusic/" target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.2 6.6a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z"/></svg>
           @plaigroundmusic
         </a>
+        <svg class="home-ground" viewBox="0 0 640 96" aria-hidden="true" focusable="false">
+          <path d="M0 62c48-22 86-6 132-16 52-12 78 14 132 4 48-8 78-22 132-6 58 16 92-4 144 2 36 4 64-8 100-4v54H0z" fill="#F3CB47" stroke="#161616" stroke-width="3"/>
+          <path d="M0 78c60-12 100 8 160 0s100-14 160-2 90 10 150 0 90-12 170-4v24H0z" fill="#782FB1"/>
+          <circle cx="86" cy="22" r="12" fill="#F3CB47" stroke="#161616" stroke-width="3"/>
+          <path d="M150 70 L172 34 L194 70" fill="none" stroke="#161616" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M160 34h24" stroke="#161616" stroke-width="3"/>
+          <path d="M168 34v18M176 34v22" stroke="#161616" stroke-width="2"/>
+          <rect x="162" y="50" width="16" height="6" rx="3" fill="#EC54A8" stroke="#161616" stroke-width="2"/>
+          <path d="M430 70 L468 36 L476 70z" fill="#4D8CDC" stroke="#161616" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M468 36c28 6 40 28 36 34" fill="none" stroke="#EC54A8" stroke-width="6" stroke-linecap="round"/>
+        </svg>
       </div>
     </section>
   </main>
