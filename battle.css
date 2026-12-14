@@ -1,7 +1,8 @@
 /* Battle the bot. One picture, one verse box, one reply. */
 
 .bt-page {
-  padding: 28px 16px 64px;
+  padding: calc(var(--nav-h) + 24px) 16px 64px;
+  color: #161616;
 }
 
 .bt-wrap {
@@ -56,7 +57,7 @@
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: #14141c;
-  color: inherit;
+  color: #f4f4f8;
   font: inherit;
   font-size: 16px;
   line-height: 1.45;
@@ -108,7 +109,7 @@
 .bt-read {
   margin-top: 12px;
   background: transparent;
-  color: inherit;
+  color: #f4f4f8;
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
@@ -126,6 +127,7 @@
   padding: 16px;
   border-radius: 18px;
   background: #14141c;
+  color: #f4f4f8;
   border: 1px solid rgba(243, 203, 71, 0.45);
 }
 
