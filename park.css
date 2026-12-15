@@ -1,4 +1,4 @@
-/* Playground visual system. Anton is SIL Open Font License, served from /assets/fonts/. */
+/* Adult hangout. Anton is SIL Open Font License, served from /assets/fonts/. */
 @font-face {
   font-family: "Park Display";
   src: url("/assets/fonts/anton-latin.woff2") format("woff2");
@@ -8,71 +8,129 @@
 }
 
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) {
-  background-color: #efe6ff;
+  background-color: #0c0614;
   background-image:
-    radial-gradient(ellipse 100px 46px at 7% 92px, #ffffff 0 42px, transparent 44px),
-    radial-gradient(ellipse 70px 34px at 16% 78px, #ffffff 0 30px, transparent 32px),
-    radial-gradient(ellipse 120px 50px at 88% 140px, #f7e4ff 0 48px, transparent 50px),
-    radial-gradient(circle at 94% 64px, #ffe566 0 18px, #2a1848 19px 22px, #ffe566 23px 32px, transparent 34px),
-    linear-gradient(#f6edff 0, #e5f3ff 240px, #e5f7d4 520px, #8ed56f 100%);
-  color: #2a1848;
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%);
+  color: #f6f1ff;
 }
 
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .nav {
-  background: rgba(255, 250, 255, 0.92);
-  border-bottom: 3px solid #2a1848;
+  background: rgba(12, 6, 20, 0.92);
+  border-bottom: 1px solid rgba(196, 92, 255, 0.45);
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .nav-links a,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .public-header-login,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .menu-toggle {
+  color: #f6f1ff;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .menu-toggle {
+  background: transparent;
+  border-color: rgba(196, 92, 255, 0.7);
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .menu-toggle-bars {
+  background:
+    linear-gradient(#f6f1ff, #f6f1ff) 0 0 / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 4.5px / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 9px / 100% 2px no-repeat;
 }
 
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) h1,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-top h1,
 body.research-page .page-head h1 {
-  font-family: "Park Display", "Arial Narrow", Impact, sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: #6424c4;
-  -webkit-text-stroke: 0;
-  text-shadow: 3px 3px 0 #fff;
-}
-
-body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-top h1 {
   font-family: "Park Display", "Arial Narrow", Impact, sans-serif !important;
   font-weight: 400 !important;
-  color: #6424c4 !important;
-  text-shadow: 3px 3px 0 #fff !important;
+  letter-spacing: 0.02em;
+  color: #f3e8ff !important;
+  text-shadow: 0 0 18px rgba(196, 92, 255, 0.55) !important;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) p,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) li {
+  color: #ddd4ea;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .page-hero,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-top,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-flow,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-dev,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hj-tools,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .faq-lead {
+  background: transparent;
+  color: #f6f1ff;
 }
 
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-purple,
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-gold,
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .nav-actions .btn,
 body.research-page .btn-purple {
-  background: #ffe566;
-  color: #2a1848;
-  border: 3px solid #2a1848;
+  background: #ffe14a;
+  color: #14081c;
+  border: 2px solid #ffe14a;
   border-radius: 999px;
-  box-shadow: 4px 4px 0 #6b2db5;
+  box-shadow: 0 0 18px rgba(255, 225, 74, 0.35);
   min-height: 48px;
   padding-left: 18px;
   padding-right: 18px;
   font-weight: 800;
 }
 
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-purple:hover,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-gold:hover,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .nav-actions .btn:hover {
+  background: #fff1a8;
+  color: #14081c;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-purple:active,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-gold:active,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .nav-actions .btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) footer {
-  background: #b7e89a;
-  border-top: 4px solid #2a1848;
-  color: #2a1848;
+  background: #100816;
+  border-top: 1px solid rgba(196, 92, 255, 0.4);
+  color: #f6f1ff;
 }
 
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-col a,
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-col h4,
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-brand p,
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .copy {
-  color: #2a1848;
+  color: #ddd4ea;
 }
 
 body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-col a:hover {
-  color: #6424c4;
+  color: #ffe14a;
 }
 
-body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .page-hero,
-body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-top {
-  background: transparent;
+.nav.nav-open .nav-drawer {
+  background: #12081c !important;
+  color: #f6f1ff !important;
+  border-top: 1px solid rgba(196, 92, 255, 0.45);
+}
+
+.nav.nav-open .nav-drawer a,
+.nav.nav-open .nav-drawer .nav-group-label,
+.nav.nav-open .nav-drawer .nav-group-toggle,
+.nav.nav-open .nav-links[data-home-groups] .nav-group-toggle,
+.nav.nav-open .nav-links[data-home-groups] .nav-group-toggle:hover,
+body.home-portal .nav.nav-open .nav-links a,
+body.home-portal .nav.nav-open .nav-links a:hover,
+body.home-portal .nav.nav-open .nav-group-toggle,
+body.home-portal .nav.nav-open .nav-group-toggle:hover {
+  color: #f6f1ff !important;
+}
+
+.nav.nav-open .nav-links[data-home-groups] .nav-group-toggle {
+  border-top-color: rgba(246, 241, 255, 0.14);
+}
+
+.nav.nav-open .nav-links[data-home-groups] .nav-group-toggle::after {
+  color: #ffe14a !important;
 }
