@@ -76,7 +76,10 @@
 
         <section class="panel" id="panel-person" role="tabpanel" aria-labelledby="tab-person" data-panel="person" hidden>
           <h2>Search a person</h2>
-          <p class="research-disclaimer">Public credits and registrations. Not proof of ownership, and not who gets paid. Royalty payments are private. A missing result does not mean no rights.</p>
+          <details class="park-fold">
+            <summary>Read this before you search</summary>
+            <p class="research-disclaimer">Public credits and registrations. Not proof of ownership, and not who gets paid. Royalty payments are private. A missing result does not mean no rights.</p>
+          </details>
           <form data-person-form>
             <div class="research-person-fields">
               <div class="field">
@@ -100,7 +103,10 @@
               <button class="btn btn-purple btn-sm" type="submit">Search</button>
             </div>
           </form>
-          <p class="research-note">MusicBrainz, Wikidata, and Discogs when its free API answers. BMI, ASCAP, Songview, and The MLC open in your browser with the name filled in. Nothing here is a royalty statement.</p>
+          <details class="park-fold">
+            <summary>Where these answers come from</summary>
+            <p class="research-note">MusicBrainz, Wikidata, and Discogs when its free API answers. BMI, ASCAP, Songview, and The MLC open in your browser with the name filled in. Nothing here is a royalty statement.</p>
+          </details>
           <div data-person-results></div>
         </section>
 
@@ -109,7 +115,10 @@
             <label for="research-q">Artist, work, or code</label>
             <input id="research-q" name="q" data-research-q autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, MusicBrainz artist ID, store artist link, ISRC, or ISWC" />
           </div>
-          <p class="research-note">A name is only a starting point. Confirm the Wikidata item, or start from a MusicBrainz ID, a store artist link, an ISRC, or an ISWC. One match is still a candidate until you confirm it.</p>
+          <details class="park-fold">
+            <summary>How to read a name</summary>
+            <p class="research-note">A name is only a starting point. Confirm the Wikidata item, or start from a MusicBrainz ID, a store artist link, an ISRC, or an ISWC. One match is still a candidate until you confirm it.</p>
+          </details>
           <div class="research-actions">
             <button class="btn btn-purple btn-sm" type="submit">Look up</button>
           </div>
@@ -119,7 +128,10 @@
 
         <section class="panel" id="panel-presence" role="tabpanel" aria-labelledby="tab-presence" data-panel="presence">
           <h2>Artist presence</h2>
-          <p>Live results are public Wikidata data (CC0), checked at the time on each field. A MusicBrainz ID or a store artist link is only a seed for that Wikidata search. It is not a MusicBrainz web service result and not a store API result. Found so far means this query, not the whole internet.</p>
+          <details class="park-fold">
+            <summary>What these results are</summary>
+            <p>Live results are public Wikidata data (CC0), checked at the time on each field. A MusicBrainz ID or a store artist link is only a seed for that Wikidata search. It is not a MusicBrainz web service result and not a store API result. Found so far means this query, not the whole internet.</p>
+          </details>
           <div data-presence></div>
           <h3>Open these yourself</h3>
           <div data-research-links></div>
@@ -127,10 +139,16 @@
 
         <section class="panel" id="panel-credits" role="tabpanel" aria-labelledby="tab-credits" data-panel="credits" hidden>
           <h2>Song and credits</h2>
-          <p>Recordings (ISRC) and compositions (ISWC) stay separate. A public credit or a Wikidata identifier is not the chain of title. A registry miss is not the same as unregistered.</p>
+          <details class="park-fold">
+            <summary>How credits are counted</summary>
+            <p>Recordings (ISRC) and compositions (ISWC) stay separate. A public credit or a Wikidata identifier is not the chain of title. A registry miss is not the same as unregistered.</p>
+          </details>
           <div data-credits></div>
           <h3>Catalog progress</h3>
-          <p>Three separate counts, including songs released through other distributors. They are not added into one score. Wikidata identifiers stay off these counts. Self-report and pending are your notes on this browser, not a registry and not a clearance.</p>
+          <details class="park-fold">
+            <summary>How the counts work</summary>
+            <p>Three separate counts, including songs released through other distributors. They are not added into one score. Wikidata identifiers stay off these counts. Self-report and pending are your notes on this browser, not a registry and not a clearance.</p>
+          </details>
           <div class="research-meters" data-meters></div>
           <p class="research-note" data-save-note>Sign in to keep this list on this browser for your account. It is not uploaded, and it is not visible to another account on this browser.</p>
           <div class="research-catalog" data-catalog></div>
@@ -170,28 +188,43 @@
               <label for="add-paste">Paste titles only</label>
               <textarea id="add-paste" data-add-paste rows="4" placeholder="Title | ISRC or ISWC | original or cover"></textarea>
             </div>
+            <details class="park-fold">
+            <summary>What not to paste</summary>
             <p class="research-note">One song a line. Do not paste royalty statements, bank details, or payment reports. A code you type is not treated as a registry match.</p>
+          </details>
             <button class="btn btn-ghost btn-sm" type="submit">Import titles</button>
           </form>
         </section>
 
         <section class="panel" id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" data-panel="analytics" hidden>
           <h2>Analytics</h2>
-          <p>Not available in this free portal. There is no Spotify analytics, no Chartmetric, and no Soundcharts. Standard Spotify access is not cleared for this use, and those audience tools are paid services we have not connected.</p>
+          <details class="park-fold">
+            <summary>What analytics this page does not do</summary>
+            <p>Not available in this free portal. There is no Spotify analytics, no Chartmetric, and no Soundcharts. Standard Spotify access is not cleared for this use, and those audience tools are paid services we have not connected.</p>
           <p>Your PLAIGROUND account analytics stay on the Analytics page. They are your account figures, not a public estimate and not a number this research page invents.</p>
+          </details>
           <p><a class="btn btn-ghost btn-sm" href="analytics.html">Open account analytics</a></p>
-          <p class="research-note">AudD, ACRCloud, Muso, and Chartmetric are not connected. This page does not ask you to buy them.</p>
+          <details class="park-fold">
+            <summary>Tools this page does not use</summary>
+            <p class="research-note">AudD, ACRCloud, Muso, and Chartmetric are not connected. This page does not ask you to buy them.</p>
+          </details>
         </section>
 
         <section class="panel" id="panel-opportunities" role="tabpanel" aria-labelledby="tab-opportunities" data-panel="opportunities" hidden>
           <h2>Opportunities</h2>
-          <p>Not built. There is no sync brief list, no festival list, and nothing is submitted for you. A later version would show eligibility, deadlines, and fees before anyone applied. This one does not.</p>
+          <details class="park-fold">
+            <summary>What is not built yet</summary>
+            <p>Not built. There is no sync brief list, no festival list, and nothing is submitted for you. A later version would show eligibility, deadlines, and fees before anyone applied. This one does not.</p>
+          </details>
         </section>
 
         <section class="panel" id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" data-panel="payments" hidden>
           <h2>Payments and royalties</h2>
-          <p>This portal does not estimate royalties and does not take statement uploads. Exact money stays in the account that was paid: your distributor, society, or MLC statements, and the Earnings and Payouts pages for this PLAIGROUND account.</p>
+          <details class="park-fold">
+            <summary>What this page does not say about money</summary>
+            <p>This portal does not estimate royalties and does not take statement uploads. Exact money stays in the account that was paid: your distributor, society, or MLC statements, and the Earnings and Payouts pages for this PLAIGROUND account.</p>
           <p>A public credit is not a payment. A missing registry row is not proof that money is owed or that a song is unregistered.</p>
+          </details>
           <div class="research-actions">
             <a class="btn btn-ghost btn-sm" href="earnings.html">Earnings</a>
             <a class="btn btn-ghost btn-sm" href="payouts.html">Payouts</a>
@@ -199,7 +232,8 @@
         </section>
 
         <section class="panel">
-          <h2>What is connected, and what is not</h2>
+          <details class="park-fold">
+            <summary><h2>What is connected, and what is not</h2></summary>
           <ul>
             <li>Working lookup: public Wikidata data (CC0) for the search you start. Search a person also reads MusicBrainz core data (CC0) and Discogs name variations when their free API answers. About one request a second and 30 searches in 10 minutes per address, remembered only in that server instance. Nothing is retried automatically.</li>
             <li>Link only: ASCAP repertory, BMI repertoire, Songview, and The MLC, opened with the name filled in. Also US Copyright Office, USPTO, and ISRC search. You read those sites. We do not copy them. Their public search APIs are not open without an enrollment or a key.</li>
@@ -208,6 +242,7 @@
           </ul>
           <p class="research-note">MusicBrainz core data is CC0, and supplementary data such as tags, ratings, and annotations is not requested. No MusicBrainz database dump is downloaded. SIQA, if it were connected later, would be an attestation or editorial record, not an audio detector. A missing SIQA row would mean unknown, not human and not AI.</p>
           <p class="research-note">The EPK is separate. <a href="epk.html">Open the EPK</a> when you want a public presentation. Publishing registration is a different page and is not submitted from here.</p>
+          </details>
         </section>
       </div>
     </div>
