@@ -1,0 +1,78 @@
+/* Playground visual system. Anton is SIL Open Font License, served from /assets/fonts/. */
+@font-face {
+  font-family: "Park Display";
+  src: url("/assets/fonts/anton-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) {
+  background-color: #efe6ff;
+  background-image:
+    radial-gradient(ellipse 100px 46px at 7% 92px, #ffffff 0 42px, transparent 44px),
+    radial-gradient(ellipse 70px 34px at 16% 78px, #ffffff 0 30px, transparent 32px),
+    radial-gradient(ellipse 120px 50px at 88% 140px, #f7e4ff 0 48px, transparent 50px),
+    radial-gradient(circle at 94% 64px, #ffe566 0 18px, #2a1848 19px 22px, #ffe566 23px 32px, transparent 34px),
+    linear-gradient(#f6edff 0, #e5f3ff 240px, #e5f7d4 520px, #8ed56f 100%);
+  color: #2a1848;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .nav {
+  background: rgba(255, 250, 255, 0.92);
+  border-bottom: 3px solid #2a1848;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) h1,
+body.research-page .page-head h1 {
+  font-family: "Park Display", "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #6424c4;
+  -webkit-text-stroke: 0;
+  text-shadow: 3px 3px 0 #fff;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-top h1 {
+  font-family: "Park Display", "Arial Narrow", Impact, sans-serif !important;
+  font-weight: 400 !important;
+  color: #6424c4 !important;
+  text-shadow: 3px 3px 0 #fff !important;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-purple,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .btn-gold,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .nav-actions .btn,
+body.research-page .btn-purple {
+  background: #ffe566;
+  color: #2a1848;
+  border: 3px solid #2a1848;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #6b2db5;
+  min-height: 48px;
+  padding-left: 18px;
+  padding-right: 18px;
+  font-weight: 800;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) footer {
+  background: #b7e89a;
+  border-top: 4px solid #2a1848;
+  color: #2a1848;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-col a,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-col h4,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-brand p,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .copy {
+  color: #2a1848;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .footer-col a:hover {
+  color: #6424c4;
+}
+
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .page-hero,
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) .hw-top {
+  background: transparent;
+}
