@@ -6435,6 +6435,10 @@
     window.location.replace('/song-lab#desk');
     return;
   }
+  if (notebookStart === 'battle') {
+    window.location.replace('/battle-bot');
+    return;
+  }
   bindCraft();
   paintOwn();
   paintModes();
