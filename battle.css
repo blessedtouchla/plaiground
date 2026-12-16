@@ -1,9 +1,26 @@
+html,
+body.battle-page {
+  background-color: #0c0614 !important;
+  background-image:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%) !important;
+  color: #f6f1ff !important;
+}
 body.battle-page {
   overflow-x: clip;
+}
+body.battle-page main {
+  background: transparent;
+  color: #f6f1ff;
 }
 .bt-page {
   padding: calc(var(--nav-h) + 18px) 16px 48px;
   color: #f6f1ff;
+  background: transparent;
+}
+.bt-field {
+  color: #ffe14a;
 }
 .bt-wrap {
   width: min(640px, 100%);
@@ -29,13 +46,30 @@ body.battle-page {
 }
 .bt-hud {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
   margin: 14px 0;
   padding: 10px 12px;
   border: 1px solid rgba(196, 92, 255, 0.55);
   border-radius: 14px;
   background: rgba(18, 8, 28, 0.8);
+}
+.bt-mute {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #3ee0ff;
+  background: transparent;
+  color: #3ee0ff;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.bt-mute[aria-pressed="true"] {
+  border-color: #ff4fd8;
+  color: #ff4fd8;
 }
 .bt-hud p {
   margin: 0;
@@ -97,6 +131,37 @@ body.battle-page {
   color: #f6f1ff;
   border: 1px solid #3ee0ff;
 }
+.bt-remix { margin-top: 8px; }
+.bt-plus,
+.bt-chip {
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.bt-plus {
+  padding: 0 16px;
+  border: 1px solid #ffe14a;
+  background: transparent;
+  color: #ffe14a;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.bt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bt-chip {
+  padding: 0 14px;
+  border: 1px solid rgba(196, 92, 255, 0.75);
+  background: #14081c;
+  color: #f6f1ff;
+}
+.bt-plus:disabled,
+.bt-chip:disabled { opacity: 0.55; }
 .bt-field {
   display: block;
   margin: 0 0 8px;

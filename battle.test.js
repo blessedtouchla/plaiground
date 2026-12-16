@@ -459,7 +459,11 @@ function runPage() {
   assert.ok(html.includes('>Share<'));
   assert.ok(html.includes('id="bt-verse"'));
   assert.ok(html.includes('id="bt-mic"'));
+  assert.ok(html.includes('id="bt-mute"'));
   assert.ok(js.includes('Read aloud'));
+  assert.ok(js.includes('speechSynthesis'));
+  assert.ok(js.includes('utterance.rate = 1.15'));
+  assert.ok(!/elevenlabs|battle-voice/i.test(html + js));
   assert.ok(js.includes('Round \' + currentRound()'));
   assert.ok(!html.includes('Copy for Suno'));
   assert.ok(!/Suno/i.test(html + js));
@@ -472,7 +476,13 @@ function runPage() {
   assert.ok(!html.includes('XAI_API_KEY') && !js.includes('XAI_API_KEY'));
   assert.ok(!html.includes('api.x.ai') && !js.includes('api.x.ai'));
   assert.ok(js.includes('/api/battle'));
-  assert.ok(js.includes('transcript: transcriptPayload()'));
+  assert.ok(js.includes('transcript: opts.transcript || transcriptPayload()'));
+  assert.ok(js.includes('More personal'));
+  assert.ok(js.includes('Less personal'));
+  assert.ok(js.includes('Switch the flow'));
+  assert.ok(js.includes('No insults about real identity'));
+  assert.ok(js.includes('Write exactly 4 lines'));
+  assert.ok(js.includes('REMIX_CAP = 3'));
   assert.ok(js.includes('rounds: ROUNDS'));
   assert.ok(!/battle/i.test(nav), 'the battle page nav does not link to itself');
   assert.ok(/<h4>Create<\/h4>[\s\S]*href="\/battle">Battle<\/a>/.test(footer), 'battle page footer lists Battle with the other Create tools');
