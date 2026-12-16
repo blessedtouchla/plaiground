@@ -3,69 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Rap Battle: Trade Verses | PLAIGROUND</title>
-  <meta name="description" content="Trade rap verses with AI in Battle, a Song Lab mode for sharpening bars. Writing is free. Sign up only to save a song." />
-  <link rel="canonical" href="https://www.wannaplai.com/battle" />
+  <title>Battle the bot | PLAIGROUND</title>
+  <meta name="description" content="Drop a verse. The bot answers. Three rounds. You must be 18+." />
+  <link rel="canonical" href="https://www.wannaplai.com/battle-bot" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.wannaplai.com/battle" />
-  <meta property="og:title" content="AI Rap Battle: Trade Verses | PLAIGROUND" />
-  <meta property="og:description" content="Trade rap verses with AI in Battle, a Song Lab mode for sharpening bars. Writing is free. Sign up only to save a song." />
+  <meta property="og:url" content="https://www.wannaplai.com/battle-bot" />
+  <meta property="og:title" content="Battle the bot | PLAIGROUND" />
+  <meta property="og:description" content="Drop a verse. The bot answers. Three rounds. You must be 18+." />
   <meta property="og:image" content="https://www.wannaplai.com/assets/plaiground-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AI Rap Battle: Trade Verses | PLAIGROUND" />
-  <meta name="twitter:description" content="Trade rap verses with AI in Battle, a Song Lab mode for sharpening bars. Writing is free. Sign up only to save a song." />
+  <meta name="twitter:title" content="Battle the bot | PLAIGROUND" />
+  <meta name="twitter:description" content="Drop a verse. The bot answers. Three rounds. You must be 18+." />
   <meta name="twitter:image" content="https://www.wannaplai.com/assets/plaiground-logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261007polish" />
-  <link rel="stylesheet" href="song-helper.css" />
-  <link rel="stylesheet" href="battle.css" />
+  <link rel="stylesheet" href="site.css?v=20261216bot" />
+  <link rel="stylesheet" href="battle.css?v=20261216bot" />
   <link rel="stylesheet" href="plai-bubble.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PLAIGROUND Battle", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "url": "https://www.wannaplai.com/battle", "description": "Trade rap verses with AI in Battle, a Song Lab mode for sharpening bars. Writing is free. Sign up only to save a song.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Writing is free. Sign up only to save a song."}}</script>
 </head>
-<body class="song-helper-page battle-page">
+<body class="battle-page">
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="logo" href="index.html" aria-label="PLAIGROUND"><img src="assets/plaiground-logo.png" alt="PLAIGROUND" /></a>
+      <a class="logo" href="/index.html" aria-label="PLAIGROUND">
+        <img src="assets/plaiground-logo.png" alt="PLAIGROUND" />
+      </a>
       <nav class="nav-links" aria-label="Primary" data-nav-sections="1">
         <div class="nav-group nav-group-link" data-nav-group="roadmap">
           <a href="/destination">Roadmap</a>
         </div>
-                <div class="nav-group nav-group-link" data-nav-group="style-generator">
-          <a href="/style-generator">Style Generator</a>
+        <div class="nav-group nav-group-link" data-nav-group="song-helper">
+          <a href="/song-lab">Song Lab</a>
         </div>
-        <div class="nav-group nav-group-link" data-nav-group="prompt-generator">
-          <a href="/prompt-generator">Prompt Generator</a>
-        </div>
-<div class="nav-group" data-nav-group="product">
+        <div class="nav-group" data-nav-group="product">
           <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-group-product">Product</button>
           <div class="nav-group-menu" id="nav-group-product">
             <a href="how-it-works.html">How it works</a>
             <a href="index.html#pricing">All free</a>
           </div>
         </div>
-        <div class="nav-group" data-nav-group="after">
-          <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-group-after">After upload</button>
-          <div class="nav-group-menu" id="nav-group-after">
-            <a href="ar.html">A&amp;R</a>
-            <a href="epk.html">EPK</a>
-            <a class="nav-paid" href="royalties.html"><span class="nav-paid-long">How you get paid</span><span class="nav-paid-short">Royalties</span></a>
-          </div>
-        </div>
-        <div class="nav-group" data-nav-group="trust">
-          <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-group-trust">Trust</button>
-          <div class="nav-group-menu" id="nav-group-trust">
-            <a href="transparency.html">Transparency</a>
-            <a href="faq.html">FAQ</a>
-          </div>
-        </div>
-        <div class="nav-group nav-group-link" data-nav-group="listen">
-          <span class="nav-group-label">Listen</span>
-          <a class="nav-siqa" href="/charts" style="color:#F3CB47">SIQA Charts</a>
-        </div>
         <div class="nav-group nav-group-link" data-nav-group="stories">
-          <span class="nav-group-label">Stories</span>
           <a href="blog.html">Blog</a>
         </div>
       </nav>
@@ -77,254 +51,69 @@
         </button>
       </div>
       <div class="nav-actions">
-        <a class="btn btn-purple btn-sm" href="signup.html">Release Now</a>
+        <a class="btn btn-gold btn-sm" href="signup.html">Join free</a>
       </div>
     </div>
   </header>
 
-  <main class="sh">
-    <div class="wrap sh-shell" id="bt-shell">
-      <p class="sh-kicker">Writing room</p>
-      <h1>Trade verses</h1>
-      <p class="sh-intro">You drop a verse. The reply comes back as the next verse only. It answers you with its own pictures, not a copy of your lines. When you want the song, copy the lyrics.</p>
-      <p class="sh-honest">Replies are AI-assisted when a writer is connected. If that connection is off, you get a labeled sample verse.</p>
-      <p class="sh-age">You must be 18+ to use this page.</p>
-
-      <form id="bt-form" action="/battle" method="post" novalidate>
-        <div class="sh-hp" aria-hidden="true">
+  <main class="bt-page">
+    <div class="bt-wrap">
+      <p class="bt-kicker">Take your best shot</p>
+      <h1>Battle the bot</h1>
+      <p class="bt-lead">Drop a verse. The bot answers it. Then it is your turn again.</p>
+      <p class="bt-age">You must be 18+ to use this page.</p>
+      <div class="bt-hud" id="bt-hud">
+        <p id="bt-round">Round 1 of 3</p>
+        <p id="bt-turn">Your turn</p>
+      </div>
+      <div class="bt-hoop" aria-hidden="true">
+        <svg viewBox="0 0 160 90" width="160" height="90" focusable="false">
+          <rect x="18" y="8" width="78" height="52" rx="3" fill="none" stroke="#c45cff" stroke-width="3"/>
+          <path d="M32 20 h50 M32 34 h50 M32 48 h50 M44 8 v52 M68 8 v52" stroke="#3ee0ff" stroke-width="1.4"/>
+          <path d="M96 48 h16" stroke="#ffe14a" stroke-width="3"/>
+          <ellipse cx="120" cy="58" rx="16" ry="6" fill="none" stroke="#ff4fd8" stroke-width="2.5"/>
+          <path d="M108 62 q12 22 24 0" fill="none" stroke="#ffe14a" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <ol class="bt-thread" id="bt-thread" aria-live="polite"></ol>
+      <form id="bt-form" action="/battle-bot" method="post">
+        <div class="bt-hp" aria-hidden="true">
           <label>Company website <input type="text" id="bt-honey" name="company_website" tabindex="-1" autocomplete="off" /></label>
         </div>
-
-        <section id="bt-setup">
-          <div class="sh-group">
-            <h3>Your voice</h3>
-            <p class="sh-hint">Boy or girl, so the vocal and the reply match you.</p>
-            <div class="sh-chips" role="group" aria-label="Your voice">
-              <button type="button" class="sh-chip" data-group="voice" data-value="girl" aria-pressed="false">Girl</button>
-              <button type="button" class="sh-chip" data-group="voice" data-value="boy" aria-pressed="false">Boy</button>
-            </div>
-          </div>
-          <div class="sh-group">
-            <h3>Rounds</h3>
-            <div class="sh-chips" role="group" aria-label="Rounds">
-              <button type="button" class="sh-chip" data-group="rounds" data-value="2" aria-pressed="false">2</button>
-              <button type="button" class="sh-chip on" data-group="rounds" data-value="3" aria-pressed="true">3</button>
-              <button type="button" class="sh-chip" data-group="rounds" data-value="4" aria-pressed="false">4</button>
-            </div>
-          </div>
-          <div class="sh-group">
-            <h3>Vibe</h3>
-            <div class="sh-chips" role="group" aria-label="Vibe">
-              <button type="button" class="sh-chip on" data-group="vibe" data-value="friendly" aria-pressed="true">Friendly cypher</button>
-              <button type="button" class="sh-chip" data-group="vibe" data-value="competitive" aria-pressed="false">Competitive</button>
-              <button type="button" class="sh-chip" data-group="vibe" data-value="roast" aria-pressed="false">Clean roast</button>
-            </div>
-          </div>
-          <label class="sh-field">
-            <span>Topic, if you want one</span>
-            <input class="sh-input" id="bt-topic" maxlength="120" autocomplete="off" placeholder="A late bus, a borrowed jacket, a friendly roast" />
-          </label>
-          <div class="sh-group">
-            <h3>Who starts</h3>
-            <div class="sh-chips" role="group" aria-label="Who starts">
-              <button type="button" class="sh-chip on" data-group="starter" data-value="human" aria-pressed="true">Human</button>
-              <button type="button" class="sh-chip" data-group="starter" data-value="ai" aria-pressed="false">AI</button>
-            </div>
-          </div>
-          <label class="sh-field">
-            <span>A name the reply can use</span>
-            <input class="sh-input" id="bt-name" maxlength="40" autocomplete="off" placeholder="Optional. A nickname is enough." />
-          </label>
-          <div class="sh-actions">
-            <button type="button" class="btn btn-ghost btn-md" id="bt-more" aria-expanded="false" aria-controls="bt-more-panel">Shape the beat</button>
-          </div>
-          <div id="bt-more-panel" hidden>
-            <p class="sh-hint">Optional. The beat stays with the vibe until you open this and pick.</p>
-            <div class="sh-group">
-              <h3>Beat feel</h3>
-              <div class="sh-chips" role="group" aria-label="Beat feel">
-                <button type="button" class="sh-chip" data-group="beat" data-value="boom-bap" aria-pressed="false">Boom bap</button>
-                <button type="button" class="sh-chip" data-group="beat" data-value="trap" aria-pressed="false">Trap</button>
-                <button type="button" class="sh-chip" data-group="beat" data-value="drill" aria-pressed="false">Drill</button>
-                <button type="button" class="sh-chip" data-group="beat" data-value="soul" aria-pressed="false">Soul</button>
-                <button type="button" class="sh-chip" data-group="beat" data-value="sparse" aria-pressed="false">Sparse</button>
-              </div>
-            </div>
-            <div class="sh-group">
-              <h3>Energy</h3>
-              <div class="sh-chips" role="group" aria-label="Energy">
-                <button type="button" class="sh-chip" data-group="energy" data-value="low" aria-pressed="false">Low</button>
-                <button type="button" class="sh-chip" data-group="energy" data-value="medium" aria-pressed="false">Medium</button>
-                <button type="button" class="sh-chip" data-group="energy" data-value="high" aria-pressed="false">High</button>
-              </div>
-            </div>
-            <div class="sh-group">
-              <h3>Instruments</h3>
-              <p class="sh-hint">Pick up to three.</p>
-              <div class="sh-chips" role="group" aria-label="Instruments">
-                <button type="button" class="sh-chip" data-group="instrument" data-value="piano" aria-pressed="false">Piano</button>
-                <button type="button" class="sh-chip" data-group="instrument" data-value="808s" aria-pressed="false">808s</button>
-                <button type="button" class="sh-chip" data-group="instrument" data-value="guitar" aria-pressed="false">Guitar</button>
-                <button type="button" class="sh-chip" data-group="instrument" data-value="bass" aria-pressed="false">Bass</button>
-                <button type="button" class="sh-chip" data-group="instrument" data-value="drums" aria-pressed="false">Drums</button>
-                <button type="button" class="sh-chip" data-group="instrument" data-value="synth" aria-pressed="false">Synth</button>
-              </div>
-            </div>
-          </div>
-          <p class="sh-error" id="bt-setup-error" role="alert" hidden></p>
-          <div class="sh-rules">
-            <p>No slurs, hate, threats, or sexual content about a real person.</p>
-            <p>Clean roast stays PG-13.</p>
-            <p>The reply will not copy a real artist’s style.</p>
-            <p>A roast stays light, and only with the name you type here.</p>
-          </div>
-          <div class="sh-actions">
-            <button type="button" class="btn btn-purple btn-md" id="bt-start">Start</button>
-          </div>
-        </section>
-
-        <section id="bt-battle" hidden>
-          <p class="sh-banner" id="bt-banner" hidden></p>
-          <p class="sh-help" id="bt-status">Your turn. Edit the verse, then send it.</p>
-          <div id="bt-thread" class="bt-thread" aria-live="polite"></div>
-          <label class="sh-field" id="bt-composer">
-            <span>Your verse</span>
-            <textarea class="sh-area" id="bt-verse" maxlength="1600" rows="8" placeholder="Write your verse. You can edit it before you send."></textarea>
-          </label>
-          <p class="sh-hint" id="bt-hint">The reply aims for about the same number of lines, between 4 and 16. It answers your point with its own pictures. It does not copy your sentences.</p>
-          <p class="sh-error" id="bt-error" role="alert" hidden></p>
-          <div class="sh-actions no-print">
-            <button type="button" class="btn btn-purple btn-md" id="bt-open" hidden>Get an opening verse</button>
-            <button type="button" class="btn btn-purple btn-md" id="bt-send">Send verse</button>
-            <button type="button" class="btn btn-ghost btn-md" id="bt-retry" hidden>Try the reply again</button>
-            <button type="button" class="btn btn-ghost btn-md" id="bt-edit" hidden>Edit verse</button>
-          </div>
-          <div class="sh-side-actions no-print">
-            <button type="button" class="btn btn-ghost btn-md" id="bt-undo" hidden>Undo</button>
-            <button type="button" class="btn btn-ghost btn-md" id="bt-regen" hidden>Regenerate</button>
-            <button type="button" class="btn btn-ghost btn-md" id="bt-restart">Start over</button>
-          </div>
-
-          <div class="sh-suno" id="bt-export" hidden>
-            <p class="sh-help" id="bt-export-note">You can copy now, or keep trading until the last round.</p>
-            <label class="sh-field" for="bt-suno">
-              <span>Lyrics</span>
-            </label>
-            <label class="bt-check"><input type="checkbox" id="bt-intro" /> Add an intro tag</label>
-            <label class="bt-check"><input type="checkbox" id="bt-outro" /> Add an outro tag</label>
-            <textarea id="bt-suno" class="sh-suno-text" readonly rows="14" aria-label="Lyrics"></textarea>
-            <p class="sh-suno-warn" id="bt-suno-warn" hidden></p>
-            <button type="button" class="btn btn-purple btn-md sh-suno-copy no-print" id="bt-suno-copy">Copy lyrics</button>
-
-            <label class="sh-field" for="bt-style">
-              <span>Style prompt</span>
-            </label>
-            <textarea id="bt-style" class="sh-suno-text" readonly rows="3" aria-label="Style prompt"></textarea>
-            <p class="sh-note" id="bt-style-note" hidden></p>
-            <button type="button" class="btn btn-ghost btn-md sh-suno-copy no-print" id="bt-style-copy">Copy style prompt</button>
-
-            <p class="sh-label">Who wrote what</p>
-            <pre class="sh-record" id="bt-credit"></pre>
-            <p class="sh-help" id="bt-credit-note">Your own lines are yours to register as lyrics. AI-generated lines should be disclosed as AI when you distribute the song. This is a plain note, not legal advice.</p>
-
-            <div class="sh-side-actions no-print">
-              <a class="btn btn-ghost btn-md" id="bt-helper" href="/song-helper?from=battle">Keep going in Song Helper</a>
-              <a class="btn btn-ghost btn-md" id="bt-cover" href="/cover-art">Make a cover</a>
-            </div>
-          </div>
-          <p class="sh-attr" id="bt-attr" hidden></p>
-        </section>
-
-        <div id="bt-turnstile" hidden></div>
-        <p class="sh-form-error" id="bt-form-error" role="alert" hidden></p>
+        <label class="bt-field" for="bt-verse">Your verse</label>
+        <div class="bt-compose">
+          <textarea id="bt-verse" rows="5" maxlength="1600" placeholder="Type your verse" autocomplete="off"></textarea>
+          <button type="button" class="bt-mic" id="bt-mic" hidden aria-pressed="false" aria-label="Speak your verse">Mic</button>
+        </div>
+        <p class="bt-error" id="bt-error" role="alert" hidden></p>
+        <button type="submit" class="bt-submit" id="bt-submit">Send verse</button>
+        <p class="bt-safe">No slurs, hate, threats, or sexual content about a real person.</p>
       </form>
+      <section class="bt-end" id="bt-end" hidden>
+        <h2>You held it down</h2>
+        <p>Three rounds. That was the battle.</p>
+        <div class="bt-end-actions">
+          <button type="button" class="bt-submit" id="bt-again">Run it back</button>
+          <button type="button" class="bt-read" id="bt-share">Share</button>
+        </div>
+      </section>
+      <div id="bt-turnstile" hidden></div>
     </div>
   </main>
-
   <footer>
     <div class="wrap">
       <div class="footer-grid" data-footer-journey="1">
-        <div class="footer-brand">
-          <a class="logo" href="index.html" aria-label="PLAIGROUND"><img loading="lazy" decoding="async" src="assets/plaiground-logo.png" alt="PLAIGROUND" /></a>
-          <p>Autopilot for your music career.</p>
-          <div class="socials">
-            <a href="https://www.facebook.com/profile.php?id=61593116849937" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
-            <a href="https://www.instagram.com/plaigroundmusic" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.2 6.6a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z"/></svg></a>
-          </div>
-        </div>
         <div class="footer-col" data-footer-journey="create">
           <h4>Create</h4>
-          <a href="/song-helper">Song Helper</a>
-<a href="/style-generator">Style Generator</a>
-<a href="/prompt-generator">Prompt Generator</a>
-          <a href="/cover-art">Cover Art</a>
+          <a href="/song-lab">Song Lab</a>
           <a href="/battle">Battle</a>
-          <a href="/spark">What's hot</a>
-          <a href="/qualify">Is my song ready?</a>
-          <a href="/make-human">Make it human</a>
-        </div>
-        <div class="footer-col" data-footer-journey="release">
-          <h4>Release</h4>
-          <a href="signup.html">Release now</a>
-          <a href="index.html#pricing">All free</a>
-          <a href="/copyright">Copyright and publishing</a>
-          <a href="/claim">Claim my human parts</a>
-        </div>
-        <div class="footer-col" data-footer-journey="after">
-          <h4>After upload</h4>
-          <a href="ar.html">A&amp;R</a>
-          <a href="epk.html">EPK</a>
-          <a href="royalties.html">How you get paid</a>
-          <a href="/destination">Route map</a>
-        </div>
-        <div class="footer-col" data-footer-journey="grow">
-          <h4>Grow</h4>
-          <a href="index.html#pricing">Persona</a>
-          <a href="index.html#pricing">Content engine</a>
-          <a href="index.html#pricing">Fan growth</a>
-          <a href="index.html#pricing">Social Media Presence</a>
-          <a href="/charts">SIQA Charts</a>
-        </div>
-        <div class="footer-col" data-footer-journey="protect">
-          <h4>Protect</h4>
-          <a href="/contracts">Contracts hub</a>
-          <a href="/contracts/review">Review mine</a>
-          <a href="/contracts/fix">Fix mine</a>
-          <a href="/contracts/create">Create mine</a>
-          <a href="/contracts?lane=human">Human library</a>
-          <a href="/contracts?lane=ai">AI library</a>
-        </div>
-        <div class="footer-col" data-footer-journey="trust">
-          <h4>Trust</h4>
-          <a href="transparency.html">Transparency</a>
-          <a href="faq.html">FAQ</a>
-        </div>
-        <div class="footer-col" data-footer-journey="company">
-          <h4>Company</h4>
-          <a href="about.html">About us</a>
-          <a href="blog.html">Blog</a>
-          <a href="contact.html">Contact us</a>
-          <a href="https://www.plainow.com" target="_blank" rel="noopener">PLAINOW</a>
-        </div>
-        <div class="footer-col" data-footer-journey="legal">
-          <h4>Legal</h4>
-          <a href="terms.html">Terms of Service</a>
-          <a href="rights.html">Rights Attestation</a>
-          <a href="privacy.html">Privacy</a>
-        </div>
-        <div class="footer-col" data-footer-journey="account">
-          <h4>Account</h4>
-          <a href="login.html">Sign in</a>
-          <a href="signup.html">Create account</a>
         </div>
       </div>
       <p class="copy">© 2026 PLAIGROUND LLC</p>
     </div>
   </footer>
-  <script src="lib/song-helper.js"></script>
-  <script src="lib/battle.js"></script>
-  <script src="battle.js"></script>
-  <script src="site.js?v=20261014pixels"></script>
+  <script src="battle.js?v=20261216bot"></script>
+  <script src="site.js?v=20261216bot"></script>
   <script src="plai-bubble.js" defer></script>
 </body>
 </html>

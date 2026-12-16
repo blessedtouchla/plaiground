@@ -1,472 +1,318 @@
 (function () {
-  var core = window.BattleCore;
-  var song = window.SongHelperCore;
-  if (!core) return;
+  'use strict';
 
-  var state = {
-    rounds: 3,
-    vibe: 'friendly',
-    topic: '',
-    starter: 'human',
-    name: '',
-    voice: '',
-    beat: '',
-    energy: '',
-    instruments: [],
-    region: '',
-    slang: '',
-    verses: [],
-    variant: 0,
-    busy: false,
-    notice: '',
-    attribution: '',
-    started: false,
-  };
-  var generation = 0;
-  var turnstileToken = '';
-
+  var ROUNDS = 3;
   var form = document.getElementById('bt-form');
-  if (!form) return;
+  var verse = document.getElementById('bt-verse');
+  var mic = document.getElementById('bt-mic');
+  var submit = document.getElementById('bt-submit');
+  var error = document.getElementById('bt-error');
+  var thread = document.getElementById('bt-thread');
+  var roundEl = document.getElementById('bt-round');
+  var turnEl = document.getElementById('bt-turn');
+  var endEl = document.getElementById('bt-end');
+  var againBtn = document.getElementById('bt-again');
+  var shareBtn = document.getElementById('bt-share');
+  var honey = document.getElementById('bt-honey');
+  var turnstileHost = document.getElementById('bt-turnstile');
+  var turnstileToken = '';
+  var busy = false;
+  var verses = [];
+  var recognition = null;
+  var micBase = '';
+  var revealTimer = 0;
 
-  try {
-    var params = new URLSearchParams(window.location.search);
-    state.region = params.get('region') || '';
-    state.slang = params.get('slang') || '';
-  } catch (err) {}
-  if (state.region || state.slang) {
-    var regionNote = document.createElement('p');
-    regionNote.className = 'sh-help';
-    regionNote.textContent = state.region
-      ? ('Region is optional. This battle can use everyday words from ' + state.region + (state.slang ? (': ' + state.slang) : '') + '.')
-      : ('Region is optional. This battle can use this word: ' + state.slang + '.');
-    form.insertBefore(regionNote, form.firstChild);
+  function showError(text) {
+    if (!error) return;
+    error.hidden = !text;
+    error.textContent = text || '';
   }
 
-  function $(id) { return document.getElementById(id); }
+  function plain(text) {
+    return String(text || '').replace(/[\u2014\u2013]/g, ',');
+  }
 
-  function showError(message) {
-    var el = $('bt-error');
-    if (!el) return;
-    if (!message) {
-      el.hidden = true;
-      el.textContent = '';
+  function aiCount() {
+    return verses.filter(function (item) { return item.role === 'ai'; }).length;
+  }
+
+  function finished() {
+    return aiCount() >= ROUNDS;
+  }
+
+  function currentRound() {
+    var n = aiCount() + (busy ? 0 : 1);
+    if (finished()) return ROUNDS;
+    return Math.min(ROUNDS, Math.max(1, n));
+  }
+
+  function setHud() {
+    if (roundEl) roundEl.textContent = 'Round ' + currentRound() + ' of ' + ROUNDS;
+    if (!turnEl) return;
+    if (finished()) turnEl.textContent = 'Battle over';
+    else if (busy) turnEl.textContent = "Bot's turn";
+    else turnEl.textContent = 'Your turn';
+  }
+
+  function SpeechCtor() {
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function setMic(on) {
+    if (!mic) return;
+    mic.setAttribute('aria-pressed', on ? 'true' : 'false');
+    mic.setAttribute('aria-label', on ? 'Stop speaking' : 'Speak your verse');
+    mic.textContent = on ? 'Stop' : 'Mic';
+  }
+
+  function bindMic() {
+    var Ctor = SpeechCtor();
+    if (!Ctor || !mic || !verse) {
+      if (mic) mic.hidden = true;
       return;
     }
-    el.hidden = false;
-    el.textContent = message;
-  }
-
-  function showSetupError(message) {
-    var el = $('bt-setup-error');
-    if (!el) return;
-    if (!message) {
-      el.hidden = true;
-      el.textContent = '';
-      return;
-    }
-    el.hidden = false;
-    el.textContent = message;
-  }
-
-  function chipValue(group, fallback) {
-    var selected = document.querySelector('[data-group="' + group + '"].on');
-    return (selected && selected.getAttribute('data-value')) || fallback;
-  }
-
-  function setPressed(group, value) {
-    document.querySelectorAll('[data-group="' + group + '"]').forEach(function (btn) {
-      var on = btn.getAttribute('data-value') === value;
-      btn.classList.toggle('on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-
-  function readSetup() {
-    state.rounds = Number(chipValue('rounds', '3'));
-    state.vibe = chipValue('vibe', 'friendly');
-    state.starter = chipValue('starter', 'human');
-    state.topic = $('bt-topic').value.trim();
-    state.name = $('bt-name').value.trim();
-    state.voice = chipValue('voice', '');
-    state.beat = chipValue('beat', '');
-    state.energy = chipValue('energy', '');
-    state.instruments = [];
-    document.querySelectorAll('[data-group="instrument"].on').forEach(function (btn) {
-      if (state.instruments.length >= 3) return;
-      state.instruments.push(btn.getAttribute('data-value'));
-    });
-  }
-
-  function lastVerse() {
-    return state.verses.length ? state.verses[state.verses.length - 1] : null;
-  }
-
-  function copyPlain(text, button) {
-    function done() {
-      var previous = button.textContent;
-      button.textContent = 'Copied';
-      setTimeout(function () { button.textContent = previous; }, 1400);
-    }
-    function fallbackCopy() {
-      var area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'absolute';
-      area.style.left = '-9999px';
-      document.body.appendChild(area);
-      area.select();
-      try { document.execCommand('copy'); } catch (err) {}
-      area.remove();
-      done();
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
-      return;
-    }
-    fallbackCopy();
-  }
-
-  function renderThread() {
-    var host = $('bt-thread');
-    host.textContent = '';
-    if (!state.verses.length) {
-      var empty = document.createElement('p');
-      empty.className = 'sh-help';
-      empty.textContent = state.starter === 'ai'
-        ? 'The opening verse shows up here. Then you answer it.'
-        : 'Your verse shows up here, then the reply under it.';
-      host.appendChild(empty);
-      return;
-    }
-    state.verses.forEach(function (verse) {
-      var card = document.createElement('article');
-      card.className = 'bt-turn is-' + (verse.role === 'ai' ? 'ai' : 'human');
-      var who = document.createElement('p');
-      who.className = 'bt-who';
-      who.textContent = verse.role === 'ai' ? 'AI' : 'Human';
-      var body = document.createElement('p');
-      body.className = 'bt-verse';
-      body.textContent = verse.text;
-      card.appendChild(who);
-      card.appendChild(body);
-      host.appendChild(card);
-    });
-  }
-
-  function renderExport() {
-    var box = $('bt-export');
-    var ready = core.exportReady(state.verses);
-    box.hidden = !ready;
-    if (!ready) return;
-    var text = core.formatSunoLyrics(state.verses, {
-      intro: $('bt-intro').checked,
-      outro: $('bt-outro').checked,
-    });
-    $('bt-suno').value = text;
-    var limit = core.SUNO_CHAR_LIMIT || 3000;
-    var warn = $('bt-suno-warn');
-    if (text.length > limit) {
-      warn.hidden = false;
-      warn.textContent = 'This is ' + text.length.toLocaleString('en-US') + ' characters. The lyric box works best under about ' + limit.toLocaleString('en-US') + '.';
-    } else {
-      warn.hidden = true;
-      warn.textContent = '';
-    }
-    var style = core.buildStylePrompt(state.vibe, {
-      voice: state.voice,
-      beat: state.beat,
-      energy: state.energy,
-      instruments: state.instruments,
-    });
-    $('bt-style').value = style.prompt;
-    $('bt-style-note').hidden = !style.note;
-    $('bt-style-note').textContent = style.note || '';
-    $('bt-credit').textContent = core.creditCounts(state.verses);
-    var note = $('bt-export-note');
-    note.textContent = core.battleFinished(state.verses, state.rounds)
-      ? 'That is the last round. These lyrics are ready to paste.'
-      : 'You can copy now, or keep trading until the last round.';
-  }
-
-  function render() {
-    var finished = core.battleFinished(state.verses, state.rounds);
-    var last = lastVerse();
-    var needOpener = state.starter === 'ai' && !state.verses.length && !state.busy;
-    var waitingOnHuman = !finished && !state.busy && !needOpener && (!last || last.role === 'ai');
-    var replyMissing = !finished && !state.busy && last && last.role === 'human';
-    $('bt-setup').hidden = state.started;
-    $('bt-battle').hidden = !state.started;
-    $('bt-shell').classList.toggle('is-compact', state.started);
-    var banner = $('bt-banner');
-    banner.hidden = !state.notice;
-    banner.textContent = state.notice || '';
-    var attr = $('bt-attr');
-    attr.hidden = !state.attribution;
-    attr.textContent = state.attribution || '';
-    var status = $('bt-status');
-    if (state.busy) status.textContent = 'Writing the next verse…';
-    else if (finished) status.textContent = 'That is the last round. Copy the lyrics when you want the song.';
-    else if (replyMissing) status.textContent = 'The reply did not come back yet.';
-    else if (needOpener) status.textContent = 'The opening verse comes first.';
-    else status.textContent = 'Your turn. Edit the verse, then send it.';
-    $('bt-composer').hidden = !waitingOnHuman;
-    if ($('bt-hint')) $('bt-hint').hidden = !waitingOnHuman;
-    $('bt-open').hidden = !needOpener;
-    $('bt-send').hidden = !waitingOnHuman;
-    $('bt-retry').hidden = !replyMissing;
-    $('bt-edit').hidden = !replyMissing;
-    $('bt-undo').hidden = !(last && last.role === 'ai');
-    $('bt-regen').hidden = !(last && last.role === 'ai');
-    $('bt-open').disabled = state.busy;
-    $('bt-send').disabled = state.busy;
-    $('bt-retry').disabled = state.busy;
-    $('bt-edit').disabled = state.busy;
-    $('bt-undo').disabled = state.busy;
-    $('bt-regen').disabled = state.busy;
-    $('bt-start').disabled = state.busy;
-    renderThread();
-    renderExport();
-  }
-
-  function payload(transcript) {
-    return {
-      rounds: state.rounds,
-      vibe: state.vibe,
-      topic: state.topic,
-      starter: state.starter,
-      name: state.name,
-      voice: state.voice,
-      beat: state.beat,
-      energy: state.energy,
-      instruments: state.instruments,
-      region: state.region || '',
-      slang: state.slang || '',
-      variant: state.variant,
-      transcript: transcript.map(function (verse) {
-        return { role: verse.role, text: verse.text, preview: Boolean(verse.preview) };
-      }),
-      company_website: $('bt-honey').value,
-      turnstile_token: turnstileToken,
+    mic.hidden = false;
+    recognition = new Ctor();
+    recognition.lang = 'en-US';
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.onresult = function (event) {
+      var said = '';
+      var i;
+      for (i = 0; i < event.results.length; i += 1) said += event.results[i][0].transcript;
+      var prefix = micBase ? micBase.replace(/\s+$/, '') + ' ' : '';
+      verse.value = (prefix + said).replace(/^\s+/, '').slice(0, 1600);
     };
-  }
-
-  async function fetchReply(replace) {
-    if (state.busy) return;
-    var gen = generation;
-    state.busy = true;
-    showError('');
-    render();
-    var transcript = replace ? core.withoutLastReply(state.verses) : state.verses.slice();
-    try {
-      var response = await fetch('/api/battle', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload(transcript)),
-      });
-      var data = await response.json().catch(function () { return {}; });
-      if (gen !== generation) return;
-      if (!response.ok || !data.ok || !data.verse) {
-        showError(data.error || 'The reply did not come back. Try again in a moment.');
+    recognition.onend = function () { setMic(false); };
+    recognition.onerror = function () {
+      setMic(false);
+      showError('The microphone did not catch that. Type the verse instead.');
+    };
+    mic.addEventListener('click', function () {
+      if (!recognition || busy) return;
+      if (mic.getAttribute('aria-pressed') === 'true') {
+        recognition.stop();
+        setMic(false);
         return;
       }
-      var next = { role: 'ai', text: data.verse, preview: Boolean(data.preview) };
-      if (replace && state.verses.length && state.verses[state.verses.length - 1].role === 'ai') {
-        state.verses[state.verses.length - 1] = next;
-      } else {
-        state.verses.push(next);
-      }
-      state.notice = data.notice || '';
-      state.attribution = data.attribution || '';
       showError('');
-    } catch (err) {
-      if (gen !== generation) return;
-      showError('The reply did not come back. Check the connection and try again.');
-    } finally {
-      if (gen !== generation) return;
-      state.busy = false;
-      render();
-      var verseBox = $('bt-verse');
-      if (verseBox && !$('bt-composer').hidden) {
-        try { verseBox.focus(); } catch (err) {}
+      micBase = verse.value || '';
+      try {
+        recognition.start();
+        setMic(true);
+      } catch (err) {
+        setMic(false);
+        showError('The microphone did not start. Type the verse instead.');
       }
-    }
+    });
   }
 
-  function sendVerse() {
-    if (state.busy) return;
-    var text = $('bt-verse').value.replace(/\r\n/g, '\n').trim();
+  function speak(text) {
+    if (!window.speechSynthesis || !text) return;
+    window.speechSynthesis.cancel();
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function cardFor(role, lines) {
+    var item = document.createElement('li');
+    item.className = 'bt-card ' + (role === 'ai' ? 'is-bot' : 'is-you');
+    var who = document.createElement('p');
+    who.className = 'bt-who';
+    who.textContent = role === 'ai' ? 'Bot' : 'You';
+    var body = document.createElement('div');
+    body.className = 'bt-lines';
+    lines.forEach(function (line) {
+      var p = document.createElement('p');
+      p.textContent = line;
+      body.appendChild(p);
+    });
+    item.appendChild(who);
+    item.appendChild(body);
+    if (role === 'ai' && window.speechSynthesis) {
+      var read = document.createElement('button');
+      read.type = 'button';
+      read.className = 'bt-read';
+      read.textContent = 'Read aloud';
+      read.addEventListener('click', function () { speak(lines.join('\n')); });
+      item.appendChild(read);
+    }
+    return item;
+  }
+
+  function paintThread() {
+    if (!thread) return;
+    thread.textContent = '';
+    verses.forEach(function (item) {
+      var lines = String(item.text || '').split('\n').filter(function (line) { return line.trim(); });
+      thread.appendChild(cardFor(item.role, lines.length ? lines : ['']));
+    });
+  }
+
+  function revealBot(text) {
+    var lines = plain(text).split('\n').filter(function (line) { return line.trim(); });
+    if (!lines.length) lines = [plain(text)];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var item = cardFor('ai', []);
+    var body = item.querySelector('.bt-lines');
+    if (thread) thread.appendChild(item);
+    function addLine(index) {
+      if (index >= lines.length) {
+        try { item.scrollIntoView({ block: 'nearest' }); } catch (err) {}
+        return;
+      }
+      var p = document.createElement('p');
+      p.textContent = lines[index];
+      body.appendChild(p);
+      revealTimer = window.setTimeout(function () { addLine(index + 1); }, reduce ? 0 : 280);
+    }
+    addLine(0);
+  }
+
+  function syncForm() {
+    var done = finished();
+    if (form) form.hidden = done;
+    if (endEl) endEl.hidden = !done;
+    if (submit) submit.disabled = busy;
+    if (verse) verse.disabled = busy;
+    if (mic) mic.disabled = busy;
+    setHud();
+  }
+
+  function transcriptPayload() {
+    return verses.map(function (item) {
+      return { role: item.role, text: item.text, preview: false };
+    });
+  }
+
+  async function askBot() {
+    var response = await fetch('/api/battle', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        rounds: ROUNDS,
+        vibe: 'friendly',
+        starter: 'human',
+        topic: 'Verse for verse. Answer what they just said.',
+        beat: 'boom-bap',
+        energy: 'high',
+        name: '',
+        variant: 0,
+        transcript: transcriptPayload(),
+        company_website: honey ? honey.value : '',
+        turnstile_token: turnstileToken
+      })
+    });
+    var data = await response.json().catch(function () { return {}; });
+    if (!response.ok || !data.ok || !data.verse) {
+      throw new Error(data.error || 'The bot did not answer. Try again.');
+    }
+    return plain(data.verse);
+  }
+
+  async function sendVerse(event) {
+    if (event) event.preventDefault();
+    if (busy || finished()) return;
+    var text = String(verse && verse.value || '').replace(/\r\n/g, '\n').trim();
     if (!text) {
-      showError('Write a verse first.');
+      showError('Type or say a verse first.');
       return;
     }
-    state.verses.push({ role: 'human', text: text, preview: false });
-    $('bt-verse').value = '';
-    fetchReply(false);
-  }
-
-  function editLastHuman() {
-    var last = lastVerse();
-    if (!last || last.role !== 'human' || state.busy) return;
-    state.verses.pop();
-    $('bt-verse').value = last.text;
-    showError('');
-    render();
-    try { $('bt-verse').focus(); } catch (err) {}
-  }
-
-  function undo() {
-    if (state.busy || !lastVerse() || lastVerse().role !== 'ai') return;
-    var composer = $('bt-verse').value.trim();
-    if (composer && !window.confirm('Undo puts your last verse back in the box. The text you have not sent will be replaced.')) return;
-    var result = core.undoLastReply(state.verses);
-    state.verses = result.verses;
-    if (result.restored) $('bt-verse').value = result.restored;
-    state.notice = state.verses.some(function (verse) { return verse.preview; }) ? state.notice : '';
-    if (!state.verses.some(function (verse) { return verse.role === 'ai' && !verse.preview; })) {
-      state.attribution = '';
+    if (recognition && mic && mic.getAttribute('aria-pressed') === 'true') {
+      try { recognition.stop(); } catch (err) {}
+      setMic(false);
     }
+    busy = true;
     showError('');
-    render();
+    verses.push({ role: 'human', text: text });
+    if (verse) verse.value = '';
+    paintThread();
+    syncForm();
+    try {
+      var reply = await askBot();
+      verses.push({ role: 'ai', text: reply });
+      revealBot(reply);
+    } catch (err) {
+      verses.pop();
+      paintThread();
+      if (verse) verse.value = text;
+      showError(err && err.message ? err.message : 'The bot did not answer. Try again.');
+    } finally {
+      busy = false;
+      syncForm();
+    }
   }
 
-  function saveHelperSession() {
-    if (!song || !song.SESSION_KEY) return;
-    var prev = {};
-    try { prev = JSON.parse(sessionStorage.getItem(song.SESSION_KEY) || '{}') || {}; } catch (err) { prev = {}; }
-    var payloadSession = core.helperSession({
-      verses: state.verses,
-      topic: state.topic,
-      name: state.name,
-      vibe: state.vibe,
-    });
-    if (prev.cover) payloadSession.cover = prev.cover;
-    if (prev.coverSessionId) payloadSession.coverSessionId = prev.coverSessionId;
-    try { sessionStorage.setItem(song.SESSION_KEY, JSON.stringify(payloadSession)); } catch (err) {}
+  function shareText() {
+    return verses.map(function (item) {
+      return (item.role === 'ai' ? 'Bot' : 'You') + '\n' + item.text;
+    }).join('\n\n');
   }
 
-  form.addEventListener('submit', function (event) { event.preventDefault(); });
-  form.addEventListener('click', function (event) {
-    var chip = event.target.closest ? event.target.closest('.sh-chip') : null;
-    if (!chip || state.started) return;
-    var group = chip.getAttribute('data-group');
-    if (!group) return;
-    showSetupError('');
-    if (group === 'instrument') {
-      var turningOn = !chip.classList.contains('on');
-      if (turningOn && document.querySelectorAll('[data-group="instrument"].on').length >= 3) return;
-      chip.classList.toggle('on', turningOn);
-      chip.setAttribute('aria-pressed', turningOn ? 'true' : 'false');
-      return;
-    }
-    setPressed(group, chip.getAttribute('data-value'));
-  });
-
-  if ($('bt-more')) {
-    $('bt-more').addEventListener('click', function () {
-      var panel = $('bt-more-panel');
-      if (!panel) return;
-      var open = panel.hidden;
-      panel.hidden = !open;
-      $('bt-more').setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  }
-
-  $('bt-start').addEventListener('click', function () {
-    if (state.busy) return;
-    readSetup();
-    if (state.voice !== 'girl' && state.voice !== 'boy') {
-      showSetupError('Pick boy or girl so the vocal is not guessed.');
-      return;
-    }
-    showSetupError('');
-    state.started = true;
-    state.verses = [];
-    state.variant = 0;
-    state.notice = '';
-    state.attribution = '';
-    showError('');
-    render();
-    if (state.starter === 'ai') fetchReply(false);
-    else {
-      try { $('bt-verse').focus(); } catch (err) {}
-    }
-  });
-
-  $('bt-open').addEventListener('click', function () { fetchReply(false); });
-  $('bt-send').addEventListener('click', sendVerse);
-  $('bt-retry').addEventListener('click', function () { fetchReply(false); });
-  $('bt-edit').addEventListener('click', editLastHuman);
-  $('bt-undo').addEventListener('click', undo);
-  $('bt-regen').addEventListener('click', function () {
-    if (state.busy) return;
-    state.variant += 1;
-    fetchReply(true);
-  });
-  $('bt-restart').addEventListener('click', function () {
-    if (state.verses.length && !window.confirm('Start over? This battle stays in this tab only, so the verses here will clear.')) return;
-    generation += 1;
-    state.busy = false;
-    state.started = false;
-    state.verses = [];
-    state.variant = 0;
-    state.notice = '';
-    state.attribution = '';
-    $('bt-verse').value = '';
-    showError('');
-    render();
-  });
-  $('bt-intro').addEventListener('change', renderExport);
-  $('bt-outro').addEventListener('change', renderExport);
-  $('bt-suno-copy').addEventListener('click', function () {
-    renderExport();
-    var text = $('bt-suno').value;
+  function shareBattle() {
+    var text = shareText();
     if (!text) return;
-    copyPlain(text, $('bt-suno-copy'));
-  });
-  $('bt-style-copy').addEventListener('click', function () {
-    var text = $('bt-style').value;
-    if (!text) return;
-    copyPlain(text, $('bt-style-copy'));
-  });
-  $('bt-helper').addEventListener('click', function (event) {
-    event.preventDefault();
-    saveHelperSession();
-    window.location.href = '/song-helper?from=battle';
-  });
-  $('bt-cover').addEventListener('click', function (event) {
-    event.preventDefault();
-    saveHelperSession();
-    window.location.href = '/cover-art';
-  });
+    if (navigator.share) {
+      navigator.share({ title: 'Battle the bot', text: text }).catch(function () {});
+      return;
+    }
+    function done() {
+      if (!shareBtn) return;
+      var previous = shareBtn.textContent;
+      shareBtn.textContent = 'Copied';
+      window.setTimeout(function () { shareBtn.textContent = previous; }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+      return;
+    }
+    done();
+  }
+
+  function resetBattle() {
+    window.clearTimeout(revealTimer);
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    verses = [];
+    busy = false;
+    if (verse) verse.value = '';
+    showError('');
+    if (thread) thread.textContent = '';
+    syncForm();
+    try { if (verse) verse.focus(); } catch (err) {}
+  }
 
   function mountTurnstile() {
-    var host = document.getElementById('bt-turnstile');
-    if (!host) return;
+    if (!turnstileHost) return;
     fetch('/api/song-helper?action=status').then(function (response) {
       if (!response.ok) throw new Error('status');
       return response.json();
     }).then(function (pageStatus) {
       if (!pageStatus || !pageStatus.turnstile || !pageStatus.turnstileSiteKey) {
-        host.hidden = true;
+        turnstileHost.hidden = true;
         return;
       }
-      host.hidden = false;
+      turnstileHost.hidden = false;
       var script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
       script.async = true;
       script.onload = function () {
         if (!window.turnstile) return;
-        window.turnstile.render(host, {
+        window.turnstile.render(turnstileHost, {
           sitekey: pageStatus.turnstileSiteKey,
-          callback: function (token) { turnstileToken = token; },
+          callback: function (token) { turnstileToken = token; }
         });
       };
       document.head.appendChild(script);
     }).catch(function () {
-      host.hidden = true;
+      turnstileHost.hidden = true;
     });
   }
 
-  render();
+  if (form) form.addEventListener('submit', sendVerse);
+  if (againBtn) againBtn.addEventListener('click', resetBattle);
+  if (shareBtn) shareBtn.addEventListener('click', shareBattle);
+  bindMic();
   mountTurnstile();
+  syncForm();
 }());
