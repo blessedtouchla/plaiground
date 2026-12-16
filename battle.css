@@ -38,6 +38,7 @@ body.battle-page main {
   font-size: clamp(2.2rem, 9vw, 3.4rem);
 }
 .bt-lead,
+.bt-persona,
 .bt-age {
   margin: 0 0 8px;
   color: #ddd4ea;
@@ -80,11 +81,25 @@ body.battle-page main {
 }
 #bt-round { color: #ffe14a; }
 #bt-turn { color: #3ee0ff; }
-.bt-hoop {
+.bt-byte {
   display: flex;
   justify-content: center;
-  margin: 6px 0 12px;
-  filter: drop-shadow(0 0 10px rgba(196, 92, 255, 0.45));
+  margin: 8px 0 14px;
+}
+.bt-byte img {
+  width: min(220px, 62vw);
+  min-width: 160px;
+  height: auto;
+  filter: drop-shadow(0 0 18px rgba(208, 48, 131, 0.5));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bt-byte img {
+    animation: bt-bob 2.8s ease-in-out infinite;
+  }
+}
+@keyframes bt-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 .bt-thread {
   list-style: none;
@@ -154,6 +169,7 @@ body.battle-page main {
   gap: 8px;
   margin-top: 8px;
 }
+.bt-chips[hidden] { display: none; }
 .bt-chip {
   padding: 0 14px;
   border: 1px solid rgba(196, 92, 255, 0.75);
