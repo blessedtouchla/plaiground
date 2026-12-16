@@ -1,9 +1,26 @@
+html,
+body.battle-page {
+  background-color: #0c0614 !important;
+  background-image:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%) !important;
+  color: #f6f1ff !important;
+}
 body.battle-page {
   overflow-x: clip;
+}
+body.battle-page main {
+  background: transparent;
+  color: #f6f1ff;
 }
 .bt-page {
   padding: calc(var(--nav-h) + 18px) 16px 48px;
   color: #f6f1ff;
+  background: transparent;
+}
+.bt-field {
+  color: #ffe14a;
 }
 .bt-wrap {
   width: min(640px, 100%);
