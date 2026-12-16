@@ -8466,7 +8466,8 @@ body.auth-full .contracts-feature-links { justify-content: flex-start; }
   display: flex; justify-content: space-between; align-items: center;
   min-height: 48px; padding: 12px 0; background: transparent; border: 0; border-top: 1px solid rgba(255,255,255,.08);
   font-family: "Space Grotesk", Satoshi, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0; text-transform: none;
-  color: #fff; pointer-events: auto; cursor: pointer;
+  color: #161616; pointer-events: auto; cursor: pointer;
+  border-top-color: rgba(22, 22, 22, 0.12);
 }
 .nav.nav-open .nav-links[data-home-groups] .nav-group-toggle::after { display: inline-block; content: "+"; color: #F3CB47; font-size: 20px; line-height: 1; width: auto; height: auto; border: 0; background: none; transform: none; margin: 0; }
 .nav.nav-open .nav-links[data-home-groups] .nav-group.open > .nav-group-toggle::after { content: "\2212"; }
@@ -9596,4 +9597,17 @@ body.home-portal .nav.nav-open .nav-group-toggle:hover {
 
 .nav.nav-open .nav-links[data-home-groups] .nav-group-toggle::after {
   color: #ffe14a !important;
+}
+
+/* Open mobile menu is a white panel. Keep every label dark, including homepage hover. */
+.nav.nav-open .nav-drawer a,
+.nav.nav-open .nav-drawer .nav-group-label,
+.nav.nav-open .nav-drawer .nav-group-toggle,
+.nav.nav-open .nav-links[data-home-groups] .nav-group-toggle,
+.nav.nav-open .nav-links[data-home-groups] .nav-group-toggle:hover,
+body.home-portal .nav.nav-open .nav-links a,
+body.home-portal .nav.nav-open .nav-links a:hover,
+body.home-portal .nav.nav-open .nav-group-toggle,
+body.home-portal .nav.nav-open .nav-group-toggle:hover {
+  color: #161616 !important;
 }
