@@ -459,7 +459,11 @@ function runPage() {
   assert.ok(html.includes('>Share<'));
   assert.ok(html.includes('id="bt-verse"'));
   assert.ok(html.includes('id="bt-mic"'));
+  assert.ok(html.includes('id="bt-mute"'));
   assert.ok(js.includes('Read aloud'));
+  assert.ok(js.includes('speechSynthesis'));
+  assert.ok(js.includes('utterance.rate = 1.15'));
+  assert.ok(!/elevenlabs|battle-voice/i.test(html + js));
   assert.ok(js.includes('Round \' + currentRound()'));
   assert.ok(!html.includes('Copy for Suno'));
   assert.ok(!/Suno/i.test(html + js));

@@ -21,6 +21,9 @@
   var recognition = null;
   var micBase = '';
   var revealTimer = 0;
+  var muted = false;
+  var speakGen = 0;
+  var muteBtn = document.getElementById('bt-mute');
 
   function showError(text) {
     if (!error) return;
@@ -107,12 +110,97 @@
     });
   }
 
+  function voiceScore(item) {
+    var name = String(item.name || '').toLowerCase();
+    var lang = String(item.lang || '').toLowerCase();
+    if (lang.indexOf('en') !== 0) return -1;
+    var score = lang.indexOf('en-us') === 0 ? 4 : 1;
+    if (/female|samantha|victoria|karen|moira|fiona|zira|susan|allison|ava|serena|nicky|kathy|salli/.test(name)) score -= 12;
+    if (/male/.test(name)) score += 6;
+    if (/aaron|alex|daniel|guy|david/.test(name)) score += 8;
+    if (/fred|ralph|arthur|albert|reed|evan|nathan/.test(name)) score += 4;
+    return score;
+  }
+
+  function rapVoice() {
+    if (!window.speechSynthesis || !window.speechSynthesis.getVoices) return null;
+    var list = window.speechSynthesis.getVoices() || [];
+    var best = null;
+    var bestScore = -1;
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      var score = voiceScore(list[i]);
+      if (score > bestScore) {
+        bestScore = score;
+        best = list[i];
+      }
+    }
+    return bestScore > 0 ? best : null;
+  }
+
+  function makeUtterance(text) {
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 1.15;
+    utterance.pitch = 0.95;
+    var voice = rapVoice();
+    if (voice) utterance.voice = voice;
+    return utterance;
+  }
+
+  function primeSpeech() {
+    if (muted || !window.speechSynthesis) return;
+    try {
+      var blip = new SpeechSynthesisUtterance('\u200b');
+      blip.volume = 0;
+      blip.rate = 1.15;
+      window.speechSynthesis.speak(blip);
+    } catch (err) {}
+  }
+
   function speak(text) {
     if (!window.speechSynthesis || !text) return;
     window.speechSynthesis.cancel();
-    var utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    window.speechSynthesis.speak(utterance);
+    plain(text).split('\n').forEach(function (line) {
+      var trimmed = line.trim();
+      if (!trimmed) return;
+      window.speechSynthesis.speak(makeUtterance(trimmed));
+    });
+  }
+
+  function speakLine(text, done) {
+    if (muted || !window.speechSynthesis || !text) {
+      if (done) done();
+      return;
+    }
+    var finished = false;
+    var backup = 0;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(backup);
+      if (done) done();
+    }
+    var utterance = makeUtterance(text);
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    backup = window.setTimeout(finish, Math.min(8000, 800 + text.length * 55));
+    try {
+      window.speechSynthesis.speak(utterance);
+    } catch (err) {
+      finish();
+    }
+  }
+
+  function setMute(on) {
+    muted = on;
+    if (muteBtn) {
+      muteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      muteBtn.textContent = on ? 'Muted' : 'Sound on';
+    }
+    if (on && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (err) {}
+    }
   }
 
   function cardFor(role, lines) {
@@ -156,8 +244,10 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var item = cardFor('ai', []);
     var body = item.querySelector('.bt-lines');
+    var gen = speakGen;
     if (thread) thread.appendChild(item);
     function addLine(index) {
+      if (gen !== speakGen) return;
       if (index >= lines.length) {
         try { item.scrollIntoView({ block: 'nearest' }); } catch (err) {}
         return;
@@ -165,7 +255,12 @@
       var p = document.createElement('p');
       p.textContent = lines[index];
       body.appendChild(p);
-      revealTimer = window.setTimeout(function () { addLine(index + 1); }, reduce ? 0 : 280);
+      function next() { addLine(index + 1); }
+      if (reduce || muted || !window.speechSynthesis) {
+        revealTimer = window.setTimeout(next, reduce ? 0 : 280);
+        return;
+      }
+      speakLine(lines[index], next);
     }
     addLine(0);
   }
@@ -225,6 +320,11 @@
     }
     busy = true;
     showError('');
+    speakGen += 1;
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (err) {}
+    }
+    primeSpeech();
     verses.push({ role: 'human', text: text });
     if (verse) verse.value = '';
     paintThread();
@@ -272,6 +372,7 @@
 
   function resetBattle() {
     window.clearTimeout(revealTimer);
+    speakGen += 1;
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     verses = [];
     busy = false;
@@ -312,6 +413,16 @@
   if (form) form.addEventListener('submit', sendVerse);
   if (againBtn) againBtn.addEventListener('click', resetBattle);
   if (shareBtn) shareBtn.addEventListener('click', shareBattle);
+  if (muteBtn) {
+    if (!window.speechSynthesis) muteBtn.hidden = true;
+    muteBtn.addEventListener('click', function () {
+      setMute(!muted);
+      if (!muted) primeSpeech();
+    });
+  }
+  if (window.speechSynthesis) {
+    window.speechSynthesis.addEventListener('voiceschanged', function () { rapVoice(); });
+  }
   bindMic();
   mountTurnstile();
   syncForm();
