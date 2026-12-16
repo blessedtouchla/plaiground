@@ -1,12 +1,20 @@
+html:has(body.charts-page),
+body.charts-page {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 .charts-page {
   --charts-pink: #D03083;
   --charts-gold: #F3CB47;
   --charts-purple: #782FB1;
   --charts-green: #61B63A;
   --charts-orange: #F09416;
-  --charts-bg: #08060C;
+  --charts-bg: #160a22;
   background: var(--charts-bg);
-  color: #fff;
+  color: #f6f1ff;
+  width: 100%;
+  max-width: 100%;
 }
 
 .charts-page .charts-main,
@@ -180,9 +188,14 @@
 .charts-official,
 .charts-week,
 .charts-disclaimer {
-  color: #9A9AA8;
+  color: #ddd4ea;
   font-size: 14px;
   margin-top: 6px;
+}
+
+.charts-official,
+.charts-official a {
+  overflow-wrap: anywhere;
 }
 
 .charts-official a {
@@ -302,10 +315,12 @@
 
 .charts-row {
   display: grid;
-  grid-template-columns: 44px 56px 1fr auto;
+  grid-template-columns: 44px 56px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   text-align: left;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 14px;
@@ -343,22 +358,32 @@
 }
 
 .charts-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   min-width: 0;
+  max-width: 100%;
+}
+
+.charts-title,
+.charts-artist {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .charts-title {
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #f6f1ff;
 }
 
 .charts-artist {
-  color: #9A9AA8;
+  color: #e7dff3;
   font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .charts-play {
@@ -386,6 +411,9 @@
   left: 0;
   right: 0;
   bottom: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   z-index: 70;
   padding-right: 88px;
   border-top: 1px solid rgba(243, 203, 71, 0.28);
@@ -405,6 +433,10 @@
   align-items: center;
   padding: 8px 0;
   min-height: 64px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .charts-now {
@@ -547,8 +579,17 @@ body.charts-page:has(.charts-player:not([hidden])) .plai-bubble {
   }
 
   .charts-row {
-    grid-template-columns: 36px 48px 1fr auto;
+    grid-template-columns: 36px 48px minmax(0, 1fr) auto;
     gap: 10px;
+  }
+
+  .charts-page .nav,
+  .charts-page .nav-inner,
+  .charts-page .wrap,
+  .charts-page .charts-list,
+  .charts-page .charts-main {
+    max-width: 100%;
+    min-width: 0;
   }
 
   .charts-cover {

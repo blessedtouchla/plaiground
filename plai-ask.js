@@ -5,6 +5,19 @@
   try { if (window.parent && window.parent !== window) return; } catch (e) {}
   var ENDPOINT = '/api/song-helper?action=plai-ask';
   var history = [];
+  var FILM_KEY = 'plai-film';
+  function filmOn() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('film') === '1') sessionStorage.setItem(FILM_KEY, '1');
+      if (sessionStorage.getItem(FILM_KEY) === '1') {
+        document.documentElement.classList.add('plai-film');
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  var filming = filmOn();
   var css = '#plai-ask-btn{position:fixed;right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom));left:auto;z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;width:48px;height:48px;padding:0;background:#782FB1;color:#fff;border:2px solid #F3CB47;border-radius:50%;font:800 0/1 Satoshi,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(120,47,177,.28)}' +
     '#plai-ask-btn .pa-face{width:28px;height:28px;border-radius:50%;background:#F3CB47;color:#161616;display:grid;place-items:center;font-size:16px}' +
     '#plai-ask-btn .pa-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}' +
@@ -15,7 +28,9 @@
     '.pa-m{padding:8px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;color:#161616}.pa-u{align-self:flex-end;background:#782FB1;color:#fff}.pa-p{align-self:flex-start;background:#FFF8E8;border:1px solid #F3CB47;color:#161616}' +
     '#pa-form{display:flex;gap:6px;padding:10px;border-top:1px solid rgba(22,22,22,.12)}#pa-q{flex:1;background:#fff;color:#161616;border:1px solid rgba(22,22,22,.28);border-radius:10px;padding:8px}#pa-form button{background:#F3CB47;color:#161616;border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}' +
     '.pa-chips{display:flex;flex-wrap:wrap;gap:6px}.pa-chips button{background:#fff;color:#782FB1;border:1px solid #782FB1;border-radius:99px;padding:5px 10px;font-size:13px;cursor:pointer}' +
-    '@media print{#plai-ask-btn,#plai-ask-panel{display:none!important}}';
+    '@media print{#plai-ask-btn,#plai-ask-panel{display:none!important}}' +
+    'html.plai-film #plai-ask-btn,html.plai-film #plai-ask-panel,html.plai-film .plai-bubble{display:none!important}' +
+    'body.plai-ask-on{padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))!important}';
   function el(tag, attrs, text) { var n = document.createElement(tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; return n; }
   function pageContext() {
     var root = document.querySelector('main') || document.querySelector('article') || document.body;
@@ -25,6 +40,8 @@
   }
   function init() {
     var style = el('style'); style.textContent = css; document.head.appendChild(style);
+    if (filming || document.documentElement.classList.contains('plai-film')) return;
+    if (document.body) document.body.classList.add('plai-ask-on');
     var btn = el('button', { id: 'plai-ask-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'plai-ask-panel' });
     btn.innerHTML = '<span class="pa-face" aria-hidden="true">P</span><span class="pa-label">Ask Plai</span>';
     btn.setAttribute('aria-label', 'Ask Plai');

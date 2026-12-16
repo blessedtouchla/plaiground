@@ -53,6 +53,14 @@
   resize: vertical;
   line-height: 1.45;
 }
+.tool-output::placeholder {
+  color: #e7dff3;
+  opacity: 1;
+}
+.tool-output:placeholder-shown {
+  background: #1c1030;
+  border: 1px dashed rgba(196, 92, 255, 0.8);
+}
 .tool-go,
 .tool-copy {
   display: inline-flex;
