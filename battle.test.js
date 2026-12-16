@@ -480,6 +480,13 @@ function runPage() {
   assert.ok(js.includes('More personal'));
   assert.ok(js.includes('Less personal'));
   assert.ok(js.includes('Switch the flow'));
+  assert.ok(html.includes('Battle BYTE'));
+  assert.ok(html.includes('byte-icon-transparent.svg'));
+  assert.ok(html.includes('byte-icon-1024.png'));
+  assert.ok(html.includes('byte-icon-256.png'));
+  assert.ok(html.includes("PLAI's studio sparring partner"));
+  assert.ok(js.includes('withSignoff'));
+  assert.ok(js.includes("BYTE's turn"));
   assert.ok(js.includes('No insults about real identity'));
   assert.ok(js.includes('Write exactly 4 lines'));
   assert.ok(js.includes('REMIX_CAP = 3'));

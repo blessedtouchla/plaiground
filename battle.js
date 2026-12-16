@@ -62,7 +62,7 @@
     if (roundEl) roundEl.textContent = 'Round ' + currentRound() + ' of ' + ROUNDS;
     if (!turnEl) return;
     if (finished()) turnEl.textContent = 'Battle over';
-    else if (busy) turnEl.textContent = "Bot's turn";
+    else if (busy) turnEl.textContent = "BYTE's turn";
     else turnEl.textContent = 'Your turn';
   }
 
@@ -271,7 +271,7 @@
     item.className = 'bt-card ' + (role === 'ai' ? 'is-bot' : 'is-you');
     var who = document.createElement('p');
     who.className = 'bt-who';
-    who.textContent = role === 'ai' ? 'Bot' : 'You';
+    who.textContent = role === 'ai' ? 'BYTE' : 'You';
     var body = document.createElement('div');
     body.className = 'bt-lines';
     lines.forEach(function (line) {
@@ -356,10 +356,21 @@
     });
   }
 
+  function withSignoff(text) {
+    var lines = plain(text).split('\n').map(function (line) { return line.trim(); }).filter(function (line) { return line; });
+    if (!lines.length) return 'Your turn.';
+    if (/^your turn\.?$/i.test(lines[lines.length - 1])) {
+      lines[lines.length - 1] = 'Your turn.';
+      return lines.join('\n');
+    }
+    lines.push('Your turn.');
+    return lines.join('\n');
+  }
+
   function topicFor(instruction) {
     var topic = instruction
-      ? ('Answer what they just said. ' + instruction)
-      : 'Verse for verse. Answer what they just said.';
+      ? ('BYTE, clean comeback. ' + instruction)
+      : "BYTE is PLAI's sparring partner. Playful comeback, never mean. Answer their verse.";
     return topic.length > 120 ? topic.slice(0, 120) : topic;
   }
 
@@ -386,7 +397,7 @@
     if (!response.ok || !data.ok || !data.verse) {
       throw new Error(data.error || 'The bot did not answer. Try again.');
     }
-    return plain(data.verse);
+    return withSignoff(data.verse);
   }
 
   async function sendVerse(event) {
@@ -468,7 +479,7 @@
 
   function shareText() {
     return verses.map(function (item) {
-      return (item.role === 'ai' ? 'Bot' : 'You') + '\n' + item.text;
+      return (item.role === 'ai' ? 'BYTE' : 'You') + '\n' + item.text;
     }).join('\n\n');
   }
 
@@ -476,7 +487,7 @@
     var text = shareText();
     if (!text) return;
     if (navigator.share) {
-      navigator.share({ title: 'Battle the bot', text: text }).catch(function () {});
+      navigator.share({ title: 'Battle BYTE', text: text }).catch(function () {});
       return;
     }
     function done() {

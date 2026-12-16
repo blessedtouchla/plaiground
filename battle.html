@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Battle the bot | PLAIGROUND</title>
-  <meta name="description" content="Drop a verse. The bot answers. Three rounds. You must be 18+." />
+  <title>Battle BYTE | PLAIGROUND</title>
+  <meta name="description" content="Drop a verse. BYTE answers. Three rounds. You must be 18+." />
   <link rel="canonical" href="https://www.wannaplai.com/battle-bot" />
+  <link rel="icon" href="assets/battle-bot/byte-icon-256.png" type="image/png" sizes="256x256" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.wannaplai.com/battle-bot" />
-  <meta property="og:title" content="Battle the bot | PLAIGROUND" />
-  <meta property="og:description" content="Drop a verse. The bot answers. Three rounds. You must be 18+." />
-  <meta property="og:image" content="https://www.wannaplai.com/assets/plaiground-logo.png" />
+  <meta property="og:title" content="Battle BYTE | PLAIGROUND" />
+  <meta property="og:description" content="Drop a verse. BYTE answers. Three rounds. You must be 18+." />
+  <meta property="og:image" content="https://www.wannaplai.com/assets/battle-bot/byte-icon-1024.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Battle the bot | PLAIGROUND" />
-  <meta name="twitter:description" content="Drop a verse. The bot answers. Three rounds. You must be 18+." />
-  <meta name="twitter:image" content="https://www.wannaplai.com/assets/plaiground-logo.png" />
+  <meta name="twitter:title" content="Battle BYTE | PLAIGROUND" />
+  <meta name="twitter:description" content="Drop a verse. BYTE answers. Three rounds. You must be 18+." />
+  <meta name="twitter:image" content="https://www.wannaplai.com/assets/battle-bot/byte-icon-1024.png" />
   <link rel="stylesheet" href="site.css?v=20261216bot" />
-  <link rel="stylesheet" href="battle.css?v=20261216remix" />
+  <link rel="stylesheet" href="battle.css?v=20261216byte" />
   <link rel="stylesheet" href="plai-bubble.css" />
 </head>
 <body class="battle-page">
@@ -59,22 +60,17 @@
   <main class="bt-page">
     <div class="bt-wrap">
       <p class="bt-kicker">Take your best shot</p>
-      <h1>Battle the bot</h1>
-      <p class="bt-lead">Drop a verse. The bot answers it. Then it is your turn again.</p>
+      <h1>Battle BYTE</h1>
+      <p class="bt-lead">Drop a verse. BYTE answers it. Then it is your turn again.</p>
+      <p class="bt-persona">BYTE is PLAI's studio sparring partner. He talks trash, stays clean, and always has a comeback.</p>
       <p class="bt-age">You must be 18+ to use this page.</p>
       <div class="bt-hud" id="bt-hud">
         <p id="bt-round">Round 1 of 3</p>
         <p id="bt-turn">Your turn</p>
         <button type="button" class="bt-mute" id="bt-mute" aria-pressed="false">Sound on</button>
       </div>
-      <div class="bt-hoop" aria-hidden="true">
-        <svg viewBox="0 0 160 90" width="160" height="90" focusable="false">
-          <rect x="18" y="8" width="78" height="52" rx="3" fill="none" stroke="#c45cff" stroke-width="3"/>
-          <path d="M32 20 h50 M32 34 h50 M32 48 h50 M44 8 v52 M68 8 v52" stroke="#3ee0ff" stroke-width="1.4"/>
-          <path d="M96 48 h16" stroke="#ffe14a" stroke-width="3"/>
-          <ellipse cx="120" cy="58" rx="16" ry="6" fill="none" stroke="#ff4fd8" stroke-width="2.5"/>
-          <path d="M108 62 q12 22 24 0" fill="none" stroke="#ffe14a" stroke-width="1.5"/>
-        </svg>
+      <div class="bt-byte">
+        <img src="assets/battle-bot/byte-icon-transparent.svg" width="220" height="220" alt="BYTE" />
       </div>
       <ol class="bt-thread" id="bt-thread" aria-live="polite"></ol>
       <form id="bt-form" action="/battle-bot" method="post">
@@ -113,7 +109,7 @@
       <p class="copy">© 2026 PLAIGROUND LLC</p>
     </div>
   </footer>
-  <script src="battle.js?v=20261216remix"></script>
+  <script src="battle.js?v=20261216byte"></script>
   <script src="site.js?v=20261216bot"></script>
   <script src="plai-bubble.js" defer></script>
 </body>
