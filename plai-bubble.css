@@ -380,6 +380,11 @@
 
 .plai-bubble[hidden] { display: none !important; }
 
+/* Ask Plai is the only floating chat button. The gold chip stays in the markup for Talk and Text. */
+.plai-bubble .plai-bubble-chip {
+  display: none;
+}
+
 /* Phone: same collapsed gold chip, still above any sticky bottom bar. */
 @media (max-width: 899px) {
   .plai-bubble-chip {

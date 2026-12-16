@@ -1,0 +1,312 @@
+/* Phone film look. Dark neon, same family as the homepage.
+   Loaded last on the feature pages so it beats the paper theme. */
+
+html:is(
+  :has(body.neon-page),
+  :has(body.charts-page),
+  :has(body.acts-page),
+  :has(body.song-lab-notebook),
+  :has(body.cover-art-page)
+),
+body.neon-page,
+body.charts-page,
+body.acts-page,
+body.song-lab-notebook,
+body.cover-art-page {
+  background-color: #160a22 !important;
+  background-image:
+    radial-gradient(ellipse 50% 32% at 8% 0%, rgba(196, 92, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse 40% 28% at 100% 10%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#160a22, #0c0614 48%, #100816) !important;
+  color: #f6f1ff !important;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body.neon-page,
+body.charts-page,
+body.acts-page,
+body.song-lab-notebook,
+body.cover-art-page {
+  width: 100%;
+}
+
+body.neon-page :is(h1, h2, h3, h4),
+body.charts-page :is(h1, h2, h3, h4),
+body.acts-page :is(h1, h2, h3, h4),
+body.cover-art-page :is(h1, h2, h3, h4),
+body:not(.app):not(.song-lab-notebook):not(.song-helper-page):not(.cover-art-page):not(.guide-page):not(.attest-page) h1 {
+  color: #f6f1ff !important;
+  text-shadow: none !important;
+}
+
+body.neon-page :is(p, li, label, td, th, summary, .sub, .lead, .tool-lead, .tool-note, .tool-more, .seo-answer),
+body.charts-page :is(p, li, label, .charts-lead, .charts-kicker, .charts-method-teaser),
+body.acts-page :is(p, li, label, .sub, .acts-tagline, .seo-answer),
+body.cover-art-page :is(p, li, label, .sh-intro, .sh-help, .sh-honest, .sh-q, .seo-answer) {
+  color: #f6f1ff !important;
+}
+
+body.neon-page :is(.tool-kicker, .eyebrow, .acts-eyebrow),
+body.acts-page :is(.eyebrow, .acts-eyebrow),
+body.charts-page .charts-badge,
+body.cover-art-page :is(.sh-kicker, .sh-age) {
+  color: #ffe14a !important;
+}
+
+body.neon-page .seo-answer,
+body.acts-page .seo-answer,
+body.cover-art-page .seo-answer,
+body.song-lab-notebook .seo-answer {
+  background: rgba(255, 225, 74, 0.12);
+  color: #f6f1ff !important;
+}
+
+body.neon-page .seo-answer strong,
+body.acts-page .seo-answer strong,
+body.cover-art-page .seo-answer strong,
+body.acts-page .acts-feature-lines strong,
+body.neon-page .feature-lines strong {
+  color: #ffe14a !important;
+}
+
+body.acts-page .feature-lines,
+body.neon-page .feature-lines {
+  border-color: rgba(196, 92, 255, 0.4);
+}
+
+body.acts-page .feature-lines li,
+body.neon-page .feature-lines li {
+  color: #f6f1ff !important;
+  border-color: rgba(246, 241, 255, 0.16);
+}
+
+body.neon-page .nav,
+body.charts-page .nav,
+body.acts-page .nav,
+body.song-lab-notebook .nav,
+body.cover-art-page .nav,
+body.neon-page header.nav,
+body.charts-page header.nav,
+body.acts-page header.nav,
+body.song-lab-notebook header.nav,
+body.cover-art-page header.nav {
+  background: rgba(12, 6, 20, 0.94) !important;
+  border-bottom: 1px solid rgba(196, 92, 255, 0.55) !important;
+  max-width: 100%;
+}
+
+body.neon-page .nav-inner,
+body.charts-page .nav-inner,
+body.acts-page .nav-inner,
+body.song-lab-notebook .nav-inner,
+body.cover-art-page .nav-inner,
+body.neon-page .wrap,
+body.charts-page .wrap,
+body.acts-page .wrap,
+body.cover-art-page .wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body.neon-page :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text),
+body.charts-page :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text),
+body.acts-page :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text),
+body.song-lab-notebook :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text),
+body.cover-art-page :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text) {
+  color: #f6f1ff !important;
+}
+
+body.neon-page .menu-toggle,
+body.charts-page .menu-toggle,
+body.acts-page .menu-toggle,
+body.song-lab-notebook .menu-toggle,
+body.cover-art-page .menu-toggle {
+  background: transparent !important;
+  border-color: rgba(196, 92, 255, 0.7) !important;
+}
+
+body.neon-page .menu-toggle-bars,
+body.charts-page .menu-toggle-bars,
+body.acts-page .menu-toggle-bars,
+body.song-lab-notebook .menu-toggle-bars,
+body.cover-art-page .menu-toggle-bars {
+  background:
+    linear-gradient(#f6f1ff, #f6f1ff) 0 0 / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 4.5px / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 9px / 100% 2px no-repeat !important;
+}
+
+body.neon-page .nav.nav-open .nav-drawer,
+body.charts-page .nav.nav-open .nav-drawer,
+body.acts-page .nav.nav-open .nav-drawer,
+body.song-lab-notebook .nav.nav-open .nav-drawer,
+body.cover-art-page .nav.nav-open .nav-drawer {
+  background: #12081c !important;
+  color: #f6f1ff !important;
+}
+
+body.neon-page footer,
+body.charts-page footer,
+body.acts-page footer,
+body.song-lab-notebook footer,
+body.cover-art-page footer {
+  background: #100816 !important;
+  color: #f6f1ff !important;
+  border-top: 1px solid rgba(196, 92, 255, 0.4);
+}
+
+body.neon-page :is(.footer-col a, .footer-col h4, .footer-brand p, .copy),
+body.charts-page :is(.footer-col a, .footer-col h4, .footer-brand p, .copy),
+body.acts-page :is(.footer-col a, .footer-col h4, .footer-brand p, .copy),
+body.song-lab-notebook :is(.footer-col a, .footer-col h4, .footer-brand p, .copy),
+body.cover-art-page :is(.footer-col a, .footer-col h4, .footer-brand p, .copy) {
+  color: #ddd4ea !important;
+}
+
+body.neon-page .tool-go,
+body.neon-page .btn-purple,
+body.acts-page .btn-purple,
+body.cover-art-page .btn-purple,
+body.charts-page .btn-purple {
+  background: #ffe14a !important;
+  color: #14081c !important;
+  border: 2px solid #ffe14a !important;
+}
+
+body.neon-page :is(input, textarea, select),
+body.charts-page :is(input, textarea, select),
+body.acts-page :is(input, textarea, select),
+body.cover-art-page :is(input, textarea, select),
+body.song-lab-notebook .couch-form textarea {
+  background: #120818 !important;
+  color: #f6f1ff !important;
+  border-color: #cbb6e4 !important;
+}
+
+body.neon-page :is(input, textarea)::placeholder,
+body.charts-page :is(input, textarea)::placeholder,
+body.cover-art-page :is(input, textarea)::placeholder,
+body.song-lab-notebook .couch-form textarea::placeholder {
+  color: #e7dff3;
+  opacity: 1;
+}
+
+body.neon-page main,
+body.charts-page main,
+body.acts-page main,
+body.cover-art-page main,
+body.song-lab-notebook main {
+  background: transparent !important;
+  color: #f6f1ff;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body.song-lab-notebook .savebar,
+body.song-lab-notebook header.desk-top,
+body.song-lab-notebook .map {
+  background: transparent !important;
+  color: #f6f1ff !important;
+}
+
+body.song-lab-notebook .chat,
+body.song-lab-notebook .how-strip {
+  background: rgba(18, 8, 28, 0.9) !important;
+  color: #f6f1ff !important;
+  border: 1px solid rgba(196, 92, 255, 0.45);
+}
+
+body.song-lab-notebook :is(
+  .what-title,
+  .lobby-title,
+  .lobby-aside,
+  .age-note,
+  .lobby-eye,
+  .desk-auth,
+  .desk-book,
+  .lab-about,
+  .lab-about .seo-answer,
+  .lab-about .seo-faq-item,
+  .how-strip,
+  .how-strip p,
+  .how-strip li
+) {
+  color: #f6f1ff !important;
+}
+
+body.song-lab-notebook :is(.what-title, .lobby-title) {
+  color: #ffe14a !important;
+  text-shadow: none !important;
+}
+
+body.song-lab-notebook .banger-help {
+  color: #e7dff3 !important;
+}
+
+body.song-lab-notebook .reply .say {
+  background: #ffe14a !important;
+  color: #14081c !important;
+  border: 0 !important;
+}
+
+body.song-lab-notebook .bay {
+  background: #1c1030 !important;
+  color: #f6f1ff !important;
+}
+
+body.song-lab-notebook .bay h2,
+body.song-lab-notebook .bay-line,
+body.song-lab-notebook .bay-num {
+  color: #f6f1ff !important;
+}
+
+body.song-lab-notebook .lab-about .seo-more a {
+  color: #3ee0ff !important;
+}
+
+body.song-lab-notebook .plai-style button {
+  color: #f6f1ff !important;
+  background: transparent !important;
+}
+
+body.song-lab-notebook .plai-style button.on {
+  background: #ffe14a !important;
+  color: #14081c !important;
+}
+
+body.neon-page h1 .accent,
+body.neon-page .accent {
+  color: #ffe14a !important;
+}
+
+body.cover-art-page .sh-input {
+  background: #120818 !important;
+  color: #f6f1ff !important;
+}
+
+@media (max-width: 720px) {
+  body.neon-page .nav .logo img,
+  body.charts-page .nav .logo img,
+  body.acts-page .nav .logo img,
+  body.song-lab-notebook .nav .logo img,
+  body.cover-art-page .nav .logo img {
+    height: 36px;
+    max-width: 128px;
+    width: auto;
+  }
+
+  body.neon-page .nav-links,
+  body.charts-page .nav-links,
+  body.acts-page .nav-links,
+  body.song-lab-notebook .nav-links,
+  body.cover-art-page .nav-links,
+  body.neon-page .nav-actions,
+  body.charts-page .nav-actions,
+  body.acts-page .nav-actions,
+  body.song-lab-notebook .nav-actions,
+  body.cover-art-page .nav-actions {
+    display: none !important;
+  }
+}
