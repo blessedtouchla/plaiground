@@ -2,6 +2,15 @@
   'use strict';
 
   var ROUNDS = 3;
+  var REMIX_CAP = 3;
+  var REMIXES = [
+    { label: 'More personal', instruction: 'Flip their exact lines back. No insults about real identity.' },
+    { label: 'Less personal', instruction: 'General wordplay only. Nothing aimed at their specifics.' },
+    { label: 'Harder', instruction: 'Sharper punchlines.' },
+    { label: 'Funnier', instruction: 'More jokes, lighter.' },
+    { label: 'Shorter', instruction: 'Write exactly 4 lines.' },
+    { label: 'Switch the flow', instruction: 'Different rhythm and rhyme pattern.' }
+  ];
   var form = document.getElementById('bt-form');
   var verse = document.getElementById('bt-verse');
   var mic = document.getElementById('bt-mic');
@@ -144,7 +153,9 @@
     utterance.rate = 1.15;
     utterance.pitch = 0.95;
     var voice = rapVoice();
-    if (voice) utterance.voice = voice;
+    if (voice) {
+      try { utterance.voice = voice; } catch (err) {}
+    }
     return utterance;
   }
 
@@ -203,7 +214,59 @@
     }
   }
 
-  function cardFor(role, lines) {
+  function verseLines(text) {
+    var lines = plain(text).split('\n').filter(function (line) { return line.trim(); });
+    return lines.length ? lines : [plain(text)];
+  }
+
+  function closeChips() {
+    if (!thread) return;
+    thread.querySelectorAll('.bt-chips').forEach(function (box) { box.hidden = true; });
+    thread.querySelectorAll('.bt-plus').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function attachRemix(item, index) {
+    var verse = verses[index];
+    var old = item.querySelector('.bt-remix');
+    if (old) old.remove();
+    if (!verse || verse.role !== 'ai' || (verse.remixes || 0) >= REMIX_CAP) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'bt-remix';
+    var plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'bt-plus';
+    plus.textContent = '+';
+    plus.setAttribute('aria-label', 'Remix this verse');
+    plus.setAttribute('aria-expanded', 'false');
+    var chips = document.createElement('div');
+    chips.className = 'bt-chips';
+    chips.hidden = true;
+    REMIXES.forEach(function (chip) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bt-chip';
+      btn.textContent = chip.label;
+      btn.addEventListener('click', function () { remixVerse(index, chip); });
+      chips.appendChild(btn);
+    });
+    plus.addEventListener('click', function () {
+      if (busy) return;
+      var opening = chips.hidden;
+      closeChips();
+      if (opening) {
+        chips.hidden = false;
+        plus.setAttribute('aria-expanded', 'true');
+        try { chips.scrollIntoView({ block: 'center' }); } catch (err) {}
+      }
+    });
+    wrap.appendChild(plus);
+    wrap.appendChild(chips);
+    item.appendChild(wrap);
+  }
+
+  function cardFor(role, lines, index) {
     var item = document.createElement('li');
     item.className = 'bt-card ' + (role === 'ai' ? 'is-bot' : 'is-you');
     var who = document.createElement('p');
@@ -223,46 +286,55 @@
       read.type = 'button';
       read.className = 'bt-read';
       read.textContent = 'Read aloud';
-      read.addEventListener('click', function () { speak(lines.join('\n')); });
+      read.addEventListener('click', function () {
+        var current = verses[index];
+        speak(current ? current.text : lines.join('\n'));
+      });
       item.appendChild(read);
     }
+    if (role === 'ai' && lines.length) attachRemix(item, index);
     return item;
   }
 
   function paintThread() {
     if (!thread) return;
     thread.textContent = '';
-    verses.forEach(function (item) {
+    verses.forEach(function (item, index) {
       var lines = String(item.text || '').split('\n').filter(function (line) { return line.trim(); });
-      thread.appendChild(cardFor(item.role, lines.length ? lines : ['']));
+      thread.appendChild(cardFor(item.role, lines.length ? lines : [''], index));
     });
   }
 
-  function revealBot(text) {
-    var lines = plain(text).split('\n').filter(function (line) { return line.trim(); });
-    if (!lines.length) lines = [plain(text)];
+  function revealBot(text, index, existing) {
+    var lines = verseLines(text);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var item = cardFor('ai', []);
+    var item = existing || cardFor('ai', [], index);
     var body = item.querySelector('.bt-lines');
     var gen = speakGen;
-    if (thread) thread.appendChild(item);
-    function addLine(index) {
+    if (body) body.textContent = '';
+    var oldRemix = item.querySelector('.bt-remix');
+    if (oldRemix) oldRemix.remove();
+    if (!existing && thread) thread.appendChild(item);
+    function addLine(lineIndex) {
       if (gen !== speakGen) return;
-      if (index >= lines.length) {
+      if (lineIndex >= lines.length) {
+        attachRemix(item, index);
+        syncForm();
         try { item.scrollIntoView({ block: 'nearest' }); } catch (err) {}
         return;
       }
       var p = document.createElement('p');
-      p.textContent = lines[index];
+      p.textContent = lines[lineIndex];
       body.appendChild(p);
-      function next() { addLine(index + 1); }
+      function next() { addLine(lineIndex + 1); }
       if (reduce || muted || !window.speechSynthesis) {
         revealTimer = window.setTimeout(next, reduce ? 0 : 280);
         return;
       }
-      speakLine(lines[index], next);
+      speakLine(lines[lineIndex], next);
     }
     addLine(0);
+    return item;
   }
 
   function syncForm() {
@@ -272,6 +344,9 @@
     if (submit) submit.disabled = busy;
     if (verse) verse.disabled = busy;
     if (mic) mic.disabled = busy;
+    if (thread) {
+      thread.querySelectorAll('.bt-plus, .bt-chip').forEach(function (btn) { btn.disabled = busy; });
+    }
     setHud();
   }
 
@@ -281,7 +356,15 @@
     });
   }
 
-  async function askBot() {
+  function topicFor(instruction) {
+    var topic = instruction
+      ? ('Answer what they just said. ' + instruction)
+      : 'Verse for verse. Answer what they just said.';
+    return topic.length > 120 ? topic.slice(0, 120) : topic;
+  }
+
+  async function askBot(options) {
+    var opts = options || {};
     var response = await fetch('/api/battle', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -289,12 +372,12 @@
         rounds: ROUNDS,
         vibe: 'friendly',
         starter: 'human',
-        topic: 'Verse for verse. Answer what they just said.',
+        topic: opts.topic || topicFor(''),
         beat: 'boom-bap',
         energy: 'high',
         name: '',
-        variant: 0,
-        transcript: transcriptPayload(),
+        variant: opts.variant || 0,
+        transcript: opts.transcript || transcriptPayload(),
         company_website: honey ? honey.value : '',
         turnstile_token: turnstileToken
       })
@@ -331,12 +414,51 @@
     syncForm();
     try {
       var reply = await askBot();
-      verses.push({ role: 'ai', text: reply });
-      revealBot(reply);
+      verses.push({ role: 'ai', text: reply, remixes: 0 });
+      revealBot(reply, verses.length - 1);
     } catch (err) {
       verses.pop();
       paintThread();
       if (verse) verse.value = text;
+      showError(err && err.message ? err.message : 'The bot did not answer. Try again.');
+    } finally {
+      busy = false;
+      syncForm();
+    }
+  }
+
+  async function remixVerse(index, chip) {
+    var verse = verses[index];
+    if (busy || !verse || verse.role !== 'ai' || (verse.remixes || 0) >= REMIX_CAP) return;
+    var prior = verses.slice(0, index);
+    var last = prior[prior.length - 1];
+    if (!last || last.role !== 'human') {
+      showError('The bot did not answer. Try again.');
+      return;
+    }
+    busy = true;
+    showError('');
+    closeChips();
+    speakGen += 1;
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (err) {}
+    }
+    primeSpeech();
+    syncForm();
+    try {
+      var reply = await askBot({
+        topic: topicFor(chip.instruction),
+        variant: (verse.remixes || 0) + 1,
+        transcript: prior.map(function (item) {
+          return { role: item.role, text: item.text, preview: false };
+        })
+      });
+      verse.text = reply;
+      verse.remixes = (verse.remixes || 0) + 1;
+      var card = thread && thread.children[index];
+      if (card) revealBot(reply, index, card);
+      else paintThread();
+    } catch (err) {
       showError(err && err.message ? err.message : 'The bot did not answer. Try again.');
     } finally {
       busy = false;

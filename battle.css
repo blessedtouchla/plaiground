@@ -131,6 +131,37 @@ body.battle-page main {
   color: #f6f1ff;
   border: 1px solid #3ee0ff;
 }
+.bt-remix { margin-top: 8px; }
+.bt-plus,
+.bt-chip {
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.bt-plus {
+  padding: 0 16px;
+  border: 1px solid #ffe14a;
+  background: transparent;
+  color: #ffe14a;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.bt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bt-chip {
+  padding: 0 14px;
+  border: 1px solid rgba(196, 92, 255, 0.75);
+  background: #14081c;
+  color: #f6f1ff;
+}
+.bt-plus:disabled,
+.bt-chip:disabled { opacity: 0.55; }
 .bt-field {
   display: block;
   margin: 0 0 8px;
