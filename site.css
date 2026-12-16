@@ -10057,3 +10057,121 @@ body:has(.center-page) input[type="checkbox"] {
     overflow-wrap: anywhere;
   }
 }
+
+/* Signed-in drawer on the night background.
+   The paper theme paints .side.side-fresh links #161616. That rule is more
+   specific than the night palette, so rows render as dark gray on #12081c.
+   Roadmap also keeps a gold inset outline from the old "first item" card.
+   These selectors sit last so every row, icon, and the account card stay light. */
+body.flow-menu > .side,
+body.flow-menu.nav-open > .side.flow-side {
+  background: #12081c;
+  color: #f3e8ff;
+  border-right: 1px solid rgba(196, 92, 255, 0.45);
+}
+body.app .side.side-fresh .side-nav a,
+body.flow-menu .side.side-fresh .side-nav a,
+body.app .side .side-nav a.side-lead,
+body.flow-menu .side .side-nav a.side-lead,
+body.app .side.side-fresh .side-nav a.side-roadmap,
+body.flow-menu .side.side-fresh .side-nav a.side-roadmap,
+body.app .side-nav button.side-plai,
+body.flow-menu .side-nav button.side-plai,
+body.app .side.side-fresh .side-nav .side-label,
+body.flow-menu .side.side-fresh .side-nav .side-label,
+body.app .side.side-fresh .side-nav button.side-group-toggle,
+body.flow-menu .side.side-fresh .side-nav button.side-group-toggle {
+  color: #f3e8ff;
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+body.app .side.side-fresh .side-nav a.side-roadmap,
+body.flow-menu .side.side-fresh .side-nav a.side-roadmap,
+body.app .side .side-nav a.side-lead,
+body.flow-menu .side .side-nav a.side-lead {
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 0;
+  font-family: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  justify-content: flex-start;
+}
+body.app .side.side-fresh .side-nav a:hover,
+body.flow-menu .side.side-fresh .side-nav a:hover,
+body.app .side-nav button.side-plai:hover,
+body.flow-menu .side-nav button.side-plai:hover,
+body.app .side.side-fresh .side-nav button.side-group-toggle:hover,
+body.flow-menu .side.side-fresh .side-nav button.side-group-toggle:hover {
+  color: #ffe14a;
+  background: rgba(255, 225, 74, 0.1);
+  box-shadow: none;
+}
+body.app .side.side-fresh .side-nav a.on,
+body.flow-menu .side.side-fresh .side-nav a.on,
+body.app .side.side-fresh .side-nav a.side-roadmap.on,
+body.flow-menu .side.side-fresh .side-nav a.side-roadmap.on,
+body.app .side.side-fresh .side-nav a.on:hover,
+body.flow-menu .side.side-fresh .side-nav a.on:hover,
+body.app .side.side-fresh .side-nav a.side-roadmap.on:hover,
+body.flow-menu .side.side-fresh .side-nav a.side-roadmap.on:hover {
+  background: #ffe14a;
+  color: #14081c;
+  box-shadow: none;
+}
+body.app .side .side-nav a.side-action,
+body.flow-menu .side .side-nav a.side-action,
+body.app .side .side-nav a.side-action:hover,
+body.flow-menu .side .side-nav a.side-action:hover,
+body.app .side .side-nav a.side-action.on,
+body.flow-menu .side .side-nav a.side-action.on,
+body.app .side .side-nav a.side-action.on:hover,
+body.flow-menu .side .side-nav a.side-action.on:hover {
+  background: #f3cb47;
+  color: #14081c;
+  box-shadow: none;
+  font-weight: 700;
+}
+body.app .side-nav a::before,
+body.flow-menu .side-nav a::before,
+.nav.nav-open .nav-links a::before {
+  background-color: #f3e8ff;
+  margin-right: 8px;
+}
+body.app .side.side-fresh .side-nav a.on::before,
+body.flow-menu .side.side-fresh .side-nav a.on::before {
+  background-color: #14081c;
+}
+body.app .side.side-fresh .side-nav a.side-roadmap::before,
+body.flow-menu .side.side-fresh .side-nav a.side-roadmap::before {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  margin: 0 8px 0 0;
+  border-radius: 0;
+  background: none;
+  background-color: #f3e8ff;
+  box-shadow: none;
+  -webkit-mask: var(--section-mark) center / contain no-repeat;
+  mask: var(--section-mark) center / contain no-repeat;
+}
+body.app .side.side-fresh .side-nav a.side-roadmap.on::before,
+body.flow-menu .side.side-fresh .side-nav a.side-roadmap.on::before {
+  background-color: #14081c;
+}
+body.app .side .pro-card,
+body.flow-menu .side .pro-card {
+  background: rgba(18, 8, 28, 0.92);
+  color: #f3e8ff;
+  border-color: rgba(196, 92, 255, 0.45);
+}
+body.app .side .pro-card h4,
+body.app .side .pro-card p,
+body.flow-menu .side .pro-card h4,
+body.flow-menu .side .pro-card p {
+  color: #f3e8ff;
+}
