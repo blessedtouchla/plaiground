@@ -1027,109 +1027,134 @@
       }
     }
 
-    @font-face{font-family:"Park Display";src:url("/assets/fonts/anton-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    body.home-portal,
     body.home-portal .hero.home-simple{
+      background:#0c0614!important;
+      background-image:
+        radial-gradient(ellipse 50% 32% at 8% 0%, rgba(196,92,255,.35), transparent 70%),
+        radial-gradient(ellipse 40% 28% at 100% 10%, rgba(62,224,255,.16), transparent 68%),
+        linear-gradient(#160a22, #0c0614 48%, #100816)!important;
+      color:#f6f1ff!important;
+      overflow-x:clip
+    }
+    body.home-portal .park-sky,
+    body.home-portal .home-ground{display:none!important}
+    body.home-portal .nav{
+      background:rgba(12,6,20,.92)!important;
+      border-bottom:1px solid rgba(196,92,255,.5)!important
+    }
+    body.home-portal .nav-links a,
+    body.home-portal .nav-group-toggle,
+    body.home-portal .public-header-login,
+    body.home-portal .menu-toggle,
+    body.home-portal .nav-siqa,
+    body.home-portal .nav-quiet{
+      color:#f6f1ff!important
+    }
+    body.home-portal .menu-toggle{
       background:transparent!important;
-      background-image:none!important;
-      overflow-x:clip;
-      padding-bottom:28px!important
+      border-color:rgba(196,92,255,.7)!important
     }
-    body.home-portal .park-sky{
-      position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden
+    body.home-portal .menu-toggle-bars{
+      background:
+        linear-gradient(#f6f1ff,#f6f1ff) 0 0 / 100% 2px no-repeat,
+        linear-gradient(#f6f1ff,#f6f1ff) 0 4.5px / 100% 2px no-repeat,
+        linear-gradient(#f6f1ff,#f6f1ff) 0 9px / 100% 2px no-repeat!important
     }
-    body.home-portal .park-sun{position:absolute;top:72px;right:12px;width:78px;height:78px}
-    body.home-portal .park-cloud{position:absolute;width:120px;height:54px}
-    body.home-portal .park-cloud-a{top:86px;left:8px}
-    body.home-portal .park-cloud-b{top:128px;right:78px;width:96px;opacity:.9}
     body.home-portal .home-simple-lock{position:relative;z-index:1;width:min(920px,100%)}
-    body.home-portal .home-simple-logo{width:min(280px,68vw);margin:0 auto 6px}
+    body.home-portal .home-simple-logo{width:min(280px,68vw);margin:0 auto 8px;filter:drop-shadow(0 0 12px rgba(196,92,255,.45))}
     body.home-portal .park-stage{
-      display:grid;place-items:center;width:min(100%,440px);min-height:168px;margin:4px auto 8px;
-      text-decoration:none;color:inherit;border-radius:28px
+      display:grid;place-items:center;width:min(100%,460px);min-height:150px;margin:6px auto 10px;
+      text-decoration:none;color:inherit
     }
-    body.home-portal .park-stage-art{grid-area:1/1;width:100%;height:auto}
+    body.home-portal .park-stage-art{grid-area:1/1;width:min(100%,420px);height:auto}
     body.home-portal .park-stage .home-simple-free{
-      grid-area:1/1;align-self:end;margin:0 0 22px;max-width:none;
-      background:#ffe566;border:3px solid #2a1848;border-radius:999px;
+      grid-area:1/1;align-self:end;margin:0 0 8px;max-width:none;
+      background:#14081c;border:2px solid #ffe14a;border-radius:999px;
       padding:10px 16px;font-family:"Park Display","Arial Narrow",Impact,sans-serif;
-      font-weight:400;font-size:clamp(1.7rem,7.4vw,2.8rem);letter-spacing:.02em;line-height:1;
-      color:#6424c4;-webkit-text-stroke:4px #fff;paint-order:stroke fill;
-      text-shadow:none;box-shadow:4px 4px 0 #6b2db5
+      font-weight:400;font-size:clamp(1.55rem,6.6vw,2.5rem);letter-spacing:.03em;line-height:1;
+      color:#ffe14a;-webkit-text-stroke:0;paint-order:normal;
+      text-shadow:0 0 16px rgba(255,225,74,.45);box-shadow:0 0 22px rgba(255,225,74,.28)
     }
+    body.home-portal .home-simple-people,
+    body.home-portal .home-simple-fun,
+    body.home-portal .home-simple-close{color:#f6f1ff!important}
     body.home-portal .park-trail{
-      position:relative;display:flex;flex-direction:column;gap:14px;
-      width:100%;margin:16px auto 18px;padding:8px 0 12px
+      position:relative;display:flex;flex-direction:column;gap:12px;
+      width:100%;margin:14px auto 16px;padding:4px 0 8px
     }
-    body.home-portal .park-path{
-      position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none
-    }
+    body.home-portal .park-path{display:none}
     body.home-portal .park-stop{
-      position:relative;z-index:1;display:flex;align-items:center;gap:8px;
-      min-height:104px;padding:8px 6px;text-decoration:none;color:#2a1848;border-radius:24px
+      position:relative;z-index:1;display:flex;align-items:center;gap:10px;
+      min-height:96px;padding:6px 4px;text-decoration:none;color:#f6f1ff;border-radius:18px
     }
-    body.home-portal .park-trail a.park-stop:nth-of-type(odd){margin-right:7%}
-    body.home-portal .park-trail a.park-stop:nth-of-type(even){margin-left:9%;flex-direction:row-reverse}
-    body.home-portal .park-trail a.park-stop:nth-of-type(even) .park-sign{flex-direction:row-reverse}
-    body.home-portal .park-trail a.park-stop:nth-of-type(even) .park-sign-post{
-      border-radius:0 8px 8px 0;border-right:3px solid #2a1848;border-left:0
+    body.home-portal .park-equip{
+      flex:0 0 92px;width:92px;height:84px;
+      filter:drop-shadow(0 0 8px rgba(196,92,255,.35))
     }
-    body.home-portal .park-trail a.park-stop:nth-of-type(even) .park-sign-board{border-radius:16px 0 0 16px}
-    body.home-portal .park-equip{flex:0 0 96px;width:96px;height:88px}
     body.home-portal .park-equip svg{width:100%;height:100%;display:block}
     body.home-portal .park-sign{display:flex;align-items:stretch;flex:1;min-width:0}
-    body.home-portal .park-sign-post{
-      width:12px;flex:0 0 12px;background:#c9843a;border:3px solid #2a1848;border-right:0;border-radius:8px 0 0 8px
-    }
+    body.home-portal .park-sign-post{display:none}
     body.home-portal .park-sign-board{
       flex:1;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:2px;
-      padding:8px 12px;background:var(--sign,#ffe566);border:3px solid #2a1848;border-radius:0 16px 16px 0;
-      box-shadow:4px 4px 0 rgba(42,24,72,.16);text-align:left
+      padding:10px 12px;background:rgba(18,8,28,.78);
+      border:1px solid var(--sign,#c45cff);border-radius:14px;
+      box-shadow:0 0 16px color-mix(in srgb, var(--sign) 40%, transparent);text-align:left
+    }
+    body.home-portal .park-sign-board small{
+      font-family:"Park Display","Arial Narrow",Impact,sans-serif;font-size:.72rem;letter-spacing:.16em;
+      color:var(--sign,#c45cff);line-height:1
     }
     body.home-portal .park-sign-board b{
       font-family:"Park Display","Arial Narrow",Impact,sans-serif;font-weight:400;
-      font-size:1.2rem;letter-spacing:.02em;line-height:1.05;color:#6424c4
+      font-size:1.15rem;letter-spacing:.02em;line-height:1.05;color:#f6f1ff
     }
     body.home-portal .park-sign-board span{
       font-family:Satoshi,"Helvetica Neue",Arial,sans-serif;font-weight:700;
-      font-size:.95rem;line-height:1.25;color:#2a1848
+      font-size:.95rem;line-height:1.25;color:#ddd4ea
     }
-    body.home-portal .park-stop-slide{--sign:#ffe566}
-    body.home-portal .park-stop-seesaw{--sign:#f7a8c9}
-    body.home-portal .park-stop-climb{--sign:#f6b15a}
-    body.home-portal .park-stop-chest{--sign:#ffe08a}
-    body.home-portal .park-stop-swings{--sign:#8ee0a8}
-    body.home-portal .park-stop-sand{--sign:#8ec8f8}
-    body.home-portal .park-stop-round{--sign:#d4b4f8}
+    body.home-portal .park-stop-slide{--sign:#c45cff}
+    body.home-portal .park-stop-seesaw{--sign:#ffe14a}
+    body.home-portal .park-stop-climb{--sign:#3ee0ff}
+    body.home-portal .park-stop-chest{--sign:#ff4fd8}
+    body.home-portal .park-stop-swings{--sign:#ffe14a}
+    body.home-portal .park-stop-sand{--sign:#ff4fd8}
+    body.home-portal .park-stop-round{--sign:#3ee0ff}
+    body.home-portal .home-simple-battle{
+      background:#ffe14a!important;color:#14081c!important;
+      border:2px solid #ffe14a!important;box-shadow:0 0 18px rgba(255,225,74,.4)!important
+    }
+    body.home-portal .home-simple-ig{
+      background:transparent!important;color:#f6f1ff!important;
+      border:2px solid rgba(196,92,255,.8)!important;box-shadow:none!important
+    }
+    body.home-portal .home-simple-ig svg{color:#ff4fd8}
+    body.home-portal footer{
+      background:#100816!important;color:#f6f1ff!important;
+      border-top:1px solid rgba(196,92,255,.4)
+    }
+    body.home-portal .footer-col a,
+    body.home-portal .footer-brand p,
+    body.home-portal .copy{color:#ddd4ea!important}
     body.home-portal .park-stage:focus-visible,
-    body.home-portal .park-stop:focus-visible{outline:3px solid #6424c4;outline-offset:3px}
-    body.home-portal .park-stop:active{transform:scale(.98)}
-    body.home-portal .home-ground path:first-child{fill:#8ed56f}
+    body.home-portal .park-stop:focus-visible{outline:3px solid #ffe14a;outline-offset:3px}
+    body.home-portal .park-stop:active,
+    body.home-portal .home-simple-battle:active{transform:scale(.98)}
     @media (min-width:840px){
-      body.home-portal .park-trail{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;max-width:880px}
-      body.home-portal .park-path{display:none}
-      body.home-portal .park-trail a.park-stop:nth-of-type(odd),
-      body.home-portal .park-trail a.park-stop:nth-of-type(even){
-        margin:0;flex-direction:row
-      }
-      body.home-portal .park-trail a.park-stop:nth-of-type(even) .park-sign{flex-direction:row}
-      body.home-portal .park-trail a.park-stop:nth-of-type(even) .park-sign-post{
-        border-radius:8px 0 0 8px;border-right:0;border-left:3px solid #2a1848
-      }
-      body.home-portal .park-trail a.park-stop:nth-of-type(even) .park-sign-board{border-radius:0 16px 16px 0}
-      body.home-portal .park-equip{flex-basis:120px;width:120px;height:108px}
-      body.home-portal .park-sun{width:96px;height:96px;right:28px}
+      body.home-portal .park-trail{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;max-width:880px}
+      body.home-portal .park-equip{flex-basis:112px;width:112px;height:100px}
     }
     @media (hover:hover) and (prefers-reduced-motion:no-preference){
-      body.home-portal .park-stop:hover{transform:translateY(-4px)}
-      body.home-portal .park-stage:hover .home-simple-free{transform:translateY(-3px)}
+      body.home-portal .park-stop:hover{transform:translateY(-3px)}
+      body.home-portal .park-stop:hover .park-sign-board{box-shadow:0 0 22px var(--sign,#c45cff)}
     }
     @media (prefers-reduced-motion:reduce){
       body.home-portal .park-stop,
       body.home-portal .park-stage,
-      body.home-portal .park-stage .home-simple-free{transition:none!important}
+      body.home-portal .home-simple-battle{transition:none!important}
       body.home-portal .park-stop:hover,
       body.home-portal .park-stop:active,
-      body.home-portal .park-stage:hover .home-simple-free{transform:none!important}
+      body.home-portal .home-simple-battle:active{transform:none!important}
     }
 
   </style>
@@ -1211,12 +1236,15 @@
         <img class="home-simple-logo" src="assets/plaiground-logo.png" alt="" width="520" height="180" />
         <h1 id="home-name" class="home-simple-name">PLAIGROUND</h1>
         <a class="park-stage" id="pricing" href="/how-it-works">
-          <svg class="park-stage-art" viewBox="0 0 420 160" aria-hidden="true" focusable="false">
-            <path d="M36 78 Q210 8 384 78" fill="#6b2db5" stroke="#2a1848" stroke-width="4"/>
-            <path d="M70 78 V128" stroke="#ffe566" stroke-width="8" stroke-linecap="round"/>
-            <path d="M210 46 V128" stroke="#ffe566" stroke-width="8" stroke-linecap="round"/>
-            <path d="M350 78 V128" stroke="#ffe566" stroke-width="8" stroke-linecap="round"/>
-            <ellipse cx="210" cy="132" rx="176" ry="18" fill="#f7a8c9" stroke="#2a1848" stroke-width="4"/>
+          <svg class="park-stage-art" viewBox="0 0 420 150" aria-hidden="true" focusable="false">
+            <rect x="24" y="58" width="372" height="70" rx="10" fill="none" stroke="#c45cff" stroke-width="3"/>
+            <rect x="48" y="72" width="120" height="36" rx="6" fill="none" stroke="#ffe14a" stroke-width="2.5"/>
+            <rect x="252" y="72" width="120" height="36" rx="6" fill="none" stroke="#3ee0ff" stroke-width="2.5"/>
+            <circle cx="108" cy="90" r="10" fill="none" stroke="#ffe14a" stroke-width="2"/>
+            <circle cx="312" cy="90" r="10" fill="none" stroke="#3ee0ff" stroke-width="2"/>
+            <path d="M190 40 v22 M230 40 v22" stroke="#ff4fd8" stroke-width="2.5"/>
+            <circle cx="190" cy="34" r="8" fill="none" stroke="#ff4fd8" stroke-width="2.5"/>
+            <circle cx="230" cy="34" r="8" fill="none" stroke="#ff4fd8" stroke-width="2.5"/>
           </svg>
           <p class="home-simple-free">All Free, All Ways</p>
         </a>
@@ -1227,32 +1255,32 @@
             <path d="M52 0 C 86 70, 16 140, 50 210 S 88 350, 48 420 S 14 560, 52 640 S 78 690, 48 700" fill="none" stroke="#efd3a2" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
           </svg>
           <a class="park-stop park-stop-slide" href="/song-lab">
-            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="18" y="28" width="16" height="84" rx="4" fill="#f6d27a" stroke="#2a1848" stroke-width="4"/><path d="M22 42h8M22 58h8M22 74h8M22 90h8" stroke="#2a1848" stroke-width="3"/><path d="M34 40 C 78 36, 96 58, 124 96" fill="none" stroke="#6b2db5" stroke-width="18" stroke-linecap="round"/><path d="M34 40 C 78 36, 96 58, 124 96" fill="none" stroke="#ffe566" stroke-width="8" stroke-linecap="round"/><ellipse cx="126" cy="108" rx="24" ry="10" fill="#8ed56f" stroke="#2a1848" stroke-width="3"/></svg></span>
-            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><b>Song Lab</b><span>Slide into your next hit</span></span></span>
+            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><path d="M48 118 V46 Q48 22 80 22 Q112 22 112 46 V118 Z" fill="none" stroke="#c45cff" stroke-width="3"/><rect x="60" y="40" width="40" height="32" rx="3" fill="none" stroke="#3ee0ff" stroke-width="2.5"/><path d="M74 50 l14 8 -14 8 z" fill="#ffe14a"/><circle cx="70" cy="96" r="6" fill="none" stroke="#ff4fd8" stroke-width="2"/><circle cx="96" cy="96" r="6" fill="none" stroke="#ffe14a" stroke-width="2"/></svg></span>
+            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>01</small><b>Song Lab</b><span>Level up your next hit</span></span></span>
           </a>
           <a class="park-stop park-stop-seesaw" href="/lyric-helper?start=battle">
-            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><polygon points="80,112 62,78 98,78" fill="#6b2db5" stroke="#2a1848" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="70" width="124" height="14" rx="7" fill="#ffe566" stroke="#2a1848" stroke-width="4" transform="rotate(-8 80 77)"/><rect x="16" y="52" width="30" height="14" rx="6" fill="#f7a8c9" stroke="#2a1848" stroke-width="3" transform="rotate(-8 31 59)"/><rect x="112" y="78" width="30" height="14" rx="6" fill="#8ec8f8" stroke="#2a1848" stroke-width="3" transform="rotate(-8 127 85)"/><circle cx="30" cy="38" r="13" fill="#6b2db5" stroke="#2a1848" stroke-width="3"/><line x1="30" y1="25" x2="30" y2="14" stroke="#2a1848" stroke-width="3"/><circle cx="30" cy="12" r="5" fill="#ffe566" stroke="#2a1848" stroke-width="2"/><circle cx="25" cy="38" r="2" fill="#fff"/><circle cx="35" cy="38" r="2" fill="#fff"/></svg></span>
-            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><b>Battle the bot</b><span>See who's got the heavier bars</span></span></span>
+            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="36" y="24" width="64" height="46" rx="3" fill="none" stroke="#c45cff" stroke-width="3"/><path d="M48 36 h40 M48 48 h40 M58 24 v46 M78 24 v46" stroke="#3ee0ff" stroke-width="1.6"/><path d="M100 58 h16" stroke="#ffe14a" stroke-width="3"/><ellipse cx="116" cy="70" rx="14" ry="6" fill="none" stroke="#ff4fd8" stroke-width="2.5"/><path d="M106 74 q10 26 20 0" fill="none" stroke="#ffe14a" stroke-width="1.5"/><path d="M68 70 v46" stroke="#c45cff" stroke-width="3"/></svg></span>
+            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>02</small><b>Battle the bot</b><span>Take your best shot</span></span></span>
           </a>
           <a class="park-stop park-stop-climb" href="/signup">
-            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><path d="M26 122 L26 24 Q26 12 40 12 H112 L130 26 V122 Z" fill="#e7d3b0" stroke="#2a1848" stroke-width="4"/><path d="M112 12 L130 26 V122 H112 Z" fill="#c9a36a" stroke="#2a1848" stroke-width="4"/><circle cx="50" cy="44" r="7" fill="#f7a8c9" stroke="#2a1848" stroke-width="3"/><circle cx="74" cy="62" r="7" fill="#8ec8f8" stroke="#2a1848" stroke-width="3"/><circle cx="52" cy="82" r="7" fill="#ffe566" stroke="#2a1848" stroke-width="3"/><circle cx="80" cy="100" r="7" fill="#8ee0a8" stroke="#2a1848" stroke-width="3"/><circle cx="64" cy="34" r="9" fill="#6b2db5" stroke="#2a1848" stroke-width="3"/><path d="M55 42 L42 56 M73 42 L88 54" fill="none" stroke="#2a1848" stroke-width="3" stroke-linecap="round"/><path d="M130 30 l16 -8 v14 z" fill="#f7a8c9" stroke="#2a1848" stroke-width="3"/></svg></span>
-            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><b>Release free</b><span>Climb your release</span></span></span>
+            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><path d="M24 110 Q24 36 80 36 H140 V110" fill="none" stroke="#c45cff" stroke-width="3"/><path d="M36 110 Q36 54 80 54 H128" fill="none" stroke="#3ee0ff" stroke-width="2"/><circle cx="112" cy="82" r="11" fill="none" stroke="#ffe14a" stroke-width="2.5"/><path d="M104 82 h16 M112 74 v16" stroke="#ffe14a" stroke-width="1.6"/></svg></span>
+            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>03</small><b>Release free</b><span>Drop in on your release</span></span></span>
           </a>
           <a class="park-stop park-stop-chest" href="/claim">
-            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><path d="M30 64 H130 V112 Q130 122 118 122 H42 Q30 122 30 112 Z" fill="#6b2db5" stroke="#2a1848" stroke-width="4"/><path d="M24 64 H136 Q142 42 116 36 H44 Q18 42 24 64 Z" fill="#ffe566" stroke="#2a1848" stroke-width="4"/><rect x="70" y="82" width="20" height="16" rx="3" fill="#ffe566" stroke="#2a1848" stroke-width="3"/><circle cx="80" cy="90" r="3" fill="#2a1848"/><rect x="48" y="46" width="24" height="16" rx="2" fill="#fff" stroke="#2a1848" stroke-width="2" transform="rotate(-14 60 54)"/><rect x="96" y="44" width="20" height="14" rx="2" fill="#8ec8f8" stroke="#2a1848" stroke-width="2" transform="rotate(10 106 51)"/></svg></span>
-            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><b>Keep your original files</b><span>Your proof, locked in</span></span></span>
+            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="30" y="22" width="100" height="96" rx="8" fill="none" stroke="#c45cff" stroke-width="3"/><circle cx="80" cy="70" r="26" fill="none" stroke="#ffe14a" stroke-width="3"/><circle cx="80" cy="70" r="5" fill="#ff4fd8"/><path d="M80 50 v8 M80 82 v8 M60 70 h8 M92 70 h8" stroke="#3ee0ff" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>04</small><b>Keep your original files</b><span>Your proof, locked in</span></span></span>
           </a>
           <a class="park-stop park-stop-swings" href="/publishing">
-            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><path d="M24 116 L52 28 H108 L136 116" fill="none" stroke="#6b2db5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 28 H108" stroke="#ffe566" stroke-width="6" stroke-linecap="round"/><path d="M66 28 V82" stroke="#2a1848" stroke-width="3"/><path d="M100 28 V90" stroke="#2a1848" stroke-width="3"/><rect x="50" y="80" width="32" height="12" rx="5" fill="#8ee0a8" stroke="#2a1848" stroke-width="3"/><rect x="84" y="88" width="32" height="12" rx="5" fill="#f7a8c9" stroke="#2a1848" stroke-width="3"/><path d="M92 70 h18 v12 h-14 z" fill="#fff" stroke="#2a1848" stroke-width="2"/></svg></span>
-            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><b>Free publishing</b><span>Swing by and register your songs</span></span></span>
+            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="16" y="40" width="128" height="68" rx="8" fill="none" stroke="#c45cff" stroke-width="3"/><rect x="26" y="50" width="108" height="48" rx="4" fill="none" stroke="#3ee0ff" stroke-width="2"/><circle cx="26" cy="50" r="4" fill="#ffe14a"/><circle cx="134" cy="50" r="4" fill="#ffe14a"/><circle cx="26" cy="98" r="4" fill="#ffe14a"/><circle cx="134" cy="98" r="4" fill="#ffe14a"/><circle cx="72" cy="74" r="6" fill="none" stroke="#ff4fd8" stroke-width="2"/><circle cx="90" cy="68" r="6" fill="none" stroke="#ffe14a" stroke-width="2"/><path d="M100 46 L136 22" stroke="#f6f1ff" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>05</small><b>Free publishing</b><span>Call your shot, own your songs</span></span></span>
           </a>
           <a class="park-stop park-stop-sand" href="/album-cover-maker">
-            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="12" y="82" width="84" height="34" rx="8" fill="#f6d27a" stroke="#2a1848" stroke-width="4"/><path d="M28 82 q22 -18 42 0" fill="none" stroke="#e7c48a" stroke-width="4"/><path d="M112 114 L122 40" stroke="#c9843a" stroke-width="5" stroke-linecap="round"/><path d="M138 114 L128 40" stroke="#c9843a" stroke-width="5" stroke-linecap="round"/><path d="M122 40 H128" stroke="#c9843a" stroke-width="5"/><rect x="104" y="28" width="42" height="34" rx="4" fill="#fff" stroke="#2a1848" stroke-width="3"/><circle cx="116" cy="42" r="5" fill="#f7a8c9"/><circle cx="130" cy="48" r="5" fill="#6b2db5"/><circle cx="120" cy="54" r="5" fill="#ffe566"/></svg></span>
-            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><b>Free cover art</b><span>Paint your cover</span></span></span>
+            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="16" y="28" width="96" height="88" rx="4" fill="none" stroke="#c45cff" stroke-width="3"/><path d="M32 78 C46 42 70 42 86 78" fill="none" stroke="#ff4fd8" stroke-width="3" stroke-linecap="round"/><path d="M36 70 h42" stroke="#ffe14a" stroke-width="2"/><rect x="114" y="62" width="22" height="34" rx="6" fill="none" stroke="#3ee0ff" stroke-width="2.5"/><path d="M125 62 v-12" stroke="#3ee0ff" stroke-width="2"/><circle cx="125" cy="46" r="4" fill="#ffe14a"/></svg></span>
+            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>06</small><b>Free cover art</b><span>Tag your cover</span></span></span>
           </a>
           <a class="park-stop park-stop-round" href="/research">
-            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><ellipse cx="80" cy="108" rx="58" ry="14" fill="#8ec8f8" stroke="#2a1848" stroke-width="4"/><path d="M28 52 H132 Q80 18 28 52 Z" fill="#f7a8c9" stroke="#2a1848" stroke-width="4"/><line x1="52" y1="52" x2="52" y2="102" stroke="#ffe566" stroke-width="5"/><line x1="80" y1="44" x2="80" y2="102" stroke="#ffe566" stroke-width="5"/><line x1="108" y1="52" x2="108" y2="102" stroke="#ffe566" stroke-width="5"/><circle cx="52" cy="80" r="9" fill="#8ee0a8" stroke="#2a1848" stroke-width="3"/><circle cx="108" cy="80" r="9" fill="#ffe566" stroke="#2a1848" stroke-width="3"/><circle cx="80" cy="28" r="6" fill="#6b2db5" stroke="#2a1848" stroke-width="3"/></svg></span>
-            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><b>Research portal</b><span>Go round and find your music everywhere</span></span></span>
+            <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="18" y="74" width="72" height="36" rx="3" fill="none" stroke="#c45cff" stroke-width="3"/><rect x="70" y="46" width="72" height="36" rx="3" fill="none" stroke="#3ee0ff" stroke-width="3"/><circle cx="48" cy="92" r="12" fill="none" stroke="#ffe14a" stroke-width="2"/><circle cx="48" cy="92" r="4" fill="#ff4fd8"/><circle cx="104" cy="64" r="12" fill="none" stroke="#ffe14a" stroke-width="2"/><circle cx="104" cy="64" r="4" fill="#c45cff"/></svg></span>
+            <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>07</small><b>Research portal</b><span>Dig the crates, find your music everywhere</span></span></span>
           </a>
         </nav>
         <div class="home-battle-row">
