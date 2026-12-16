@@ -9597,3 +9597,463 @@ body.home-portal .nav.nav-open .nav-group-toggle:hover {
 .nav.nav-open .nav-links[data-home-groups] .nav-group-toggle::after {
   color: #ffe14a !important;
 }
+
+/* Night hangout for auth and signed-in screens. Same palette as the public playground. */
+html:is(
+  :has(body.app),
+  :has(body.auth-full),
+  :has(.flow-top),
+  :has(.center-page)
+) {
+  color-scheme: dark;
+  background-color: #0c0614 !important;
+  background-image:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%) !important;
+  color: #f6f1ff !important;
+}
+
+body.app,
+body.auth-full,
+body:has(.flow-top),
+body:has(.center-page) {
+  --bg: #0c0614;
+  --card: #160a24;
+  --card-2: #1c1030;
+  --text: #f6f1ff;
+  --muted: #ddd4ea;
+  --muted-2: #e7dff3;
+  --line: rgba(196, 92, 255, 0.4);
+  --yellow: #ffe14a;
+  --gold: #ffe14a;
+  --stage-gold: #ffe14a;
+  color-scheme: dark;
+  background-color: #0c0614 !important;
+  background-image:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%) !important;
+  color: #f6f1ff !important;
+}
+
+body.app :is(
+  .app-main,
+  .page,
+  main,
+  .auth,
+  .auth-panel,
+  .auth-hero,
+  .page-hero
+),
+body.auth-full :is(.auth, .auth-panel, .auth-hero, main),
+body:has(.flow-top) :is(main, .page, .upload-page),
+body:has(.center-page) :is(main, .center-page) {
+  background: transparent;
+  color: #f6f1ff;
+}
+
+body.app :is(h1, h2, h3, h4, p, li, label, td, th, summary, .who),
+body.auth-full :is(h1, h2, h3, h4, p, li, label, td, th, summary),
+body:has(.flow-top) :is(h1, h2, h3, h4, p, li, label, td, th, summary, .who),
+body:has(.center-page) :is(h1, h2, h3, h4, p, li, label, td, th, summary) {
+  color: #f6f1ff;
+}
+
+body.app :is(h1, .page-head h1),
+body.auth-full :is(h1, .auth-card h1),
+body:has(.flow-top) h1,
+body:has(.center-page) h1 {
+  font-family: "Park Display", "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #f3e8ff;
+  text-shadow: 0 0 18px rgba(196, 92, 255, 0.55);
+}
+
+body.app :is(.kicker, .page-head .kicker, .eyebrow),
+body.auth-full .eyebrow,
+body:has(.center-page) .eyebrow,
+body:has(.flow-top) .kicker {
+  color: #ffe14a;
+}
+
+body.app :is(.lead, .hint, .muted, .sub, .center-lead, .page-head p, .dash-shortcut p, .next-up p, .pro-card p, .account-card .row, .empty p),
+body.auth-full :is(.lead, .hint, .sub, .switch),
+body:has(.flow-top) :is(.hint, .lead, .sub, .upload-opt-hint),
+body:has(.center-page) :is(.center-lead, .hint, .help-box p, .help-box small, .switch) {
+  color: #ddd4ea;
+}
+
+body.app :is(
+  .side,
+  .side-nav,
+  .topbar,
+  .flow-top
+),
+body:has(.flow-top) .flow-top,
+body.auth-full :is(.nav, header.nav),
+body:has(.center-page) :is(.nav, header.nav) {
+  background: rgba(12, 6, 20, 0.94);
+  color: #f6f1ff;
+  border-color: rgba(196, 92, 255, 0.45);
+}
+
+body.app .side {
+  background: #12081c;
+  border-right: 1px solid rgba(196, 92, 255, 0.45);
+}
+
+body.app .topbar,
+body:has(.flow-top) .flow-top,
+body.auth-full .nav,
+body:has(.center-page) .nav {
+  border-bottom: 1px solid rgba(196, 92, 255, 0.45);
+}
+
+body.app :is(.nav-links a, .nav-group-toggle, .public-header-login, .side-nav a, .menu-toggle, .menu-toggle-text, .footer-col a, .footer-col h4, .footer-brand p, .copy),
+body.auth-full :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text, .footer-col a, .footer-col h4, .footer-brand p, .copy, .switch a, .row-between a),
+body:has(.center-page) :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text, .footer-col a, .footer-col h4, .footer-brand p, .copy, .switch a),
+body:has(.flow-top) :is(.menu-toggle, .menu-toggle-text) {
+  color: #f6f1ff;
+}
+
+body.app .side-nav a:hover,
+body.app .side.side-fresh .side-nav a:hover,
+body.auth-full .nav-links a:hover,
+body:has(.center-page) .nav-links a:hover,
+body.app .footer-col a:hover,
+body.auth-full .footer-col a:hover,
+body:has(.center-page) .footer-col a:hover {
+  color: #ffe14a;
+  background: rgba(255, 225, 74, 0.1);
+}
+
+body.app .side-label,
+body.app .side.side-fresh .side-nav .side-label,
+body.app .side.side-fresh .side-nav [data-whats-new="label"] {
+  color: #e7c8ff;
+}
+
+body.app .side-nav a.on,
+body.app .side.side-fresh .side-nav a.on,
+body.auth-full .auth-toggle a.on,
+body:has(.flow-top) .upload-type-toggle a.on,
+body.app .tabs a.on {
+  background: #ffe14a;
+  color: #14081c;
+}
+
+body.app :is(.menu-toggle, .topbar .menu-toggle),
+body.auth-full .menu-toggle,
+body:has(.center-page) .menu-toggle,
+body:has(.flow-top) .menu-toggle {
+  background: transparent;
+  color: #f6f1ff;
+  border-color: rgba(196, 92, 255, 0.7);
+}
+
+body.app .menu-toggle-bars,
+body.auth-full .menu-toggle-bars,
+body:has(.center-page) .menu-toggle-bars,
+body:has(.flow-top) .menu-toggle-bars {
+  background:
+    linear-gradient(#f6f1ff, #f6f1ff) 0 0 / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 4.5px / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 9px / 100% 2px no-repeat;
+}
+
+body.auth-full .nav.nav-open .nav-drawer,
+body:has(.center-page) .nav.nav-open .nav-drawer,
+body.app.nav-open .side {
+  background: #12081c !important;
+  color: #f6f1ff !important;
+  border-color: rgba(196, 92, 255, 0.45);
+}
+
+body.app :is(
+  .modal,
+  dialog,
+  .sheet,
+  .next-up,
+  .account-card,
+  .release-board,
+  .dash-shortcut,
+  .pro-card,
+  .card,
+  .panel,
+  .stat,
+  .settings-card,
+  .dash-card,
+  .signed-card,
+  .empty,
+  .empty-card,
+  .draft-banner,
+  .problem-panel,
+  .owner-desk,
+  .admin-card,
+  .help-box,
+  .status-box,
+  table,
+  table.data,
+  .catalog-stats,
+  .releases-stats,
+  .auth-toggle,
+  .tabs
+),
+body.auth-full :is(.auth-card, .auth-toggle, .help-box),
+body:has(.center-page) :is(.stack, .help-box, .status-box),
+body:has(.flow-top) :is(
+  .flow-card,
+  .card,
+  .panel,
+  .upload-quiet-card,
+  .upload-credits-card,
+  .upload-lyrics-card,
+  .audio-bar,
+  .auth-toggle,
+  fieldset
+) {
+  background: rgba(18, 8, 28, 0.9);
+  color: #f6f1ff;
+  border-color: rgba(196, 92, 255, 0.4);
+}
+
+body.auth-full .auth-card,
+body:has(.center-page) .stack {
+  border: 1px solid rgba(196, 92, 255, 0.45);
+  border-radius: 18px;
+  padding: 22px 18px 26px;
+  box-shadow: 0 0 28px rgba(196, 92, 255, 0.14);
+}
+
+body.app .account-card .row,
+body.app .release-board,
+body.app table.data th,
+body.app table.data td,
+body:has(.flow-top) .flow-card {
+  border-color: rgba(246, 241, 255, 0.14);
+}
+
+body.app :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  textarea,
+  select
+),
+body.auth-full :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  textarea,
+  select
+),
+body:has(.flow-top) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  textarea,
+  select,
+  .field input,
+  .field select,
+  .field textarea
+),
+body:has(.center-page) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  textarea,
+  select
+),
+body.app :is(.field input, .field select, .field textarea, .artist-platform-row input, .artist-platform-row select),
+body.auth-full :is(.field input, .field select, .field textarea),
+body.app .field select.details-select,
+body:has(.flow-top) .field select.details-select {
+  background-color: #120818;
+  color: #f6f1ff;
+  border: 1px solid #cbb6e4;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+body.app .field select.details-select,
+body:has(.flow-top) .field select.details-select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23f6f1ff' d='M1 1.2 6 6.2 11 1.2'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+body.app input::placeholder,
+body.app textarea::placeholder,
+body.auth-full input::placeholder,
+body.auth-full textarea::placeholder,
+body:has(.flow-top) input::placeholder,
+body:has(.flow-top) textarea::placeholder,
+body:has(.center-page) input::placeholder,
+body:has(.center-page) textarea::placeholder {
+  color: #d9ccee;
+  opacity: 1;
+}
+
+body.app :is(input, textarea, select):focus,
+body.auth-full :is(input, textarea, select):focus,
+body:has(.flow-top) :is(input, textarea, select):focus,
+body:has(.center-page) :is(input, textarea, select):focus {
+  border-color: #ffe14a;
+  outline: 2px solid #ffe14a;
+  outline-offset: 1px;
+}
+
+body.app input:-webkit-autofill,
+body.auth-full input:-webkit-autofill,
+body:has(.flow-top) input:-webkit-autofill,
+body:has(.center-page) input:-webkit-autofill {
+  -webkit-text-fill-color: #f6f1ff;
+  caret-color: #f6f1ff;
+  box-shadow: 0 0 0 1000px #120818 inset;
+  transition: background-color 9999s ease-out;
+}
+
+body.app option,
+body.auth-full option,
+body:has(.flow-top) option,
+body:has(.center-page) option {
+  background: #120818;
+  color: #f6f1ff;
+}
+
+body.app :is(a.btn-purple, button.btn-purple, a.btn-gold, button.btn-gold, a.btn-yellow, button.btn-yellow),
+body.auth-full :is(a.btn-purple, button.btn-purple, a.btn-gold, button.btn-gold, .nav-actions .btn),
+body:has(.center-page) :is(a.btn-purple, button.btn-purple, a.btn-gold, button.btn-gold),
+body:has(.flow-top) :is(a.btn-purple, button.btn-purple, a.btn-gold, button.btn-gold, .upload-page .btn-purple) {
+  background: #ffe14a;
+  color: #14081c;
+  border: 2px solid #ffe14a;
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(255, 225, 74, 0.35);
+}
+
+body.app :is(a.btn-purple, button.btn-purple, a.btn-gold, button.btn-gold):hover,
+body.auth-full :is(a.btn-purple, button.btn-purple, .nav-actions .btn):hover,
+body:has(.center-page) :is(a.btn-purple, button.btn-purple):hover,
+body:has(.flow-top) :is(a.btn-purple, button.btn-purple, .upload-page .btn-purple):hover {
+  background: #fff1a8;
+  color: #14081c;
+}
+
+body.app :is(a.btn-ghost, button.btn-ghost),
+body.auth-full :is(a.btn-ghost, button.btn-ghost),
+body:has(.center-page) :is(a.btn-ghost, button.btn-ghost),
+body:has(.flow-top) :is(a.btn-ghost, button.btn-ghost) {
+  background: transparent;
+  color: #f6f1ff;
+  border: 1.5px solid rgba(196, 92, 255, 0.75);
+  box-shadow: none;
+}
+
+body.app footer,
+body.auth-full footer,
+body:has(.center-page) footer,
+body:has(.flow-top) footer {
+  background: #100816;
+  color: #f6f1ff;
+  border-top: 1px solid rgba(196, 92, 255, 0.4);
+}
+
+body:has(.flow-top) .upload-type-toggle,
+body.app .tabs {
+  background: #120818;
+  color: #f6f1ff;
+  border: 1px solid rgba(196, 92, 255, 0.55);
+}
+
+body:has(.flow-top) .upload-type-toggle a,
+body.app .tabs a {
+  color: #f6f1ff;
+  background: transparent;
+}
+
+body:has(.flow-top) .stage-chip,
+body:has(.flow-top) .upload-page .stage-chip.chip-audio,
+body:has(.flow-top) .upload-page .stage-chip.chip-cover {
+  background: #120818;
+  color: #ffe14a;
+  border-color: #ffe14a;
+}
+
+body:has(.flow-top) .stage-step,
+body:has(.flow-top) .st,
+body:has(.flow-top) .st b {
+  color: #ddd4ea;
+  background: transparent;
+}
+
+body:has(.flow-top) .st.on b,
+body:has(.flow-top) .stage-step.is-on {
+  color: #7ef0ff;
+}
+
+body:has(.flow-top) .release-sleeve:not(.is-filled) .art.release-sleeve-face,
+body:has(.flow-top) .upload-page .art.release-sleeve-face {
+  background:
+    linear-gradient(165deg, rgba(196, 92, 255, 0.42), #120818 62%),
+    #0c0614;
+  border-color: #c45cff;
+  color: #f6f1ff;
+  box-shadow: 0 0 0 1px rgba(196, 92, 255, 0.45), 0 0 28px rgba(196, 92, 255, 0.28);
+}
+
+body:has(.flow-top) .release-sleeve.is-empty .release-sleeve-disc,
+body:has(.flow-top) .upload-page .release-sleeve-disc {
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(62, 224, 255, 0.45), 0 0 16px rgba(196, 92, 255, 0.45);
+}
+
+body:has(.flow-top) .credit-tag {
+  background: rgba(255, 225, 74, 0.16);
+  color: #ffe14a;
+  border: 1px solid rgba(255, 225, 74, 0.7);
+}
+
+body:has(.flow-top) .resume-draft,
+body:has(.flow-top) .resume-draft span {
+  color: #f6f1ff;
+}
+
+body:has(.flow-top) .resume-draft button {
+  color: #f6f1ff;
+  background: #120818;
+  border-color: #cbb6e4;
+}
+
+body.app .learn,
+body.app .account-card a.learn,
+body.auth-full .switch a,
+body:has(.center-page) .switch a {
+  color: #ffe14a;
+}
+
+body.app input[type="checkbox"],
+body.auth-full input[type="checkbox"],
+body:has(.flow-top) input[type="checkbox"],
+body:has(.center-page) input[type="checkbox"] {
+  accent-color: #ffe14a;
+}
+
+@media (max-width: 420px) {
+  body.auth-full .auth-panel,
+  body:has(.center-page) .center-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  body.auth-full .auth-card,
+  body:has(.center-page) .stack,
+  body:has(.flow-top) .upload-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  body:has(.flow-top) .release-stage-hero {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body:has(.flow-top) .upload-hero,
+  body.app .page-head h1,
+  body.auth-full h1,
+  body:has(.center-page) h1 {
+    overflow-wrap: anywhere;
+  }
+}
