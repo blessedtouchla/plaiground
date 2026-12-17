@@ -309,4 +309,18 @@ body.cover-art-page .sh-input {
   body.cover-art-page .nav-actions {
     display: none !important;
   }
+
+  /* The closed bar hides the link list. The open phone drawer must show it. */
+  body.neon-page .nav.nav-open .nav-links,
+  body.charts-page .nav.nav-open .nav-links,
+  body.acts-page .nav.nav-open .nav-links,
+  body.song-lab-notebook .nav.nav-open .nav-links,
+  body.cover-art-page .nav.nav-open .nav-links,
+  body.neon-page .nav.nav-open .nav-actions,
+  body.charts-page .nav.nav-open .nav-actions,
+  body.acts-page .nav.nav-open .nav-actions,
+  body.song-lab-notebook .nav.nav-open .nav-actions,
+  body.cover-art-page .nav.nav-open .nav-actions {
+    display: flex !important;
+  }
 }
