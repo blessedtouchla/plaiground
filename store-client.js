@@ -3632,7 +3632,8 @@
     if (row.upload && row.upload.album_allowed === true) return true;
     if (row.upload && row.upload.album_allowed === false) return false;
     var plan = String((row.upload && row.upload.plan) || row.plan || '').toLowerCase();
-    return plan === 'creator' || plan === 'pro';
+    if (plan === 'hold') return false;
+    return true;
   }
 
   function accountPlanOf(me) {
@@ -3642,9 +3643,8 @@
 
   function albumTrackCap(me) {
     var plan = accountPlanOf(me);
-    if (plan === 'pro') return Infinity;
     if (plan === 'creator') return 8;
-    return 0;
+    return Infinity;
   }
 
   function billingIntervalOf(me) {

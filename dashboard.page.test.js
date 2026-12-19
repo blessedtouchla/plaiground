@@ -278,7 +278,7 @@ function run() {
     artist: 'Fuvtu',
     plan: 'basic',
     tonegrid_release_ids: ['aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'],
-    upload: { allowed: false },
+    upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
   });
   assert.strictEqual(nodes['[data-first-song]'].hidden, true, 'first-song empty strip hides after Basic submit');
   assert.strictEqual(nodes['[data-has-release]'].hidden, false);
@@ -816,7 +816,8 @@ function run() {
   assert.ok(dash.includes('href="publishing-register.html"'), 'paid Publishing shortcut opens the registration page');
   assert.ok(!dash.includes('upload.html?type=album'), 'dashboard must not start an album');
   assert.ok(read('releases.html').includes('upload.html?type=album'), 'releases can start an album');
-  assert.ok(/data-album-upload[^>]*data-for-plans="creator pro"|data-for-plans="creator pro"[^>]*data-album-upload/.test(read('releases.html')), 'album on Releases is Creator and Pro only');
+  assert.ok(/data-album-upload/.test(read('releases.html')), 'album on Releases is available to signed-in free accounts');
+  assert.ok(!/data-album-upload[^>]*data-for-plans="creator pro"|data-for-plans="creator pro"[^>]*data-album-upload/.test(read('releases.html')), 'album on Releases is not gated to Creator and Pro');
 
   console.log('dashboard.page.test.js ok');
 }

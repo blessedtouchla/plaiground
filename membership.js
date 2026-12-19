@@ -353,25 +353,10 @@
     return signedInHome(account);
   }
 
-  function allowsFreeAccount() {
-    var path = String((global.location && global.location.pathname) || '');
-    var file = path.split('/').pop() || '';
-    if (path === '/dashboard' || file === 'dashboard' || file === 'dashboard.html') return true;
-    if (path === '/artists' || file === 'artists' || file === 'artists.html') return true;
-    if (path === '/my-roadmap' || file === 'my-roadmap' || file === 'my-roadmap.html') return true;
-    if (path === '/my-lyrics' || file === 'my-lyrics' || file === 'my-lyrics.html') return true;
-    return false;
-  }
-
   function requireMembership() {
     if (!accountSettled) return true;
     if (isConfirmedLoggedOut()) {
       global.location.replace(loginHref());
-      return false;
-    }
-    if (serverStatus === 200 && !hasPlan()) {
-      if (serverAccount && allowsFreeAccount()) return true;
-      global.location.replace(PRICING);
       return false;
     }
     return true;
@@ -390,14 +375,24 @@
     return file === 'publishing.html';
   }
 
+  function canOpenPublishing() {
+    if (isOnHold()) return false;
+    return hasPaidAccess() || isSignedIn() || serverStatus === 200 || hasLiveSession();
+  }
+
   function publishingHref() {
-    if (hasPaidAccess()) return PUBLISHING;
     if (isOnHold()) return HOLD_PRICING;
+    if (canOpenPublishing()) return PUBLISHING;
     return PRICING;
   }
 
   function requirePublishingAccess() {
-    if (hasPaidAccess()) {
+    if (isOnHold()) {
+      if (!accountSettled) return true;
+      global.location.replace(HOLD_PRICING);
+      return false;
+    }
+    if (canOpenPublishing()) {
       if (isPublishingExplainer()) {
         global.location.replace(PUBLISHING);
         return false;
@@ -409,15 +404,12 @@
       global.location.replace(loginHref());
       return false;
     }
-    if (serverStatus === 200) {
-      global.location.replace(isOnHold() ? HOLD_PRICING : PRICING);
-      return false;
-    }
     return true;
   }
 
   function destinationForPublishing() {
-    if (hasPaidAccess()) return PUBLISHING;
+    if (isOnHold() && (hasLiveSession() || serverStatus === 200 || isSignedIn())) return HOLD_PRICING;
+    if (canOpenPublishing()) return PUBLISHING;
     if (!accountSettled || !isConfirmedLoggedOut()) {
       if (hasLiveSession() || serverStatus === 200) return publishingHref();
       return PUBLISHING;
