@@ -816,7 +816,8 @@ function run() {
   assert.ok(dash.includes('href="publishing-register.html"'), 'paid Publishing shortcut opens the registration page');
   assert.ok(!dash.includes('upload.html?type=album'), 'dashboard must not start an album');
   assert.ok(read('releases.html').includes('upload.html?type=album'), 'releases can start an album');
-  assert.ok(/data-album-upload[^>]*data-for-plans="creator pro"|data-for-plans="creator pro"[^>]*data-album-upload/.test(read('releases.html')), 'album on Releases is Creator and Pro only');
+  assert.ok(/data-album-upload/.test(read('releases.html')), 'album on Releases is available to signed-in free accounts');
+  assert.ok(!/data-album-upload[^>]*data-for-plans="creator pro"|data-for-plans="creator pro"[^>]*data-album-upload/.test(read('releases.html')), 'album on Releases is not gated to Creator and Pro');
 
   console.log('dashboard.page.test.js ok');
 }

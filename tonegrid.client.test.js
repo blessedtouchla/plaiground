@@ -1848,20 +1848,20 @@ async function run() {
     account: {
       plan: 'basic',
       artist: 'Ada Night',
-      upload: { allowed: true, album_allowed: false, plan: 'basic' },
+      upload: { allowed: true, album_allowed: true, plan: 'basic' },
     },
-    responses: [],
+    responses: albumResponses.slice(),
   }));
   await flush();
-  assert.strictEqual(basicAlbum.limit.hidden, false);
-  assert.strictEqual(basicAlbum.upgrade.hidden, false);
-  assert.ok(/multi-track album is not available/.test(basicAlbum.status.textContent));
+  assert.ok(!/multi-track album is not available/.test(basicAlbum.status.textContent || ''));
   assert.ok(String(basicAlbum.location.href).indexOf('login.html') === -1);
   basicAlbum.continueBtn.listeners.click({ preventDefault() {} });
   await flush();
-  assert.ok(!basicAlbum.calls.some(function (call) { return String(call.url).indexOf('/api/tonegrid/') === 0; }));
-  assert.ok(String(basicAlbum.location.href).indexOf('login.html') === -1);
-  assert.ok(String(basicAlbum.location.href).indexOf('attest.html') === -1);
+  assert.strictEqual(storeCreateHops(basicAlbum).length, 0, 'free/basic album Continue must not mint');
+  assert.strictEqual(draftOf(basicAlbum.localStorage).type, 'album');
+  assert.ok(Array.isArray(draftOf(basicAlbum.localStorage).tracks));
+  assert.strictEqual(draftOf(basicAlbum.localStorage).tracks.length, 2);
+  assert.strictEqual(basicAlbum.location.href, 'attest.html');
 
   const albumAfterSingle = load(filledUpload({
     type: 'album',
@@ -2060,23 +2060,27 @@ async function run() {
     assert.strictEqual(page.liveRows.length, 13);
   }
 
-  async function basicAlbumStaysLocked() {
+  async function basicAlbumCanStart() {
     const page = load({
       type: 'album',
       page: 'upload.html?type=album',
       account: {
-        plan: 'basic',
-        upload: { allowed: true, album_allowed: false, plan: 'basic' },
+        plan: null,
+        upload: { allowed: true, album_allowed: true, plan: 'basic' },
       },
     });
     await flush();
-    assert.strictEqual(page.albumCount.hidden, true, 'Basic must not see a count step that starts an album');
+    assert.strictEqual(page.albumCount.hidden, false, 'free accounts see the album song-count step');
     assert.strictEqual(page.albumTracksPanel.hidden, true);
     page.albumCountInput.value = '2';
     page.albumCountGo.listeners.click({ preventDefault() {} });
     await flush();
-    assert.strictEqual(page.liveRows.length, 0);
-    assert.ok(/multi-track album is not available/.test(page.status.textContent));
+    assert.strictEqual(page.liveRows.length, 2, 'free accounts can start a multi-track album');
+    assert.ok(!/multi-track album is not available/.test(page.status.textContent || ''));
+    page.albumCountInput.value = '12';
+    page.albumCountGo.listeners.click({ preventDefault() {} });
+    await flush();
+    assert.strictEqual(page.liveRows.length, 12, 'free accounts are not capped at a paid-tier track count');
   }
 
   async function draftTrackIdNoFileStillSubmits() {
@@ -2686,7 +2690,7 @@ async function run() {
             used: plan === 'basic' ? 1 : 1,
             limit: plan === 'basic' ? 1 : 8,
             plan: plan,
-            album_allowed: plan !== 'basic',
+            album_allowed: true,
           },
         },
         responses: [
@@ -4661,7 +4665,7 @@ async function run() {
   await albumCountBeforeAudio();
   await creatorNineTracksPingsPro();
   await proAlbumCountUnlimited();
-  await basicAlbumStaysLocked();
+  await basicAlbumCanStart();
 
   const catalog55 = [];
   for (let i = 0; i < 55; i += 1) catalog55.push('store-' + i);
@@ -5634,7 +5638,7 @@ async function run() {
         plan: 'basic',
         artist: 'mexeu mexeu',
         profile: { artists: [{ id: 'art-basic', name: 'mexeu mexeu', source: 'created' }] },
-        upload: { allowed: true, album_allowed: false, plan: 'basic' },
+        upload: { allowed: true, album_allowed: true, plan: 'basic' },
       },
     }));
     await flush();
@@ -5787,7 +5791,7 @@ async function run() {
         plan: 'basic',
         artist: 'mexeu mexeu',
         profile: { artists: [{ id: 'art-1', name: 'mexeu mexeu', source: 'created' }] },
-        upload: { allowed: true, album_allowed: false, plan: 'basic' },
+        upload: { allowed: true, album_allowed: true, plan: 'basic' },
       },
     }));
     await flush();

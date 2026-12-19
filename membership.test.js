@@ -639,40 +639,51 @@ function run() {
       assert.ok(ambiguous503.location.href.indexOf('login.html') === -1);
       assert.strictEqual(ambiguous503.api.destinationForSignedInUpload('upload.html'), 'upload.html');
 
-      const noPlan = load({
-        require: true,
-        pathname: '/upload.html',
-        href: 'upload.html',
-        account: { email: 'free@example.com', plan: null, status: 'active' },
-      });
-      return noPlan.api.whenReady().then(function () {
-        assert.ok(noPlan.location.href.indexOf('index.html?needplan=1#pricing') !== -1, 'signed-in /api/me 200 without a plan still goes to pricing');
-
-        const freeDashboard = load({
+      const freeAccount = { email: 'free@example.com', plan: null, status: 'active' };
+      const freePages = [
+        { pathname: '/upload.html', href: 'upload.html' },
+        { pathname: '/releases.html', href: 'releases.html' },
+        { pathname: '/settings.html', href: 'settings.html' },
+        { pathname: '/attest.html', href: 'attest.html' },
+        { pathname: '/review.html', href: 'review.html' },
+        { pathname: '/library.html', href: 'library.html' },
+        { pathname: '/submitted.html', href: 'submitted.html' },
+        { pathname: '/splits.html', href: 'splits.html' },
+        { pathname: '/song.html', href: 'song.html' },
+        { pathname: '/analytics.html', href: 'analytics.html' },
+        { pathname: '/earnings.html', href: 'earnings.html' },
+        { pathname: '/payouts.html', href: 'payouts.html' },
+        { pathname: '/boosts.html', href: 'boosts.html' },
+        { pathname: '/publishing.html', href: 'publishing.html' },
+        { pathname: '/publishing-register.html', href: 'publishing-register.html' },
+        { pathname: '/dashboard', href: 'dashboard.html' },
+        { pathname: '/artists', href: 'artists.html' },
+        { pathname: '/my-roadmap', href: 'my-roadmap.html?saved=1', search: '?saved=1' },
+        { pathname: '/my-lyrics', href: 'my-lyrics.html' },
+      ];
+      function assertFreeAccountStays(page, account) {
+        const loaded = load({
           require: true,
-          pathname: '/dashboard',
-          href: 'dashboard.html',
-          account: { email: 'free@example.com', plan: null, status: 'active' },
+          pathname: page.pathname,
+          href: page.href,
+          search: page.search || '',
+          account: account,
         });
-        return freeDashboard.api.whenReady().then(function () {
-          assert.strictEqual(freeDashboard.location.href, 'dashboard.html', 'plan null stays on the dashboard');
-          const freeArtists = load({
-            require: true,
-            pathname: '/artists',
-            href: 'artists.html',
-            account: { email: 'free@example.com', plan: null, status: 'active' },
-          });
-          return freeArtists.api.whenReady().then(function () {
-            assert.strictEqual(freeArtists.location.href, 'artists.html', 'plan null stays on artist profiles');
-            const freeRoadmap = load({
-              require: true,
-              pathname: '/my-roadmap',
-              href: 'my-roadmap.html?saved=1',
-              search: '?saved=1',
-              account: { email: 'free@example.com', plan: null, status: 'active' },
-            });
-            return freeRoadmap.api.whenReady().then(function () {
-              assert.strictEqual(freeRoadmap.location.href, 'my-roadmap.html?saved=1', 'plan null stays on my roadmap');
+        return loaded.api.whenReady().then(function () {
+          assert.strictEqual(loaded.api.requireMembership(), true, page.href + ' signed-in free account stays');
+          assert.strictEqual(loaded.location.href, page.href, 'plan ' + String(account.plan) + ' stays on ' + page.href);
+          assert.ok(loaded.location.href.indexOf('needplan=1') === -1, page.href + ' must not dump a free account to pricing');
+          assert.ok(loaded.location.href.indexOf('login.html') === -1, page.href + ' signed-in free account must not dump to login');
+        });
+      }
+      return freePages.reduce(function (prev, page) {
+        return prev.then(function () { return assertFreeAccountStays(page, freeAccount); });
+      }, Promise.resolve()).then(function () {
+        return assertFreeAccountStays(
+          { pathname: '/upload.html', href: 'upload.html?type=album', search: '?type=album' },
+          { email: 'free@example.com', plan: 'free', status: 'active' }
+        );
+      }).then(function () {
               const signedInCtas = [
                 makeAnchor('Create free account', 'signup.html?plan=basic'),
                 makeAnchor('Join free', 'signup.html'),
@@ -694,9 +705,6 @@ function run() {
                 assert.strictEqual(signedInCtas[2].getAttribute('href'), 'index.html#pricing');
                 return continueMembershipSyncTests();
               });
-            });
-          });
-        });
       });
     });
   });
@@ -897,8 +905,9 @@ function continueMembershipSyncTests() {
           });
           return basicPublishing.api.whenReady().then(function () {
             assert.strictEqual(basicPublishing.api.hasPaidAccess(), false);
-            assert.strictEqual(basicPublishing.api.requirePublishingAccess(), false);
-            assert.ok(basicPublishing.location.href.indexOf('index.html?needplan=1#pricing') !== -1);
+            assert.strictEqual(basicPublishing.api.requirePublishingAccess(), true);
+            assert.strictEqual(basicPublishing.location.href, 'publishing-register.html', 'signed-in free/basic accounts can open publishing');
+            assert.ok(basicPublishing.location.href.indexOf('needplan=1') === -1);
             assert.ok(basicPublishing.location.href.indexOf('pro.html') === -1);
 
             function clickEvent(sel, href) {
@@ -936,6 +945,24 @@ function continueMembershipSyncTests() {
               return Promise.resolve().then(function () {
                 assert.strictEqual(publishingClick.location.href, 'publishing-register.html');
                 assert.ok(publishingClick.location.href.indexOf('login.html') === -1);
+
+                const freePublishingClick = load({
+                  pathname: '/dashboard.html',
+                  href: 'dashboard.html',
+                  account: {
+                    email: 'free@example.com',
+                    artist: 'Free Artist',
+                    plan: null,
+                    status: 'active',
+                  },
+                });
+                const freePublishingEvent = clickEvent('[data-publishing-register]', 'publishing-register.html');
+                fireClicks(freePublishingClick, freePublishingEvent);
+                return freePublishingClick.api.whenReady().then(function () {
+                  return Promise.resolve().then(function () {
+                    assert.strictEqual(freePublishingClick.location.href, 'publishing-register.html', 'signed-in free account Publishing click opens register');
+                    assert.ok(freePublishingClick.location.href.indexOf('needplan=1') === -1);
+                    assert.ok(freePublishingClick.location.href.indexOf('login.html') === -1);
 
                 const uploadClick = load({
                   pathname: '/how.html',
@@ -976,6 +1003,8 @@ function continueMembershipSyncTests() {
                       assert.strictEqual(staffPro.location.href, 'publishing-register.html');
                       return runLoginWall();
                     });
+                  });
+                });
                   });
                 });
               });
