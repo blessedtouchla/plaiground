@@ -278,7 +278,7 @@ function run() {
     artist: 'Fuvtu',
     plan: 'basic',
     tonegrid_release_ids: ['aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'],
-    upload: { allowed: false },
+    upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
   });
   assert.strictEqual(nodes['[data-first-song]'].hidden, true, 'first-song empty strip hides after Basic submit');
   assert.strictEqual(nodes['[data-has-release]'].hidden, false);

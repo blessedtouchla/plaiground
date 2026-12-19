@@ -1073,7 +1073,7 @@ async function run() {
       artist: 'Products',
       tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
       tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
-      upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+      upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
     },
     responses: [
       { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [] } },
@@ -1100,20 +1100,17 @@ async function run() {
       artist: 'Products',
       tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
       tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
-      upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+      upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
     },
     responses: [],
   }));
   await flush();
-  assert.strictEqual(leftoverEmptyDraft.limit.hidden, false, 'Basic at lifetime limit sees PLAN_LIMIT on upload load');
-  assert.strictEqual(leftoverEmptyDraft.status.textContent, 'This account has reached the releases currently allowed.');
+  assert.strictEqual(leftoverEmptyDraft.limit.hidden, true, 'free/basic with one release can start another');
+  assert.ok(!/releases currently allowed/.test(leftoverEmptyDraft.status.textContent || ''));
   leftoverEmptyDraft.continueBtn.listeners.click({ preventDefault() {} });
   await flush();
-  const leftoverTonegrid = leftoverEmptyDraft.calls.filter(function (call) { return String(call.url).indexOf('/api/tonegrid/') === 0; });
-  assert.ok(!leftoverTonegrid.some(function (call) { return String(call.url).indexOf('/api/tonegrid/') === 0; }), 'second first upload must not hit ToneGrid');
-  assert.strictEqual(leftoverEmptyDraft.limit.hidden, false);
-  assert.strictEqual(leftoverEmptyDraft.upgrade.hidden, false);
-  assert.ok(leftoverEmptyDraft.location.href.indexOf('attest.html') === -1);
+  assert.strictEqual(storeCreateHops(leftoverEmptyDraft).length, 0, 'second free/basic Continue must not mint');
+  assert.strictEqual(leftoverEmptyDraft.location.href, 'attest.html');
 
   const retrySameIds = load(filledUpload({
     draft: {
@@ -1128,7 +1125,7 @@ async function run() {
       tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
       tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
       tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-      upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+      upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
     },
     responses: [
       { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -2649,7 +2646,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [] } },
@@ -2686,9 +2683,9 @@ async function run() {
           tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
           tonegrid_track_ids: catalogTracks,
           upload: {
-            allowed: plan !== 'basic',
-            used: plan === 'basic' ? 1 : 1,
-            limit: plan === 'basic' ? 1 : 8,
+            allowed: true,
+            used: 1,
+            limit: plan === 'basic' ? null : 8,
             plan: plan,
             album_allowed: true,
           },
@@ -2779,7 +2776,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: [living],
         tonegrid_track_ids: [track],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: false, status: 404, data: { error: 'Release not found.' } },
@@ -2826,7 +2823,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', title: 'Night Drive', tracks: [storeAudioTrack()] } },
@@ -3463,7 +3460,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', title: 'Night Drive', tracks: [] } },
@@ -3546,7 +3543,7 @@ async function run() {
           tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
           tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
           tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-          upload: { allowed: plan !== 'basic', used: plan === 'basic' ? 1 : 0, limit: plan === 'basic' ? 1 : 8, plan: plan },
+          upload: { allowed: true, used: plan === 'basic' ? 1 : 0, limit: plan === 'basic' ? null : 8, plan: plan },
         },
         responses: [
           { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', title: 'Night Drive', tracks: [] } },
@@ -3620,7 +3617,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', title: 'Night Drive', tracks: [] } },
@@ -3685,7 +3682,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', title: 'Night Drive', tracks: [] } },
@@ -3816,7 +3813,7 @@ async function run() {
       account: {
         plan: 'basic',
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-        upload: { allowed: true, used: 0, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 0, limit: null, plan: 'basic' },
       },
       responses: uploadResponses.slice(),
     }));
@@ -3879,7 +3876,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', title: 'Night Drive', tracks: [] } },
@@ -3939,7 +3936,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -3999,7 +3996,7 @@ async function run() {
       account: {
         plan: 'basic',
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-        upload: { allowed: true, used: 0, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 0, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 201, data: { uuid: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' } },
@@ -4043,7 +4040,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -4097,7 +4094,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -4179,7 +4176,7 @@ async function run() {
         account: {
           plan: plan,
           tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-          upload: { allowed: true, used: 0, limit: plan === 'basic' ? 1 : 8, plan: plan },
+          upload: { allowed: true, used: 0, limit: plan === 'basic' ? null : 8, plan: plan },
         },
         responses: uploadResponses.slice(),
       }));
@@ -4223,7 +4220,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -4268,7 +4265,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -4487,7 +4484,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -4525,7 +4522,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -4557,7 +4554,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [],
     }));
@@ -4585,7 +4582,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'],
         tonegrid_track_ids: ['cccccccc-cccc-4ccc-8ccc-cccccccccccc'],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -5688,7 +5685,7 @@ async function run() {
         plan: 'basic',
         artist: 'Ada Night',
         tonegrid_release_ids: [catalogId],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
     });
     assert.strictEqual(mid.title.value, 'Mexeu', 'mid-upload leftover draft still preloads until Cancel');
@@ -5719,7 +5716,7 @@ async function run() {
         plan: 'basic',
         artist: 'Ada Night',
         tonegrid_release_ids: [catalogId],
-        upload: { allowed: true, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
     });
     const nextDraft = draftOf(next.localStorage);
@@ -5827,7 +5824,7 @@ async function run() {
       account: {
         plan: 'basic',
         artist: 'Ada Night',
-        upload: { allowed: true, used: 0, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 0, limit: null, plan: 'basic' },
       },
     }));
     continued.continueBtn.listeners.click({ preventDefault() {} });
@@ -5855,7 +5852,7 @@ async function run() {
       account: {
         plan: 'basic',
         artist: 'Ada Night',
-        upload: { allowed: true, used: 0, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 0, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -5936,7 +5933,7 @@ async function run() {
       account: {
         plan: 'basic',
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-        upload: { allowed: true, used: 0, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 0, limit: null, plan: 'basic' },
       },
     }));
     continued.continueBtn.listeners.click({ preventDefault() {} });
@@ -5964,7 +5961,7 @@ async function run() {
       account: {
         plan: 'basic',
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-        upload: { allowed: true, used: 0, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 0, limit: null, plan: 'basic' },
       },
       responses: [
         { ok: true, status: 200, data: { uuid: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', tracks: [{ uuid: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }] } },
@@ -8501,7 +8498,7 @@ async function run() {
         tonegrid_artist_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
         tonegrid_release_ids: [releaseId],
         tonegrid_track_ids: [trackId],
-        upload: { allowed: false, used: 1, limit: 1, plan: 'basic' },
+        upload: { allowed: true, used: 1, limit: null, plan: 'basic' },
       },
       responses: [
         {
