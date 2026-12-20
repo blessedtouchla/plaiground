@@ -445,6 +445,9 @@
   function sanitizePartnerCopy(text, status) {
     var next = humanErrorText(text, '');
     if (isInactiveDspError(next)) return inactiveStoreCopy();
+    if (/YouTube is not available for releases with AI-generated content/i.test(next)) {
+      return 'YouTube is not available for AI releases. It stays off for this submit.';
+    }
     if (isPlatformPayloadError(next, status)) return platformPayloadCopy();
     if (isSizeCapError(next)) return AUDIO_SIZE_COPY;
     if (isIdempotencyReuseError(next)) return STEP_FAIL_COPY;
@@ -731,6 +734,51 @@
         body: JSON.stringify(body),
       }).then(parseJson);
     }, waitMsForUrl(url));
+  }
+
+  function putJson(url, body) {
+    return withCatalogTimeout(function () {
+      return fetch(url, {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {}),
+      }).then(parseJson);
+    }, waitMsForUrl(url));
+  }
+
+  function draftUsesAi(draft) {
+    if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.draftUsesAi) {
+      return PlaigroundStorePick.draftUsesAi(draft);
+    }
+    var how = String((draft && draft.made_how) || '').trim().toLowerCase();
+    return how === 'ai_assisted' || how === 'fully_ai' || how === 'full_ai' || (draft && draft.ai_used === true);
+  }
+
+  function storesForSubmit(draft) {
+    draft = draft || readDraft();
+    var slugs = Array.isArray(draft.dsps) ? draft.dsps.slice() : [];
+    if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.storesForAiSubmit) {
+      return PlaigroundStorePick.storesForAiSubmit(slugs, draft);
+    }
+    if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.selectableSlugs) {
+      slugs = PlaigroundStorePick.selectableSlugs(slugs);
+    }
+    if (!draftUsesAi(draft)) return slugs;
+    return slugs.filter(function (slug) {
+      return !/^youtube([-_]|$)/i.test(String(slug || ''));
+    });
+  }
+
+  function replaceReleaseStores(draft) {
+    draft = draft || readDraft();
+    var id = String((draft && draft.release_id) || '').trim();
+    if (!id) return Promise.resolve({ ok: true, skipped: true });
+    var slugs = storesForSubmit(draft);
+    if (!slugs.length) {
+      return Promise.resolve({ ok: false, status: 400, data: { error: 'Pick at least one store before you submit.' } });
+    }
+    return putJson('/api/tonegrid/releases/' + encodeURIComponent(id) + '/dsps', { dsps: slugs });
   }
 
   function getJson(url) {
@@ -3484,9 +3532,9 @@
     };
     Object.assign(submitBody, selectedArtistSubmitFields(draft));
     if (Array.isArray(draft.dsps) && draft.dsps.length) {
-      submitBody.dsps = typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.selectableSlugs
-        ? PlaigroundStorePick.selectableSlugs(draft.dsps)
-        : draft.dsps;
+      submitBody.dsps = storesForSubmit(draft);
+    } else if (draftUsesAi(draft)) {
+      submitBody.dsps = storesForSubmit(draft);
     }
     var legal = hopLegalFields(draft);
     if (legal.legal_first) submitBody.legal_first = legal.legal_first;
@@ -3546,7 +3594,12 @@
       Object.assign(submitBody, selectedArtistSubmitFields(next));
       if (next.credits && typeof next.credits === 'object') submitBody.credits = next.credits;
       if (Array.isArray(next.contributors) && next.contributors.length) submitBody.contributors = next.contributors;
-      return postSubmitRelease(next, submitBody, date, documentId, solo).then(function (sent) {
+      return replaceReleaseStores(next).then(function (replaced) {
+        if (replaced && replaced.ok === false) {
+          return { failed: true, result: replaced, draft: next };
+        }
+        return postSubmitRelease(next, submitBody, date, documentId, solo);
+      }).then(function (sent) {
         sent.storeHasAudio = Boolean(ready.storeHasAudio);
         var liveFile = Boolean(selectedAudio()) || Boolean(fileForStoreUpload(selectedAudio())) || albumRowsForSubmit(next).some(function (track) {
           return track && (track.audio || track.file);
@@ -3563,7 +3616,12 @@
             var createdIds = draftTrackIds(created.draft || next);
             if (createdIds.length) submitBody.track_id = createdIds[0];
             if (createdIds.length > 1) submitBody.track_ids = createdIds;
-            return postSubmitRelease(created.draft || next, submitBody, date, documentId, solo).then(function (retried) {
+            return replaceReleaseStores(created.draft || next).then(function (replaced) {
+              if (replaced && replaced.ok === false) {
+                return { failed: true, result: replaced, draft: created.draft || next };
+              }
+              return postSubmitRelease(created.draft || next, submitBody, date, documentId, solo);
+            }).then(function (retried) {
               if (retried.failed && isMissingTrackError(retried.result)) {
                 if (shouldReattach(created.draft || next, liveFile, [])) return reattachResult(created.draft || next);
                 return hideMissingTrackFailure(retried, created.draft || next, liveFile);
@@ -5518,17 +5576,25 @@
       var draft = readDraft();
       slugs = Array.isArray(draft.dsps) ? draft.dsps.slice() : [];
     }
+    if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.storesForAiSubmit) {
+      return PlaigroundStorePick.storesForAiSubmit(slugs, readDraft());
+    }
     if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.selectableSlugs) {
-      return PlaigroundStorePick.selectableSlugs(slugs);
+      slugs = PlaigroundStorePick.selectableSlugs(slugs);
+    }
+    if (draftUsesAi(readDraft())) {
+      slugs = slugs.filter(function (slug) { return !/^youtube([-_]|$)/i.test(String(slug || '')); });
     }
     return slugs;
   }
 
   function persistStorePick(slugs, allOn, total) {
-    if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.selectableSlugs) {
+    if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.storesForAiSubmit) {
+      slugs = PlaigroundStorePick.storesForAiSubmit(slugs || [], readDraft());
+    } else if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.selectableSlugs) {
       slugs = PlaigroundStorePick.selectableSlugs(slugs || []);
     }
-    var patch = { dsps: slugs || [], dsps_all: allOn !== false };
+    var patch = { dsps: slugs || [], dsps_all: allOn !== false && !draftUsesAi(readDraft()) };
     var n = Number(total);
     if (n > 0) patch.dsps_total = n;
     writeDraft(patch);
@@ -5566,13 +5632,28 @@
     function apply(stores) {
       var catalog = Array.isArray(stores) ? stores : [];
       if (PlaigroundStorePick.selectableStores) catalog = PlaigroundStorePick.selectableStores(catalog);
+      var aiRelease = draftUsesAi(readDraft());
       PlaigroundStorePick.bind(root, {
         stores: catalog,
         selected: picked && picked.length ? picked : null,
+        blockYoutube: aiRelease,
         onChange: function (slugs, allOn, total) {
           persistStorePick(slugs, allOn, total || catalog.length);
         },
       });
+      var note = root.querySelector ? root.querySelector('[data-ai-youtube-note]') : null;
+      if (!note && root.ownerDocument && root.ownerDocument.createElement) {
+        note = root.ownerDocument.createElement('p');
+        note.className = 'hint';
+        note.setAttribute('data-ai-youtube-note', '');
+        if (root.appendChild) root.appendChild(note);
+      }
+      if (note) {
+        note.hidden = !aiRelease;
+        note.textContent = aiRelease
+          ? ((PlaigroundStorePick && PlaigroundStorePick.AI_YOUTUBE_COPY) || 'YouTube is not available for AI releases. It stays off for this submit.')
+          : '';
+      }
     }
     var fallback = PlaigroundStorePick.DEFAULT_STORES || [];
     getJson('/api/tonegrid/stores').then(function (result) {
@@ -6165,7 +6246,12 @@
       });
       list.addEventListener('change', function (event) {
         var input = event.target && event.target.closest && event.target.closest('[data-audio-input]');
-        if (input) bindTrackAudio(input.closest('[data-track-row]'), audioFileOf(input));
+        if (input) {
+          var pickedRow = input.closest('[data-track-row]');
+          var pickedFile = audioFileOf(input);
+          bindTrackAudio(pickedRow, pickedFile);
+          persistAlbumTrackFile(qsAll('[data-track-row]').indexOf(pickedRow), pickedFile);
+        }
         persistAlbumTracks(collectAlbumTracks());
         if (typeof onChange === 'function') onChange();
       });
@@ -6398,10 +6484,13 @@
         drop.classList.remove('is-over');
         var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
         bindTrackAudio(row, file);
+        persistAlbumTrackFile(qsAll('[data-track-row]').indexOf(row), file);
       });
       if (input.addEventListener) {
         input.addEventListener('change', function () {
-          bindTrackAudio(row, audioFileOf(input));
+          var picked = audioFileOf(input);
+          bindTrackAudio(row, picked);
+          persistAlbumTrackFile(qsAll('[data-track-row]').indexOf(row), picked);
         });
       }
     }
@@ -6545,13 +6634,169 @@
     defaultCreditsLanguageIfEmpty();
   }
 
-  function restoreUploadDraft(draft) {
+  function persistUploadFields() {
+    var type = selectedReleaseType();
+    var patch = {
+      title: fieldValue('tg-title') || '',
+      name: syncArtistHidden() || fieldValue('tg-artist') || '',
+      featured: (window.plaiFeatured ? window.plaiFeatured.value() : fieldValue('tg-featured')) || '',
+      genre: catalogFieldValue('tg-genre') || '',
+      language: selectedInstrumental() ? '' : (catalogLanguageValue() || ''),
+      price: fieldValue('tg-price') || '',
+      lyrics: selectedInstrumental() ? '' : (selectedLyrics() || ''),
+      type: type,
+    };
+    if (type === 'album') {
+      var tracks = collectAlbumTracks();
+      if (tracks.length) {
+        persistAlbumTracks(tracks);
+        patch.album_count = tracks.length;
+      }
+    }
+    writeDraft(patch);
+  }
+
+  function persistAlbumTrackFile(index, file) {
+    if (!file || index == null) return Promise.resolve(null);
+    return persistHeldSlot(file, 'album-track-' + index, function () {});
+  }
+
+  function restoreAlbumTrackFiles() {
+    var rows = qsAll('[data-track-row]');
+    if (!rows.length) return Promise.resolve([]);
+    return new Promise(function (resolve) {
+      try {
+        if (typeof indexedDB === 'undefined' || !indexedDB.open) {
+          resolve([]);
+          return;
+        }
+        var req = indexedDB.open(AUDIO_HOLD_DB, 1);
+        req.onerror = function () { resolve([]); };
+        req.onsuccess = function () {
+          try {
+            var tx = req.result.transaction(AUDIO_HOLD_STORE, 'readonly');
+            var store = tx.objectStore(AUDIO_HOLD_STORE);
+            var pending = rows.length;
+            var restored = [];
+            function doneOne() {
+              pending -= 1;
+              if (pending <= 0) resolve(restored);
+            }
+            rows.forEach(function (row, index) {
+              var get = store.get('album-track-' + index);
+              get.onsuccess = function () {
+                var file = fileFromHeld(get.result);
+                if (file) {
+                  bindTrackAudio(row, file);
+                  restored.push(file);
+                }
+                doneOne();
+              };
+              get.onerror = function () { doneOne(); };
+            });
+          } catch (err) {
+            resolve([]);
+          }
+        };
+      } catch (err2) {
+        resolve([]);
+      }
+    });
+  }
+
+  function paintRestoredCover(file) {
+    if (!file) return;
+    rememberArtworkFile(file);
+    var input = document.querySelector('[data-art-input]');
+    if (input) {
+      try {
+        if (typeof DataTransfer === 'function') {
+          var dt = new DataTransfer();
+          dt.items.add(file);
+          input.files = dt.files;
+        }
+      } catch (err) {}
+      input._plaigroundFile = file;
+    }
+    if (window.PlaigroundUploadCover && typeof window.PlaigroundUploadCover.showFile === 'function') {
+      try { window.PlaigroundUploadCover.showFile(file); } catch (err2) {}
+    } else if (window.PlaigroundCoverPreview && typeof window.PlaigroundCoverPreview.paintTile === 'function' && window.URL && URL.createObjectURL) {
+      var tile = document.querySelector('[data-art-box]');
+      try { window.PlaigroundCoverPreview.paintTile(tile, URL.createObjectURL(file)); } catch (err3) {}
+    }
+  }
+
+  function resumeParkedAlbum() {
+    var uploadApi = window.PlaigroundUploadCredits;
+    var parked = {};
+    if (uploadApi && typeof uploadApi.restoreParkedAlbumDraft === 'function') {
+      parked = uploadApi.restoreParkedAlbumDraft() || {};
+    } else {
+      var raw = '';
+      try { raw = localStorage.getItem('plaiground.store.parked_album') || ''; } catch (errPark) {}
+      if (raw) {
+        try { localStorage.setItem(DRAFT_KEY, raw); } catch (errWrite) {}
+        try { sessionStorage.setItem(DRAFT_KEY, raw); } catch (errWrite2) {}
+      }
+      try {
+        sessionStorage.removeItem('plaiground.upload.blank');
+        sessionStorage.setItem('plaiground.upload.live', '1');
+      } catch (errLive) {}
+      parked = readDraft();
+    }
+    var draft = readDraft();
+    if (draft && (draft.saved_draft === true || draft.saved_draft === 'true')) {
+      draft = writeDraft({ saved_draft: false });
+    }
+    restoreUploadDraft(draft, { force: true });
+    restoreCreditsFromDraft(draft);
+    if (draft.type === 'album' || queryTypeAlbum()) {
+      writeDraft({ type: 'album', album_count: Number(draft.album_count) || (Array.isArray(draft.tracks) ? draft.tracks.length : 0) });
+      applyReleaseType('album', { initial: true });
+      var list = document.querySelector('[data-track-list]');
+      if (list) list.textContent = '';
+      syncAlbumUi('album');
+      ensureAlbumTracks();
+      var count = $('tg-album-count');
+      if (count && (draft.album_count || (draft.tracks && draft.tracks.length))) {
+        count.value = String(draft.album_count || draft.tracks.length);
+      }
+    }
+    restoreHeldAudio().then(function () {
+      if (heldArtworkFile) paintRestoredCover(heldArtworkFile);
+      return restoreAlbumTrackFiles();
+    }).then(function () {
+      if (selectedReleaseType() === 'album') persistAlbumTracks(collectAlbumTracks());
+    });
+    var note = document.querySelector('[data-resume-draft]');
+    if (note) note.hidden = true;
+    syncAlbumStepper();
+    return parked;
+  }
+
+  function restoreCreditsFromDraft(draft) {
     draft = draft || readDraft();
-    if (draft && (draft.saved_draft === true || draft.saved_draft === 'true')) return;
     function fill(id, value) {
       var el = $(id);
       if (!el || value == null || value === '') return;
-      if (!el.value || isDemoCopy(el.value)) el.value = value;
+      el.value = value;
+    }
+    fill('tg-label', draft.label || 'PLAIGROUND');
+    fill('tg-copyright-owner', draft.copyright_holder);
+    fill('tg-phonogram-owner', draft.master_owner);
+    fill('tg-copyright-year', draft.copyright_year);
+    fill('tg-legal-first', draft.legal_first);
+    fill('tg-legal-last', draft.legal_last);
+    fill('tg-artist', draft.name);
+  }
+
+  function restoreUploadDraft(draft, opts) {
+    draft = draft || readDraft();
+    if (draft && (draft.saved_draft === true || draft.saved_draft === 'true') && !(opts && opts.force)) return;
+    function fill(id, value) {
+      var el = $(id);
+      if (!el || value == null || value === '') return;
+      if ((opts && opts.force) || !el.value || isDemoCopy(el.value)) el.value = value;
     }
     fill('tg-title', draft.title);
     fill('tg-artist', draft.name);
@@ -6798,8 +7043,14 @@
     ['tg-title', 'tg-artist', 'tg-artist-new', 'tg-artist-select', 'tg-artist-mode', 'tg-artist-link', 'tg-artist-link-name', 'tg-featured', 'tg-genre', 'tg-language', 'tg-price', 'tg-instrumental', 'tg-lyrics'].forEach(function (id) {
       var el = $(id);
       if (!el || !el.addEventListener) return;
-      el.addEventListener('input', refreshUploadGate);
-      el.addEventListener('change', refreshUploadGate);
+      el.addEventListener('input', function () {
+        persistUploadFields();
+        refreshUploadGate();
+      });
+      el.addEventListener('change', function () {
+        persistUploadFields();
+        refreshUploadGate();
+      });
     });
     ['tg-genre', 'tg-language'].forEach(function (id) {
       var select = $(id);
@@ -6849,21 +7100,7 @@
     if (resumeGo && resumeGo.addEventListener) {
       resumeGo.addEventListener('click', function (event) {
         if (event && event.preventDefault) event.preventDefault();
-        var raw = '';
-        try { raw = localStorage.getItem('plaiground.store.parked_album') || ''; } catch (errPark) {}
-        if (raw) {
-          try { localStorage.setItem(DRAFT_KEY, raw); } catch (errWrite) {}
-          try { sessionStorage.setItem(DRAFT_KEY, raw); } catch (errWrite2) {}
-        }
-        try {
-          sessionStorage.removeItem('plaiground.upload.blank');
-          sessionStorage.setItem('plaiground.upload.live', '1');
-        } catch (errLive) {}
-        restoreUploadDraft(readDraft());
-        restoreHeldAudio();
-        var note = document.querySelector('[data-resume-draft]');
-        if (note) note.hidden = true;
-        syncAlbumStepper();
+        resumeParkedAlbum();
       });
     }
     var startNew = document.querySelector('[data-start-new]');
@@ -7494,7 +7731,11 @@
           markIncomplete(trigger, true);
           return;
         }
-        var submitPatch = { release_date: releaseDate, dsps: pick.slugs, dsps_all: pick.allOn };
+        var submitSlugs = pick.slugs;
+        if (typeof PlaigroundStorePick !== 'undefined' && PlaigroundStorePick.storesForAiSubmit) {
+          submitSlugs = PlaigroundStorePick.storesForAiSubmit(pick.slugs, draft);
+        }
+        var submitPatch = { release_date: releaseDate, dsps: submitSlugs, dsps_all: pick.allOn && !(draftUsesAi(draft)) };
         var reviewGenre = catalogFieldValue('tg-genre') || draft.genre || '';
         var reviewLanguage = reviewInstrumental() ? '' : (catalogLanguageValue() || draft.language || '');
         if (reviewGenre) submitPatch.genre = reviewGenre;
