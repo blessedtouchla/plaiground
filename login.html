@@ -69,30 +69,30 @@
     <section class="auth-panel">
       <div class="auth-card">
         <div class="auth-toggle">
-          <a class="on" href="login.html">Sign in</a>
-          <a href="signup.html">Create account</a>
+          <a class="on" href="login.html" data-i18n="login.signIn">Sign in</a>
+          <a href="signup.html" data-i18n="login.create">Create account</a>
         </div>
-        <h1>Sign in</h1>
-        <p class="lead">All free, all ways.</p>
-        <p class="lead">Sign in to manage your releases and royalties.</p>
+        <h1 data-i18n="login.h1">Sign in</h1>
+        <p class="lead" data-i18n="common.allFree">All free, all ways.</p>
+        <p class="lead" data-i18n="login.lead">Sign in to manage your releases and royalties.</p>
         <form id="login-form">
           <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="you@label.com" autocomplete="username" />
+            <label for="email" data-i18n="login.email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@label.com" data-i18n-placeholder="login.emailPh" autocomplete="username" />
           </div>
           <div class="field">
-            <label for="password">Password</label>
+            <label for="password" data-i18n="login.password">Password</label>
             <input id="password" type="password" autocomplete="current-password" />
           </div>
           <div class="row-between">
-            <label class="checkline" style="margin:0"><input id="keep-signed-in" name="remember" type="checkbox" /> Keep me signed in</label>
-            <a href="forgot.html">Forgot password?</a>
+            <label class="checkline" style="margin:0"><input id="keep-signed-in" name="remember" type="checkbox" /> <span data-i18n="login.keep"> Keep me signed in</span></label>
+            <a href="forgot.html" data-i18n="login.forgot">Forgot password?</a>
           </div>
           <p class="hint" id="auth-status" hidden></p>
-          <p class="hint is-hidden" id="pending-resend" hidden><button type="button" class="btn btn-ghost btn-md" id="resend-confirm">Resend confirmation email</button></p>
-          <button class="btn btn-purple btn-lg" type="submit">Log in</button>
+          <p class="hint is-hidden" id="pending-resend" hidden><button type="button" class="btn btn-ghost btn-md" id="resend-confirm" data-i18n="login.resend">Resend confirmation email</button></p>
+          <button class="btn btn-purple btn-lg" type="submit" data-i18n="login.submit">Log in</button>
         </form>
-        <p class="switch">New here? <a href="signup.html">Create an account</a></p>
+        <p class="switch"><span data-i18n="login.newHere">New here? </span><a href="signup.html" data-i18n="login.createAccount">Create an account</a></p>
       </div>
     </section>
   </main>
@@ -164,7 +164,7 @@
         <div class="footer-col" data-footer-journey="account">
           <h4>Account</h4>
           <a href="login.html">Sign in</a>
-          <a href="signup.html">Create account</a>
+          <a href="signup.html" data-i18n="login.create">Create account</a>
         </div>
       </div>
       <p class="copy">© 2026 PLAIGROUND LLC</p>
