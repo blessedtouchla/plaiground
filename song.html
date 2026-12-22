@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20260917pl2" />
+  <link rel="stylesheet" href="site.css?v=20261222stores" />
   <link rel="stylesheet" href="plai-bubble.css" />
 </head>
 <body class="app">
@@ -110,11 +110,11 @@
         </div>
         <div class="metric-row" style="grid-template-columns:1fr 1fr;margin:0">
           <div class="metric">
-            <strong data-song-streams>0</strong>
+            <strong data-song-streams>Not reported yet</strong>
             <span>Total streams</span>
           </div>
           <div class="metric">
-            <strong data-song-earnings>$0.00</strong>
+            <strong data-song-earnings>Not reported yet</strong>
             <span>Total earnings</span>
           </div>
         </div>
@@ -124,6 +124,15 @@
         <p class="hint" data-song-stores-empty>No store deliveries yet.</p>
         <div class="song-store-status" data-song-stores-list hidden></div>
         <p class="hint" data-song-codes>UPC: Not assigned<br />ISRC: Not assigned</p>
+        <div class="song-claim" data-song-claim>
+          <p class="hint">Claim the official store dashboards for this artist.</p>
+          <div class="song-claim-links" data-song-claim-links>
+            <a class="btn btn-ghost btn-sm" href="https://artists.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify for Artists</a>
+            <a class="btn btn-ghost btn-sm" href="https://artists.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music for Artists</a>
+            <a class="btn btn-ghost btn-sm" href="https://artists.amazonmusic.com/" target="_blank" rel="noopener noreferrer">Amazon Music for Artists</a>
+            <a class="btn btn-ghost btn-sm" href="https://creators.deezer.com/" target="_blank" rel="noopener noreferrer">Deezer for Creators</a>
+          </div>
+        </div>
       </div>
       <div class="panel" data-song-links hidden>
         <div class="head-row"><h3>Links</h3></div>
@@ -304,7 +313,7 @@
           <a class="btn btn-ghost btn-sm" data-edit-troubleshoot href="problem.html">Troubleshoot</a>
         </p>
       </section>
-      <div class="panel" data-song-breakdown hidden>
+      <div class="panel" data-song-breakdown>
         <div class="head-row">
           <h3>Breakdown by platform</h3>
           <a class="learn" href="analytics.html" style="margin:0">View full analytics</a>
@@ -352,7 +361,8 @@
   </div>
   <script src="lib/cover-url.js"></script>
   <script src="lib/release-status.js?v=20260910r3"></script>
-  <script src="lib/live-player.js"></script>
+  <script src="lib/live-player.js?v=20261222stores"></script>
+  <script src="lib/store-stats.js?v=20261222stores"></script>
   <script src="membership.js" data-require-membership="true"></script>
   <script src="account.js"></script>
   <script src="upload-catalog.js"></script>
@@ -372,7 +382,7 @@
   <script src="lib/statement-pdf.js"></script>
   <script src="lib/split-sheets.js"></script>
   <script src="lib/featured-artists.js?v=20261109feat" defer></script>
-  <script src="song.js?v=20260910r2" defer></script>
+  <script src="song.js?v=20261222stores" defer></script>
   <script src="site.js?v=20261024acc1"></script>
   <script src="plai-bubble.js" defer></script>
 </body>

@@ -28,6 +28,7 @@
  * POST /api/apply          public; Hobby rewrite onto this function (?action=apply)
  * GET/POST /api/me/stage   session required; stage songs, order, and artist stats
  * GET/POST /api/play       public; play a hook game and record a play
+ * GET/POST /api/me?action=store-lookup  session required; public UPC/ISRC store links and stats, cached one day
  * GET  /api/toolost/start       staff session; sandbox authorize redirect (hidden)
  * GET  /api/toolost/callback    TooLost redirect; code exchange; tokens stay server-side
  * GET  /api/toolost/connected   staff session; quiet connected page, no public nav link
@@ -78,6 +79,7 @@ const { applyPaidSessionToAccount, recoverPaidPlan } = require('../lib/stripe-we
 const toolost = require('../lib/toolost');
 const { pathnameOf, queryValue } = require('../lib/route');
 const { isUuid, readBody, sendJson } = require('../lib/tonegrid');
+const storeLookup = require('../lib/store-lookup');
 
 function isToolost(req) {
   return Boolean(toolost.actionOf(req));
@@ -128,6 +130,7 @@ const ROUTE_ACTIONS = {
   roadmap: true,
   lyrics: true,
   'artist-profiles': true,
+  'store-lookup': true,
   'admin-roadmaps': true,
   'admin-applications': true,
   'admin-mail-failures': true,
@@ -214,6 +217,12 @@ function isArtistProfileSaves(req) {
   const path = pathnameOf(req);
   if (path === '/api/me/artist-profiles') return true;
   return queryValue(req, 'action') === 'artist-profiles';
+}
+
+function isStoreLookup(req) {
+  const path = pathnameOf(req);
+  if (path === '/api/me/store-lookup') return true;
+  return queryValue(req, 'action') === 'store-lookup';
 }
 
 function isAdminRoadmaps(req) {
@@ -1479,6 +1488,10 @@ module.exports = async function handler(req, res) {
   }
   if (isArtistProfileSaves(req)) {
     await ownSaved(req, res, roadmap.readOwnProfiles, roadmap.saveOwnProfiles, 'profiles');
+    return;
+  }
+  if (isStoreLookup(req)) {
+    await storeLookup.handle(req, res, { sendJson, readBody, loadUser });
     return;
   }
   if (isProblem(req)) {

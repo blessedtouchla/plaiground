@@ -2929,13 +2929,17 @@ function pickSeries(payload) {
 
 function emptyAnalytics(query) {
   const healthInfo = healthPayload();
+  const summary = pickSummary({});
+  summary.total_streams = null;
+  summary.total_revenue_usd = null;
   return {
     configured: true,
     sandbox: healthInfo.sandbox,
+    reported: false,
     empty: true,
     from: (query && query.from) || '',
     to: (query && query.to) || '',
-    summary: pickSummary({}),
+    summary,
     releases: [],
     territories: [],
     dsps: [],
@@ -3059,10 +3063,18 @@ async function loadAnalytics(req, res) {
   if (dsps[0]) summary.top_dsp = dsps[0].dsp;
   if (territories[0]) summary.top_territory = territories[0].territory || territories[0].country_name || '';
 
+  const sourcesFailed = Boolean(errors.releases) && releaseRows.length === 0;
+  if (sourcesFailed) {
+    summary.total_streams = null;
+    summary.total_revenue_usd = null;
+    summary.top_release = null;
+  }
+
   const healthInfo = healthPayload();
   const body = {
     configured: true,
     sandbox: healthInfo.sandbox,
+    reported: !sourcesFailed,
     empty: releaseRows.length === 0 && userStreams === 0,
     from: summary.from || query.from || '',
     to: summary.to || query.to || '',

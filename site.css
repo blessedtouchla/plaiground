@@ -3212,6 +3212,44 @@ body:not(.app) > .app-main > .topbar { display: none; }
 }
 .song-store-status-row span:first-child { color: #fff; }
 .song-store-status-row .wait { color: #ff8a8a; }
+.song-store-status-row a {
+  color: var(--muted-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.song-store-stats { color: var(--muted); font-size: 12px; }
+.song-claim { margin-top: 16px; }
+.song-claim-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.release-live-stores {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11px;
+  text-decoration: none;
+  background: #12121a;
+}
+.store-badge:hover { border-color: var(--purple); color: #fff; }
+.artist-public-stats { margin-top: 10px; }
 [data-song-codes] { white-space: pre-line; }
 .owner-embed {
   width: 100%;

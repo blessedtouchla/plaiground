@@ -59,12 +59,14 @@
   }
 
   function hasPaidAnalytics() {
-    if (global.PlaigroundMembership && typeof global.PlaigroundMembership.hasPaidAccess === 'function') {
-      return Boolean(global.PlaigroundMembership.hasPaidAccess());
-    }
-    var plan = currentPlan();
-    return plan === 'creator' || plan === 'pro';
+    return true;
   }
+
+  function statsApi() {
+    return global.PlaigroundStoreStats || null;
+  }
+
+  var NOT_REPORTED = 'Not reported yet';
 
   function applyLock(locked) {
     $all('[data-analytics-lock]').forEach(function (el) {
@@ -96,8 +98,9 @@
 
   function renderMetrics(data) {
     var summary = (data && data.summary) || {};
-    setText('[data-metric="streams"]', formatCount(summary.total_streams));
-    setText('[data-metric="revenue"]', formatMoney(summary.total_revenue_usd == null ? 0 : summary.total_revenue_usd));
+    var api = statsApi();
+    setText('[data-metric="streams"]', api && api.streamText ? api.streamText(data, summary.total_streams) : (summary.total_streams == null ? NOT_REPORTED : formatCount(summary.total_streams)));
+    setText('[data-metric="revenue"]', api && api.moneyText ? api.moneyText(data, summary.total_revenue_usd) : (summary.total_revenue_usd == null ? NOT_REPORTED : formatMoney(summary.total_revenue_usd)));
 
     var top = summary.top_release;
     if (top && (top.title || toNumber(top.streams))) {
@@ -214,19 +217,10 @@
     var payload = data || {};
     var paid = hasPaidAnalytics();
     applyLock(!paid);
-    renderMetrics(paid ? payload : {
-      summary: {
-        total_streams: (payload.summary && payload.summary.total_streams) || 0,
-        total_revenue_usd: (payload.summary && payload.summary.total_revenue_usd) || 0,
-      },
-    });
+    renderMetrics(payload);
     renderBars('[data-analytics-dsps]', paid ? payload.dsps : [], 'dsp');
     renderLocations(paid ? payload.territories : []);
-    renderChart(paid ? payload.series : []);
-    if (!paid) {
-      var chart = $('[data-analytics-chart]');
-      if (chart) chart.hidden = false;
-    }
+    renderChart(payload.series || []);
     var empty = isEmptyCatalog(payload);
     setHidden('[data-analytics-empty]', !empty);
     if (empty) setText('[data-analytics-empty]', emptyMessage());
@@ -247,7 +241,7 @@
   }
 
   function emptyPayload() {
-    return { summary: { total_streams: 0, total_revenue_usd: 0 }, dsps: [], territories: [], series: [] };
+    return { reported: false, summary: { total_streams: null, total_revenue_usd: null }, dsps: [], territories: [], series: [] };
   }
 
   function load() {
