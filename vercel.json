@@ -726,6 +726,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog-suno-spin-sliders-and-authorship.html",
+      "destination": "/blog/suno-spin-sliders-and-authorship",
+      "statusCode": 301
+    },
+    {
       "source": "/blog-suno-spotify.html",
       "destination": "/blog/suno-spotify",
       "statusCode": 301
@@ -1510,7 +1515,8 @@
     { "source": "/blog/plai-vs-distrokid", "destination": "/blog-plai-vs-distrokid.html" },
     { "source": "/blog/plai-vs-too-lost", "destination": "/blog-plai-vs-too-lost.html" },
     { "source": "/blog/kaix-2026-song", "destination": "/blog-kaix-2026-song.html" },
-    { "source": "/blog/wait-that-used-ai-week-1", "destination": "/blog-wait-that-used-ai-week-1.html" }
+    { "source": "/blog/wait-that-used-ai-week-1", "destination": "/blog-wait-that-used-ai-week-1.html" },
+    { "source": "/blog/suno-spin-sliders-and-authorship", "destination": "/blog-suno-spin-sliders-and-authorship.html" }
   ],
   "headers": [
     {
