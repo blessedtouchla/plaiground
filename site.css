@@ -10249,3 +10249,107 @@ body.flow-menu .side .pro-card h4,
 body.flow-menu .side .pro-card p {
   color: #f3e8ff;
 }
+
+.hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+.hub-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 203, 71, 0.5);
+  color: #f3cb47;
+  background: rgba(125, 60, 255, 0.18);
+  text-decoration: none;
+  font-weight: 700;
+}
+.song-lab-banner {
+  margin: 0;
+  padding: 12px 18px;
+  background: #12081c;
+  color: #f6f1ff;
+  border-bottom: 1px solid rgba(196, 92, 255, 0.45);
+  text-align: center;
+}
+.song-lab-banner a {
+  color: #f3cb47;
+  font-weight: 700;
+}
+body.guide-page .guide {
+  padding-top: 24px;
+}
+
+/* Keep the cleaned public menu readable on the dark neon theme. */
+body.guide-page,
+body.contract-page {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(125, 60, 255, 0.42), transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(243, 203, 71, 0.16), transparent 38%),
+    #07070b !important;
+  color: #f6f1ff !important;
+}
+body.guide-page .nav,
+body.contract-page .nav {
+  background: rgba(12, 6, 20, 0.92) !important;
+  border-bottom: 1px solid rgba(196, 92, 255, 0.45);
+}
+body.guide-page .nav-links a,
+body.guide-page .nav-group-toggle,
+body.guide-page .public-header-login,
+body.guide-page .menu-toggle,
+body.contract-page .nav-links a,
+body.contract-page .nav-group-toggle,
+body.contract-page .public-header-login,
+body.contract-page .menu-toggle,
+body:not(.app) .nav-group-toggle {
+  color: #f6f1ff !important;
+}
+body:not(.app) .nav-group-menu {
+  background: #12081c !important;
+  color: #f6f1ff !important;
+  border-color: rgba(196, 92, 255, 0.45) !important;
+}
+body:not(.app) .nav-group-menu > a {
+  color: #f6f1ff !important;
+}
+body:not(.app) .nav-actions .btn-gold,
+body:not(.app) .nav-drawer .btn-gold {
+  color: #14081c !important;
+}
+body.guide-page .contract-note,
+body.guide-page .protect-note,
+body.guide-page h1,
+body.guide-page h2,
+body.guide-page p,
+body.guide-page .guide-screen h1,
+body.guide-page .guide-screen p {
+  color: #f6f1ff !important;
+}
+body.guide-page main,
+body.guide-page .guide,
+body.contract-page main,
+body.contract-page .guide {
+  background: transparent !important;
+  color: #f6f1ff !important;
+}
+body.artist-services-page {
+  background:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    #0c0614 !important;
+  color: #f6f1ff !important;
+}
+body.artist-services-page main,
+body.artist-services-page .page-hero {
+  background: transparent !important;
+  color: #f6f1ff !important;
+}
+body.artist-services-page h1,
+body.artist-services-page .lead,
+body.artist-services-page .eyebrow {
+  color: #f6f1ff !important;
+}

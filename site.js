@@ -62,15 +62,15 @@
   // The group for the current page is marked, not opened, so the full header list stays on screen.
   // Help & account catches anything unlisted. Nothing sits loose above the headers.
   var SIDE_GROUPS = [
-    { id: "profile", label: "My profile", main: ["artists", "research", "epk", "ar"], more: ["profile", "persona", "destination", "roadmap", "my-roadmap", "already-released", "release-week"] },
-    { id: "write", label: "Create", main: ["upload", "releases", "song-lab", "song-helper", "song-helper-v3", "style-generator", "prompt-generator", "cover-art", "spark"], more: [] },
-    { id: "money", label: "Money", main: ["earnings", "payouts", "analytics"], more: ["charts", "royalties"] },
-    { id: "rights", label: "Rights", lead: ["publishing-register", "publishing"], main: ["splits", "split-sheet", "contracts", "contracts-review"], more: ["copyright", "qualify", "claim", "contracts-fix", "contracts-create", "contracts-sub", "rights", "transparency"] },
-    { id: "grow", label: "Grow", main: ["boosts", "boost"], more: [] },
-    { id: "account", label: "Help & account", main: ["settings", "problem", "plai-talk"], more: ["plai-text", "faq", "how", "pricing", "blog", "guide"], rest: true }
+    { id: "profile", label: "My profile", main: ["artists", "research", "epk", "ar"], more: ["destination", "roadmap", "my-roadmap", "already-released", "release-week"] },
+    { id: "write", label: "Create", main: ["upload", "releases", "song-lab", "cover-art", "copyright", "publishing-register", "publishing"], more: [] },
+    { id: "money", label: "Money", main: ["earnings", "payouts", "analytics", "charts"], more: ["royalties"] },
+    { id: "contracts", label: "Contracts", main: ["contracts", "contracts-review", "contracts-fix", "contracts-create", "splits", "split-sheet", "split-sheets"], more: ["contracts-sub"] },
+    { id: "grow", label: "Grow", main: ["boosts", "boost", "billboards"], more: [] },
+    { id: "account", label: "Help & account", main: ["settings", "problem", "plai-talk"], more: ["plai-text", "faq", "how", "blog", "guide"], rest: true }
   ];
-  // Reached from inside Song Lab instead of the menu. The pages stay.
-  var SIDE_DROP = ["make-human", "battle"];
+  // Reached from inside Song Lab or retired from the signed-in menu. The pages stay.
+  var SIDE_DROP = ["make-human", "battle", "battle-bot", "persona", "profile", "pricing", "song-helper", "song-helper-v3", "style-generator", "prompt-generator", "spark"];
   function sideKey(href) {
     var h = String(href || "").trim();
     if (/#pricing$/.test(h)) return { file: "pricing", key: "pricing" };
@@ -174,17 +174,38 @@
   }
 
   var CREATE_TOOL_LINKS = [
-    { href: "/style-generator", label: "Style Generator", group: "style-generator" },
-    { href: "/prompt-generator", label: "Prompt Generator", group: "prompt-generator" }
+    { href: "/song-lab", label: "Song Lab", group: "song-lab" },
+    { href: "/cover-art", label: "Cover Art", group: "cover-art" }
   ];
+  var DASHBOARD_MENU_LINKS = [
+    { href: "/song-lab", label: "Song Lab" },
+    { href: "/cover-art", label: "Cover Art" },
+    { href: "/copyright", label: "Copyright & Publishing" },
+    { href: "publishing-register.html", label: "Publishing setup", publishing: true },
+    { href: "/contracts", label: "Contracts hub" },
+    { href: "/contracts/review", label: "Review mine" },
+    { href: "/contracts/fix", label: "Fix mine" },
+    { href: "/contracts/create", label: "Create mine" },
+    { href: "splits.html", label: "Split sheets" },
+    { href: "boosts.html", label: "Boosts" },
+    { href: "billboards.html", label: "Billboards" },
+    { href: "/charts", label: "SIQA Charts", siqa: true }
+  ];
+  function hrefMatches(href, target) {
+    var a = String(href || "").split("#")[0].split("?")[0].replace(/^\.\//, "");
+    var b = String(target || "").split("#")[0].split("?")[0].replace(/^\.\//, "");
+    if (a === b) return true;
+    var aFile = a.replace(/^\//, "").replace(/\.html$/, "");
+    var bFile = b.replace(/^\//, "").replace(/\.html$/, "");
+    return aFile === bFile;
+  }
   function ensureCreateToolAnchors(nav) {
     if (!nav) return;
     CREATE_TOOL_LINKS.forEach(function (item) {
       var found = null;
       Array.prototype.forEach.call(nav.querySelectorAll("a"), function (anchor) {
         if (found) return;
-        var href = anchor.getAttribute("href") || "";
-        if (href === item.href || href === item.href + ".html") found = anchor;
+        if (hrefMatches(anchor.getAttribute("href") || "", item.href)) found = anchor;
       });
       if (found) {
         found.textContent = item.label;
@@ -197,10 +218,38 @@
       nav.appendChild(anchor);
     });
   }
+  function ensureDashboardMenuLinks(nav) {
+    if (!nav) return;
+    DASHBOARD_MENU_LINKS.forEach(function (item) {
+      var found = null;
+      Array.prototype.forEach.call(nav.querySelectorAll("a"), function (anchor) {
+        if (found) return;
+        if (hrefMatches(anchor.getAttribute("href") || "", item.href)) found = anchor;
+      });
+      if (found) {
+        if (item.publishing) found.setAttribute("data-publishing-register", "");
+        if (item.label === "Publishing setup" || item.label === "Copyright & Publishing" || item.label === "Contracts hub") {
+          found.textContent = item.label;
+        }
+        return;
+      }
+      var anchor = document.createElement("a");
+      anchor.setAttribute("href", item.href);
+      anchor.href = item.href;
+      anchor.textContent = item.label;
+      if (item.publishing) anchor.setAttribute("data-publishing-register", "");
+      if (item.siqa) {
+        anchor.className = "nav-siqa";
+        anchor.setAttribute("style", "color:#F3CB47");
+      }
+      nav.appendChild(anchor);
+    });
+  }
   function organizeSideNav(side) {
     var nav = side && side.querySelector(".side-nav");
     if (!nav || nav.getAttribute("data-side-organized") === "1") return;
     ensureCreateToolAnchors(nav);
+    ensureDashboardMenuLinks(nav);
     var seenKey = {}, seenLabel = {}, items = [];
     Array.prototype.slice.call(nav.children).forEach(function (node) {
       if (node.tagName === "P") { if (node.parentNode) node.parentNode.removeChild(node); return; }
@@ -212,6 +261,7 @@
         var label = linkText(a).toLowerCase();
         var k = sideKey(href);
         if (k.file === "upload" || a.hasAttribute("data-new-release")) return;
+        if (k.file === "pricing" || label === "pricing" || label === "persona" || label === "all free") return;
         if (seenKey[k.key] || seenLabel[label]) return;
         seenKey[k.key] = true; seenLabel[label] = true;
         a.classList.remove("side-action");
@@ -240,9 +290,14 @@
     submit.textContent = "Submit a release";
     if (/^(upload|attest|review|split-sheet)$/.test(sideKey((window.location && window.location.pathname) || "").file)) submit.classList.add("on");
     buckets.write.main.push(submit);
-    // Publishing setup sits as a secondary button at the top of Rights.
-    buckets.rights.lead.forEach(function (a) { a.textContent = "Publishing setup"; });
-    buckets.rights.lead = buckets.rights.lead.slice(0, 1);
+    buckets.write.main.forEach(function (a) {
+      var key = sideItemKey(a);
+      if (key === "publishing-register" || key === "publishing") a.textContent = "Publishing setup";
+      if (key === "copyright") a.textContent = "Copyright & Publishing";
+    });
+    buckets.contracts.main.forEach(function (a) {
+      if (sideItemKey(a) === "contracts") a.textContent = "Contracts hub";
+    });
     SIDE_GROUPS.forEach(function (g) {
       var b = buckets[g.id];
       appendSideGroup(nav, g, sortByList(b.main, g.main), sortByList(b.more, g.more), b.lead);
@@ -947,39 +1002,8 @@
   function ensureWhatsNewSide(side) {
     if (!side || !side.querySelector) return;
     var nav = side.querySelector(".side-nav");
-    if (!nav || nav.querySelector("[data-whats-new]")) return;
-    var label = document.createElement("p");
-    label.className = "side-label";
-    label.setAttribute("data-whats-new", "label");
-    label.textContent = "What's new";
-    var nodes = [label];
-    WHATS_NEW_LINKS.forEach(function (item) {
-      var anchor = document.createElement("a");
-      anchor.setAttribute("href", item.href);
-      anchor.setAttribute("data-whats-new", item.href);
-      anchor.textContent = item.label;
-      if (whatsNewCurrent(item.href)) anchor.classList.add("on");
-      nodes.push(anchor);
-    });
-    var after = null;
-    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (anchor) {
-      if (after) return;
-      var href = anchor.getAttribute("href") || "";
-      var text = linkText(anchor);
-      if (href === "/my-roadmap" || href === "my-roadmap.html" || text === "My roadmap") after = anchor;
-    });
-    if (!after) {
-      Array.prototype.forEach.call(nav.querySelectorAll("a"), function (anchor) {
-        if (after) return;
-        var href = anchor.getAttribute("href") || "";
-        if (href === "/destination" || href === "destination.html" || linkText(anchor) === "Roadmap") after = anchor;
-      });
-    }
-    var ref = after ? after.nextSibling : nav.firstChild;
-    nodes.forEach(function (node) {
-      if (ref) nav.insertBefore(node, ref);
-      else nav.appendChild(node);
-    });
+    if (!nav) return;
+    ensureDashboardMenuLinks(nav);
   }
 
   function contractAnchor(href, label, currentClass) {
@@ -1033,37 +1057,28 @@
   function ensureContractsSide(side) {
     if (!side || !side.querySelector) return;
     var nav = side.querySelector(".side-nav");
-    if (!nav || nav.querySelector("[data-contracts-link]")) return;
-    var label = document.createElement("p");
-    label.className = "side-label";
-    label.setAttribute("data-contracts-link", "label");
-    label.textContent = "Contracts";
-    var nodes = [label];
-    var hub = contractAnchor("/contracts", "Contracts hub", "on");
-    hub.setAttribute("data-contracts-link", "hub");
-    if (contractPathOn("/contracts") && String((window.location && window.location.search) || "").indexOf("lane=") === -1) hub.classList.add("on");
-    nodes.push(hub);
-    CONTRACT_MENU.forEach(function (item) {
+    if (!nav) return;
+    var items = [
+      { href: "/contracts", label: "Contracts hub" },
+      { href: "/contracts/review", label: "Review mine" },
+      { href: "/contracts/fix", label: "Fix mine" },
+      { href: "/contracts/create", label: "Create mine" },
+      { href: "/split-sheets", label: "Split sheets" }
+    ];
+    items.forEach(function (item) {
+      var found = null;
+      Array.prototype.forEach.call(nav.querySelectorAll("a"), function (anchor) {
+        if (found) return;
+        if (hrefMatches(anchor.getAttribute("href") || "", item.href)) found = anchor;
+      });
+      if (found) {
+        found.setAttribute("data-contracts-link", item.href);
+        if (item.href === "/contracts") found.textContent = "Contracts hub";
+        return;
+      }
       var anchor = contractAnchor(item.href, item.label, "on");
       anchor.setAttribute("data-contracts-link", item.href);
-      nodes.push(anchor);
-    });
-    var before = nav.querySelector('[data-whats-new="label"]');
-    if (!before) {
-      var after = null;
-      Array.prototype.forEach.call(nav.querySelectorAll("a"), function (link) {
-        var href = link.getAttribute("href") || "";
-        if (href === "/destination" || href === "destination.html" || linkText(link) === "Roadmap") after = link;
-      });
-      before = after ? after.nextSibling : nav.firstChild;
-      nodes.forEach(function (node) {
-        if (before) nav.insertBefore(node, before);
-        else nav.appendChild(node);
-      });
-      return;
-    }
-    nodes.forEach(function (node) {
-      nav.insertBefore(node, before);
+      nav.appendChild(anchor);
     });
   }
 
@@ -1176,9 +1191,90 @@
     links.setAttribute("data-home-groups", "1");
   }
 
+  var CLEAN_PUBLIC_NAV = [
+    { id: "song-lab", href: "/song-lab", label: "Song Lab", songlab: true },
+    { id: "cover-art", href: "/cover-art", label: "Cover Art" },
+    { id: "battle-bot", href: "/battle-bot", label: "Battle the Bot" },
+    { id: "contracts", href: "/contracts", label: "Contracts" },
+    { id: "release", label: "Release", links: [
+      { href: "/signup", label: "Release a song" },
+      { href: "/copyright", label: "Copyright & Publishing" },
+      { href: "/boosts", label: "Boosts" },
+      { href: "/how-it-works", label: "How it works" },
+      { href: "/artist-services.html", label: "Artist services" }
+    ] },
+    { id: "charts", href: "/charts", label: "SIQA Charts", siqa: true },
+    { id: "blog", href: "/blog", label: "Blog" }
+  ];
+
+  function publicNavCurrent(href) {
+    var path = String((window.location && window.location.pathname) || "");
+    var file = hrefFile(path);
+    var target = String(href || "").split("?")[0].split("#")[0];
+    if (target === "/blog" || target === "/blog.html") return isBlogPage();
+    if (target === "/charts") return file === "charts" || file.indexOf("charts") === 0;
+    if (target === "/song-lab") return file === "song-lab" || file === "song-lab.html";
+    if (target === "/cover-art" || target === "/album-cover-maker") return file === "cover-art" || file === "cover-art.html" || file === "album-cover-maker";
+    if (target === "/battle-bot") return file === "battle-bot" || file === "battle" || file === "battle.html";
+    if (target === "/contracts") return /(^|\/)contracts(\/|$|\.html)/.test(path) || file.indexOf("contracts") === 0;
+    if (target === "/signup") return file === "signup" || file === "signup.html";
+    if (target === "/copyright") return file === "copyright" || file === "copyright.html" || file === "publishing" || file === "publishing.html" || file === "ipi-guide" || file === "claim" || file === "qualify";
+    if (target === "/boosts") return file === "boosts" || file === "boosts.html" || file === "billboards" || file === "billboards.html";
+    if (target === "/how-it-works") return file === "how-it-works" || file === "how-it-works.html" || file === "royalties" || file === "royalties.html" || file === "transparency" || file === "transparency.html" || file === "faq" || file === "faq.html" || file === "destination" || file === "destination.html";
+    if (target.indexOf("artist-services") !== -1) return file.indexOf("artist-services") === 0 || file === "ar" || file === "ar.html" || file === "epk" || file === "epk.html" || file === "persona" || file === "persona.html" || file === "release-week" || file === "release-week.html" || file === "research" || file === "research.html";
+    return false;
+  }
+
+  function makeCleanNavAnchor(item) {
+    var anchor = document.createElement("a");
+    anchor.setAttribute("href", item.href);
+    anchor.href = item.href;
+    anchor.textContent = item.label;
+    if (item.siqa) {
+      anchor.className = "nav-siqa";
+      anchor.setAttribute("style", "color:#F3CB47");
+    }
+    if (item.songlab) {
+      anchor.className = "nav-songlab";
+      anchor.setAttribute("style", "color:#F3CB47;font-weight:700");
+    }
+    if (publicNavCurrent(item.href)) {
+      anchor.classList.add("active");
+      anchor.setAttribute("aria-current", "page");
+    }
+    return anchor;
+  }
+
+  function buildCleanPublicNav(links) {
+    if (!links) return;
+    while (links.firstChild) links.removeChild(links.firstChild);
+    CLEAN_PUBLIC_NAV.forEach(function (item) {
+      if (item.links) {
+        var group = makeNavGroup(item.id, item.label);
+        var menu = group.querySelector(".nav-group-menu");
+        item.links.forEach(function (sub) {
+          menu.appendChild(makeCleanNavAnchor(sub));
+        });
+        links.appendChild(group);
+        return;
+      }
+      var wrap = document.createElement("div");
+      wrap.className = "nav-group nav-group-link";
+      wrap.setAttribute("data-nav-group", item.id);
+      wrap.appendChild(makeCleanNavAnchor(item));
+      links.appendChild(wrap);
+    });
+    links.setAttribute("data-nav-sections", "1");
+    links.setAttribute("data-home-groups", "1");
+    links.setAttribute("data-clean-nav", "1");
+    wirePublicNavGroups(links);
+  }
+
   function setupPublicNavSections(links) {
     if (!links) return;
     foldPublicPlanHeroes(links);
+    buildCleanPublicNav(links);
+    return;
     if (links.querySelector("[data-nav-group]")) {
       ensurePublicRoadmap(links);
       ensureWhatsNewPublic(links);
@@ -1292,58 +1388,49 @@
       title: "Create",
       links: [
         { href: "/song-lab", label: "Song Lab" },
-        { href: "/style-generator", label: "Style Generator" },
-        { href: "/prompt-generator", label: "Prompt Generator" },
         { href: "/cover-art", label: "Cover Art" },
-        { href: "/battle", label: "Battle" },
-        { href: "/spark", label: "What's hot" },
-        { href: "/qualify", label: "Is my song ready?" },
-        { href: "/make-human", label: "Make it human" }
+        { href: "/battle-bot", label: "Battle the Bot" },
+        { href: "/spark", label: "What's hot" }
       ]
     },
     {
       key: "release",
       title: "Release",
       links: [
-        { href: "signup.html", label: "Release now" },
-        { href: "index.html#pricing", label: "All free" },
-        { href: "/copyright", label: "Copyright and publishing" },
-        { href: "/claim", label: "Claim my human parts" }
+        { href: "/signup", label: "Release a song" },
+        { href: "/copyright", label: "Copyright & Publishing" },
+        { href: "/boosts", label: "Boosts" },
+        { href: "/how-it-works", label: "How it works" }
       ]
     },
     {
-      key: "after",
-      title: "After upload",
+      key: "contracts",
+      title: "Contracts",
       links: [
-        { href: "ar.html", label: "A&R" },
-        { href: "epk.html", label: "EPK" },
-        { href: "royalties.html", label: "How you get paid" },
-        { href: "/destination", label: "Route map" }
+        { href: "/contracts", label: "Contracts" }
       ]
     },
     {
-      key: "grow",
-      title: "Grow",
+      key: "artist",
+      title: "Artist services",
       links: [
-        { href: "index.html#pricing", label: "Persona" },
-        { href: "index.html#pricing", label: "Content engine" },
-        { href: "index.html#pricing", label: "Fan growth" },
-        { href: "index.html#pricing", label: "Social Media Presence" },
-        { href: "/release-week", label: "Release week" },
+        { href: "/ar", label: "A&R" },
+        { href: "/epk-maker", label: "EPK" },
+        { href: "/persona", label: "Artist Development" },
         { href: "/#get-booked-form", label: "Get booked" },
-        { href: "/charts", label: "SIQA Charts" }
+        { href: "/release-week", label: "Release week" },
+        { href: "/research", label: "Research" }
       ]
     },
     {
-      key: "protect",
-      title: "Protect",
+      key: "learn",
+      title: "Learn",
       links: [
-        { href: "/contracts", label: "Contracts hub" },
-        { href: "/contracts/review", label: "Review mine" },
-        { href: "/contracts/fix", label: "Fix mine" },
-        { href: "/contracts/create", label: "Create mine" },
-        { href: "/contracts?lane=human", label: "Human library" },
-        { href: "/contracts?lane=ai", label: "AI library" }
+        { href: "/royalties", label: "How you get paid" },
+        { href: "/transparency", label: "Transparency" },
+        { href: "/destination", label: "Roadmap" },
+        { href: "/faq", label: "FAQ" },
+        { href: "/charts", label: "SIQA Charts" }
       ]
     }
   ];
@@ -1539,9 +1626,7 @@
     var footer = document.querySelector("footer");
     if (!footer || !footer.querySelector) return;
     var grid = footer.querySelector(".footer-grid");
-    if (!grid || grid.getAttribute("data-footer-journey") === "1") {
-      ensureReleaseWeekLink(footer);
-      ensureCreateToolFooter(footer);
+    if (!grid) {
       ensurePlainowFooter(footer);
       return;
     }
@@ -1583,8 +1668,6 @@
     grid.appendChild(legal);
     grid.appendChild(account);
     grid.setAttribute("data-footer-journey", "1");
-    ensureReleaseWeekLink(footer);
-    ensureCreateToolFooter(footer);
     ensurePlainowFooter(footer);
   }
 
@@ -1592,24 +1675,13 @@
     if (!footer || !footer.querySelector) return;
     var col = footerColumn(footer, "Create");
     if (!col) return;
-    var song = null;
     Array.prototype.forEach.call(col.querySelectorAll("a"), function (anchor) {
-      if (song) return;
       var label = String(anchor.textContent || "").replace(/\s+/g, " ").trim();
-      if (label === "Song Lab" || label === "Song Helper") song = anchor;
-    });
-    var cursor = song ? song.nextSibling : null;
-    var pending = CREATE_TOOL_LINKS.slice().reverse();
-    pending.forEach(function (item) {
-      var found = col.querySelector('a[href="' + item.href + '"]');
-      if (found) return;
-      var link = document.createElement("a");
-      link.setAttribute("href", item.href);
-      link.href = item.href;
-      link.textContent = item.label;
-      if (cursor) col.insertBefore(link, cursor);
-      else col.appendChild(link);
-      cursor = link;
+      if (label === "Song Helper") {
+        anchor.textContent = "Song Lab";
+        anchor.setAttribute("href", "/song-lab");
+      }
+      if (label === "New music") anchor.textContent = "What's hot";
     });
   }
 
@@ -1667,38 +1739,13 @@
 
   function placeSidePriceUnderPricing(nav) {
     if (!nav || !nav.querySelector) return;
-    var price = nav.querySelector(".side-price");
-    if (!price) return;
-    var pricing = null;
-    var links = nav.querySelectorAll("a");
-    var i;
-    for (i = 0; i < links.length; i += 1) {
-      var label = String(links[i].textContent || "").replace(/\s+/g, " ").trim();
-      if (label === "Pricing") {
-        pricing = links[i];
-        break;
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (anchor) {
+      var href = anchor.getAttribute("href") || "";
+      var label = String(anchor.textContent || "").replace(/\s+/g, " ").trim();
+      if (label === "Pricing" || /#pricing$/.test(href)) {
+        if (anchor.parentNode) anchor.parentNode.removeChild(anchor);
       }
-    }
-    if (!pricing) {
-      pricing = document.createElement("a");
-      pricing.setAttribute("href", "/#pricing");
-      pricing.textContent = "Pricing";
-      var accountLabel = null;
-      var nodes = nav.children;
-      for (i = 0; i < nodes.length; i += 1) {
-        if (nodes[i].classList && nodes[i].classList.contains("side-label") && String(nodes[i].textContent || "").trim() === "Account") {
-          accountLabel = nodes[i];
-          break;
-        }
-      }
-      if (accountLabel) nav.insertBefore(pricing, accountLabel.nextSibling);
-      else nav.appendChild(pricing);
-    }
-    if (pricing.nextSibling !== price) {
-      if (price.parentNode) price.parentNode.removeChild(price);
-      if (pricing.nextSibling) nav.insertBefore(price, pricing.nextSibling);
-      else nav.appendChild(price);
-    }
+    });
   }
 
   function setupResearchLink(side) {
