@@ -49,8 +49,8 @@ function loadClient(opts) {
   chartPanel.lock = lockC;
   const nodes = {
     '[data-analytics-metrics]': makeEl({}),
-    '[data-metric="streams"]': makeEl({ textContent: '0' }),
-    '[data-metric="revenue"]': makeEl({ textContent: '$0.00' }),
+    '[data-metric="streams"]': makeEl({ textContent: 'Not reported yet' }),
+    '[data-metric="revenue"]': makeEl({ textContent: 'Not reported yet' }),
     '[data-metric-top-release]': makeEl({ hidden: true }),
     '[data-metric="top-release"]': makeEl({ textContent: '-' }),
     '[data-metric-top-release-note]': makeEl({ textContent: 'Top release' }),
@@ -97,6 +97,7 @@ function loadClient(opts) {
     },
   };
   context.window = context;
+  vm.runInNewContext(read('lib/store-stats.js'), context);
   vm.runInNewContext(read('analytics.js'), context);
   return { api: context.PlaigroundAnalytics, nodes, locks: [lockA, lockB, lockC], panels: [dspPanel, locPanel, chartPanel] };
 }
@@ -142,6 +143,7 @@ function run() {
 
   const loaded = loadClient({ plan: 'creator' });
   loaded.api.render({
+    reported: true,
     summary: {
       total_streams: 12,
       total_revenue_usd: 1.5,
@@ -170,30 +172,28 @@ function run() {
 
   const basic = loadClient({ plan: 'basic' });
   basic.api.render({
+    reported: false,
     summary: {
-      total_streams: 0,
-      total_revenue_usd: 0,
+      total_streams: null,
+      total_revenue_usd: null,
       top_release: { title: 'Night Drive', streams: 12 },
       top_dsp: 'Spotify',
     },
     dsps: [{ dsp: 'Spotify', streams: 12 }],
     territories: [{ territory: 'US', country_name: 'United States', streams: 12 }],
-    series: [{ label: 'Aug', streams: 12 }],
+    series: [],
   });
-  assert.strictEqual(basic.nodes['[data-metric="streams"]'].textContent, '0');
-  assert.strictEqual(basic.nodes['[data-metric="revenue"]'].textContent, '$0.00');
-  assert.strictEqual(basic.nodes['[data-metric-top-release]'].hidden, true);
-  assert.strictEqual(basic.nodes['[data-metric-top-dsp]'].hidden, true);
-  assert.strictEqual(basic.nodes['[data-analytics-dsps]'].children[0].className, 'hint');
-  assert.strictEqual(basic.nodes['[data-analytics-chart]'].hidden, false, 'advanced chart stays visible when locked');
+  assert.strictEqual(basic.nodes['[data-metric="streams"]'].textContent, 'Not reported yet');
+  assert.strictEqual(basic.nodes['[data-metric="revenue"]'].textContent, 'Not reported yet');
+  assert.strictEqual(basic.nodes['[data-metric-top-release]'].hidden, false);
+  assert.strictEqual(basic.nodes['[data-metric-top-dsp]'].hidden, false);
+  assert.strictEqual(basic.nodes['[data-analytics-chart]'].hidden, true, 'empty monthly revenue chart stays hidden');
   basic.locks.forEach(function (el) {
-    assert.strictEqual(el.hidden, false, 'Basic sees locked advanced covers');
-  });
-  basic.panels.forEach(function (el) {
-    assert.ok(el.classList.contains('is-locked'));
+    assert.strictEqual(el.hidden, true, 'free accounts are not locked out of analytics');
   });
 
   basic.api.render({
+    reported: true,
     summary: { total_streams: 4, total_revenue_usd: 0.2 },
     dsps: [{ dsp: 'Spotify', streams: 4 }],
     territories: [{ country_name: 'United States', streams: 4 }],
@@ -201,7 +201,8 @@ function run() {
   });
   assert.strictEqual(basic.nodes['[data-metric="streams"]'].textContent, '4');
   assert.strictEqual(basic.nodes['[data-metric="revenue"]'].textContent, '$0.20');
-  assert.strictEqual(basic.nodes['[data-analytics-dsps]'].children[0].className, 'hint');
+  const dspRows = basic.nodes['[data-analytics-dsps]'].children;
+  assert.strictEqual(dspRows[dspRows.length - 1].children[2].textContent, '4');
   assert.strictEqual(basic.nodes['[data-metric-top-dsp]'].hidden, true);
 
   console.log('analytics.page.test.js ok');

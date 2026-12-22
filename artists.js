@@ -181,7 +181,7 @@
     });
   }
 
-  var current = { artists: [], selected: null, photo: '', me: null, catalog: [], mode: '' };
+  var current = { artists: [], selected: null, photo: '', me: null, catalog: [], mode: '', lookups: {} };
   var painting = false;
   var saveTimer = null;
   var saveInFlight = false;
@@ -332,9 +332,19 @@
     if (current.mode === 'preview') {
       renderPreview(artist);
       painting = false;
+      lookupArtistStores(artist).then(function () {
+        if (current.selected && current.selected.id === artist.id && current.mode === 'preview') {
+          renderPreview(current.selected);
+        }
+      });
       return;
     }
     paintEdit(artist);
+    lookupArtistStores(artist).then(function () {
+      if (current.selected && current.selected.id === artist.id && current.mode === 'edit') {
+        renderPlatforms(current.selected);
+      }
+    });
     syncArtistTroubleshoot(artist);
     painting = false;
   }
@@ -396,6 +406,7 @@
       });
     }
     setHidden('[data-artist-preview-platforms-empty]', links.length > 0);
+    paintArtistStats(artist);
     var previewDel = $('[data-artist-preview] [data-artist-delete]');
     if (previewDel) previewDel.setAttribute('data-artist-delete', artist.id);
     var previewEdit = $('[data-artist-preview] [data-artist-edit-open]');
@@ -681,9 +692,83 @@
   function linksForArtist(artist) {
     var api = platformApi();
     if (!artist) return [];
-    if (artist.platform_links && artist.platform_links.length) return artist.platform_links.slice();
-    if (api && typeof api.deriveFromLegacy === 'function') return api.deriveFromLegacy(artist);
-    return [];
+    var manual = [];
+    if (artist.platform_links && artist.platform_links.length) manual = artist.platform_links.slice();
+    else if (api && typeof api.deriveFromLegacy === 'function') manual = api.deriveFromLegacy(artist);
+    var lookup = current.lookups && artist.id ? current.lookups[artist.id] : null;
+    var found = (lookup && lookup.platform_links) || [];
+    var seen = {};
+    var out = [];
+    manual.forEach(function (row) {
+      if (!row || !row.platform || seen[row.platform]) return;
+      seen[row.platform] = true;
+      out.push(row);
+    });
+    found.forEach(function (row) {
+      if (!row || !row.platform || seen[row.platform]) return;
+      if (!(row.url || row.value)) return;
+      seen[row.platform] = true;
+      out.push(row);
+    });
+    return out;
+  }
+
+  function paintArtistStats(artist) {
+    var host = $('[data-artist-public-stats]');
+    if (!host) return;
+    var lookup = artist && current.lookups ? current.lookups[artist.id] : null;
+    var stats = lookup && lookup.public_stats ? lookup.public_stats : null;
+    var bits = [];
+    if (stats && stats.spotify_followers != null) bits.push(Number(stats.spotify_followers).toLocaleString('en-US') + ' Spotify followers');
+    if (stats && stats.spotify_monthly_listeners != null) bits.push(Number(stats.spotify_monthly_listeners).toLocaleString('en-US') + ' Spotify monthly listeners');
+    if (stats && stats.deezer_fans != null) bits.push(Number(stats.deezer_fans).toLocaleString('en-US') + ' Deezer fans');
+    var checked = lookup && lookup.checked_at && global.PlaigroundStoreStats && global.PlaigroundStoreStats.formatChecked
+      ? global.PlaigroundStoreStats.formatChecked(lookup.checked_at)
+      : '';
+    if (!bits.length) {
+      host.hidden = true;
+      host.textContent = '';
+      return;
+    }
+    host.hidden = false;
+    host.textContent = bits.join(' · ') + (checked ? ('. Checked ' + checked) : '');
+  }
+
+  function lookupArtistStores(artist) {
+    if (!artist || !artist.id) return Promise.resolve(null);
+    var releases = catalogForArtist(artist).map(function (row) {
+      var isrc = String(row.isrc || '').trim();
+      if (!isrc && Array.isArray(row.tracks) && row.tracks[0]) isrc = String(row.tracks[0].isrc || '').trim();
+      return {
+        uuid: row.uuid,
+        upc: row.upc,
+        isrc: isrc,
+        title: row.title,
+        artist: row.artist || artist.name,
+        release_date: row.release_date,
+        status: row.status,
+        deliveries: row.deliveries || [],
+      };
+    });
+    return fetch('/api/me?action=store-lookup', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: 'artist',
+        artist: {
+          id: artist.id,
+          name: artist.name,
+          platform_links: artist.platform_links || [],
+          releases: releases,
+        },
+      }),
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        if (response.ok && body) current.lookups[artist.id] = body;
+        return body;
+      }).catch(function () { return null; });
+    }).catch(function () { return null; });
   }
 
   function addPlatformRowTo(hostSel, link, locked, onChange) {

@@ -789,6 +789,38 @@
         note.textContent = alertText;
         link.appendChild(note);
       }
+      if (card.live || mapped.live) {
+        var stores = Array.isArray(card.live_stores) ? card.live_stores : [];
+        if (!stores.length && global.PlaigroundStoreStats && typeof global.PlaigroundStoreStats.liveStoresFromDeliveries === 'function') {
+          stores = global.PlaigroundStoreStats.liveStoresFromDeliveries(card);
+        }
+        var liveLine = document.createElement('small');
+        liveLine.className = 'release-live-stores';
+        liveLine.setAttribute('data-live-stores', '');
+        liveLine.textContent = (global.PlaigroundStoreStats && global.PlaigroundStoreStats.liveLabel)
+          ? global.PlaigroundStoreStats.liveLabel(stores.length)
+          : ('Live on ' + stores.length + ' stores');
+        link.appendChild(liveLine);
+        if (stores.length) {
+          var badges = document.createElement('span');
+          badges.className = 'store-badges';
+          badges.setAttribute('data-store-badges', '');
+          stores.forEach(function (row) {
+            if (!row || !row.url) return;
+            var badge = document.createElement('a');
+            badge.className = 'store-badge';
+            badge.href = row.url;
+            badge.target = '_blank';
+            badge.rel = 'noopener noreferrer';
+            badge.textContent = row.name || 'Store';
+            badge.addEventListener('click', function (event) {
+              if (event && event.stopPropagation) event.stopPropagation();
+            });
+            badges.appendChild(badge);
+          });
+          link.appendChild(badges);
+        }
+      }
       host.appendChild(link);
     });
   }

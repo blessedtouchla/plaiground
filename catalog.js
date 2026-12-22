@@ -19,6 +19,58 @@
     return toNumber(value).toLocaleString('en-US');
   }
 
+  var NOT_REPORTED = 'Not reported yet';
+
+  function statsApi() {
+    return global.PlaigroundStoreStats || null;
+  }
+
+  function streamCopy(analytics, uuid, live) {
+    if (!live) return NOT_REPORTED;
+    var api = statsApi();
+    var map = streamMap(analytics);
+    if (api && typeof api.analyticsReported === 'function' && !api.analyticsReported(analytics)) return NOT_REPORTED;
+    if (map[uuid] == null) return NOT_REPORTED;
+    if (api && typeof api.streamText === 'function') return api.streamText(analytics, map[uuid]);
+    return formatCount(map[uuid]);
+  }
+
+  function earnCopy(analytics, live) {
+    if (!live) return NOT_REPORTED;
+    var api = statsApi();
+    if (api && typeof api.moneyText === 'function') return api.moneyText(analytics, null);
+    return NOT_REPORTED;
+  }
+
+  function liveStoreRows(row) {
+    var api = statsApi();
+    var lookup = lastLookups && lastLookups[row.uuid];
+    if (lookup && api && typeof api.liveStoresFromLookup === 'function') {
+      return api.liveStoresFromLookup(lookup);
+    }
+    if (api && typeof api.liveStoresFromDeliveries === 'function') {
+      return api.liveStoresFromDeliveries(row);
+    }
+    return [];
+  }
+
+  function appendLiveStores(host, row, live) {
+    if (!host || !live) return;
+    var stores = liveStoreRows(row);
+    var line = document.createElement('small');
+    line.className = 'release-live-stores';
+    line.setAttribute('data-live-stores', '');
+    var api = statsApi();
+    line.textContent = api && api.liveLabel ? api.liveLabel(stores.length) : ('Live on ' + stores.length + ' stores');
+    host.appendChild(line);
+    if (!stores.length) return;
+    var badges = document.createElement('span');
+    badges.className = 'store-badges';
+    badges.setAttribute('data-store-badges', '');
+    if (api && typeof api.paintBadges === 'function') api.paintBadges(badges, stores);
+    host.appendChild(badges);
+  }
+
   function isInactiveDspError(text) {
     var raw = String(text || '');
     if (/not found or inactive/i.test(raw)) return true;
@@ -138,7 +190,7 @@
     var map = {};
     ((analytics && analytics.releases) || []).forEach(function (row) {
       var id = row.release_uuid || row.uuid;
-      if (id) map[id] = toNumber(row.streams);
+      if (id && row.streams != null && row.streams !== '') map[id] = row.streams;
     });
     return map;
   }
@@ -271,6 +323,11 @@
         updated_at: row && (row.updated_at || row.updatedAt) || '',
         artwork_url: coverOf(row),
         artwork_object_key: coverObjectKeyOf(row),
+        deliveries: row && row.deliveries,
+        upc: row && row.upc,
+        isrc: row && row.isrc,
+        tracks: row && row.tracks,
+        live_stores: liveStoreRows(row),
         local_draft: false,
         href: '',
         alert: mapped.alert || ((api && typeof api.problemAlert === 'function') ? api.problemAlert(row) : ''),
@@ -328,6 +385,7 @@
         note.textContent = card.alert;
         link.appendChild(note);
       }
+      appendLiveStores(link, card, card.live);
       host.appendChild(link);
     });
   }
@@ -383,6 +441,7 @@
       inlineStatus.className = 'release-inline-status is-' + mapped.dot;
       inlineStatus.textContent = mapped.label;
       copy.appendChild(inlineStatus);
+      appendLiveStores(copy, row, live);
       if (mapped.out) {
         var inlineOut = document.createElement('small');
         inlineOut.className = 'release-out-line';
@@ -446,10 +505,10 @@
       splits.textContent = '-';
 
       var streamCell = document.createElement('td');
-      streamCell.textContent = formatCount(live ? (streams[row.uuid] || 0) : 0);
+      streamCell.textContent = streamCopy(analytics, row.uuid, live);
 
       var earnCell = document.createElement('td');
-      earnCell.textContent = '$0.00';
+      earnCell.textContent = earnCopy(analytics, live);
 
       tr.appendChild(titleCell);
       tr.appendChild(editCell);
@@ -539,9 +598,9 @@
       var splits = document.createElement('td');
       splits.textContent = '-';
       var streamCell = document.createElement('td');
-      streamCell.textContent = '0';
+      streamCell.textContent = NOT_REPORTED;
       var earnCell = document.createElement('td');
-      earnCell.textContent = '$0.00';
+      earnCell.textContent = NOT_REPORTED;
 
       tr.appendChild(titleCell);
       tr.appendChild(actionCell);
@@ -555,6 +614,7 @@
 
   var lastReleases = [];
   var lastAnalytics = {};
+  var lastLookups = {};
   var lastTotal = 0;
   var lastMe = null;
   var currentFilter = 'all';
@@ -829,6 +889,40 @@
     });
   }
 
+  function loadCatalogLookups(releases) {
+    var live = (releases || []).filter(function (row) {
+      var status = String((row && row.status) || '').toLowerCase();
+      return status === 'live' || status === 'delivered';
+    }).map(function (row) {
+      var isrc = String(row.isrc || '').trim();
+      if (!isrc && Array.isArray(row.tracks) && row.tracks[0]) isrc = String(row.tracks[0].isrc || '').trim();
+      return {
+        uuid: row.uuid,
+        upc: row.upc,
+        isrc: isrc,
+        title: row.title,
+        artist: row.artist,
+        release_date: row.release_date,
+        status: row.status,
+        deliveries: row.deliveries || [],
+      };
+    });
+    if (!live.length) return Promise.resolve(null);
+    return fetch('/api/me?action=store-lookup', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'catalog', releases: live }),
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        ((body && body.releases) || []).forEach(function (row) {
+          if (row && row.id) lastLookups[row.id] = row;
+        });
+        return body;
+      }).catch(function () { return null; });
+    }).catch(function () { return null; });
+  }
+
   function load() {
     if (!$('[data-release-rows]') && !$('[data-release-empty]') && !$('[data-release-tiles]')) return;
     setStatus('Loading catalog…');
@@ -867,8 +961,16 @@
         render({
           releases: releases,
           total: list.data.total || releases.length,
-          analytics: analytics.ok ? analytics.data : {},
+          analytics: analytics.ok ? analytics.data : { reported: false },
           me: me,
+        });
+        loadCatalogLookups(releases).then(function () {
+          render({
+            releases: lastReleases,
+            total: lastTotal,
+            analytics: lastAnalytics,
+            me: lastMe,
+          });
         });
         setStatus('');
       })

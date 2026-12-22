@@ -152,8 +152,8 @@ function loadSong(opts) {
     '[data-song-stores-empty]': makeEl({ textContent: 'No store deliveries yet.' }),
     '[data-song-stores-list]': makeEl({ hidden: true }),
     '[data-song-codes]': makeEl({ textContent: 'UPC: Not assigned\nISRC: Not assigned' }),
-    '[data-song-streams]': makeEl({ textContent: '0' }),
-    '[data-song-earnings]': makeEl({ textContent: '$0.00' }),
+    '[data-song-streams]': makeEl({ textContent: 'Not reported yet' }),
+    '[data-song-earnings]': makeEl({ textContent: 'Not reported yet' }),
     '[data-song-breakdown]': makeEl({ hidden: true }),
     '[data-song-dsps]': makeEl({}),
     '[data-song-breakdown-empty]': makeEl({ hidden: true }),
@@ -378,6 +378,7 @@ function loadSong(opts) {
   context.addEventListener = function () {};
   vm.runInNewContext(read('lib/release-status.js'), context);
   vm.runInNewContext(read('lib/live-player.js'), context);
+  vm.runInNewContext(read('lib/store-stats.js'), context);
   vm.runInNewContext(read('lib/audio-accept.js'), context);
   vm.runInNewContext(read('lib/store-pick.js'), context);
   vm.runInNewContext(read('lib/cover-preview.js'), context);
@@ -1867,8 +1868,8 @@ function run() {
   assert.ok(!html.includes('indexedDB'));
   assert.ok(!read('song.js').includes('indexedDB'));
   assert.ok(read('song.js').includes('clearNewReleaseState') || read('song.js').includes('wipeHeld'), 'Remove wipes held audio through the existing draft helper, not a song.js idb hop');
-  assert.ok(html.includes('0'));
-  assert.ok(html.includes('$0.00'));
+  assert.ok(html.includes('Not reported yet'));
+  assert.ok(!html.includes('data-song-streams>0'));
   assert.ok(css.includes('.cover-lg.has-art'));
   assert.ok(css.includes('.art.has-art'));
 
@@ -1910,8 +1911,8 @@ function run() {
   assert.ok(page.life.pending.classList.contains('on'));
   assert.ok(!page.life.live.classList.contains('on'), 'pending must not show Live');
   assert.ok(page.nodes['[data-song-meta]'].textContent.indexOf('Fuvtu') !== -1);
-  assert.strictEqual(page.nodes['[data-song-streams]'].textContent, '0');
-  assert.strictEqual(page.nodes['[data-song-earnings]'].textContent, '$0.00');
+  assert.strictEqual(page.nodes['[data-song-streams]'].textContent, 'Not reported yet');
+  assert.strictEqual(page.nodes['[data-song-earnings]'].textContent, 'Not reported yet');
   assert.ok(page.nodes['[data-song-player]'].children.some(function (child) {
     return child && child.textContent === 'Available when live.';
   }), 'pending player stays disabled until live');
@@ -1920,7 +1921,7 @@ function run() {
   assert.strictEqual(page.nodes['[data-song-stores-list]'].hidden, true, 'no deliveries stay empty');
   assert.strictEqual(page.nodes['[data-song-stores-empty]'].hidden, false);
   assert.ok(page.nodes['[data-song-codes]'].textContent.indexOf('Not assigned') !== -1);
-  assert.strictEqual(page.nodes['[data-song-breakdown]'].hidden, true, 'Basic locks platform breakdown');
+  assert.strictEqual(page.nodes['[data-song-breakdown]'].hidden, false, 'platform breakdown is open on the free account');
   assert.strictEqual(page.nodes['[data-song-publishing]'].hidden, true, 'Basic hides publishing');
   assert.strictEqual(page.nodes['[data-song-boosts]'].hidden, false, 'Basic can still see locked Boost history');
   assert.strictEqual(page.nodes['[data-song-boost]'].hidden, false, 'Basic can still see a locked Boost CTA');
@@ -2088,7 +2089,7 @@ function run() {
   assert.ok(!streamed.nodes['[data-song-player]'].children.some(function (child) {
     return child && child.type === 'audio';
   }), 'live Play does not host a local audio file');
-  assert.strictEqual(streamed.nodes['[data-song-streams]'].textContent, '0');
+  assert.strictEqual(streamed.nodes['[data-song-streams]'].textContent, 'Not reported yet');
   assert.strictEqual(streamed.nodes['[data-song-links]'].hidden, false, 'live song shows Links when the store sent IDs');
   assert.ok(streamed.nodes['[data-song-link-list]'].children.some(function (child) {
     return child && child.children && child.children[0] && child.children[0].href === 'https://open.spotify.com/album/7v0Ytestalbumid00001'
@@ -2113,7 +2114,7 @@ function run() {
   assert.strictEqual(pendingWithIds.nodes['[data-song-stores-list]'].hidden, false, 'pending still shows real store delivery status');
   assert.ok(pendingWithIds.nodes['[data-song-stores-list]'].children.some(function (child) {
     return child && child.children && child.children[0] && child.children[0].textContent === 'Spotify'
-      && child.children[1] && child.children[1].textContent === 'Landed';
+      && child.children[1] && child.children[1].textContent === 'Live';
   }));
 
   const liveStores = loadSong({ plan: 'basic', me: basicMe });
@@ -2176,9 +2177,9 @@ function run() {
   assert.ok(destNames.indexOf('Apple Music') !== -1);
   assert.ok(destNames.indexOf('YouTube Music') !== -1);
   assert.strictEqual(destNames.length, 3, 'no fake 150 list');
-  assert.ok(destStatus.indexOf('Landed') !== -1);
-  assert.ok(destStatus.indexOf('Failed') !== -1);
-  assert.ok(destStatus.indexOf('Pending') !== -1);
+  assert.ok(destStatus.indexOf('Live') !== -1);
+  assert.ok(destStatus.indexOf('Not delivered') !== -1);
+  assert.ok(destStatus.indexOf('Submitted') !== -1);
   assert.ok(storeStatus.nodes['[data-song-codes]'].textContent.indexOf('194399123456') !== -1);
   assert.ok(storeStatus.nodes['[data-song-codes]'].textContent.indexOf('USRC17607839') !== -1);
   assert.ok(storeStatus.nodes['[data-song-codes]'].textContent.indexOf('Takedown') === -1);
@@ -2893,7 +2894,7 @@ function run() {
     assert.ok(releasePdf.indexOf('%PDF') === 0);
     assert.ok(releasePdf.indexOf('Fuvtu') !== -1);
     assert.ok(releasePdf.indexOf('PLAIGROUND QC') !== -1);
-    assert.ok(releasePdf.indexOf('$0.00') !== -1);
+    assert.ok(releasePdf.indexOf('Not reported yet') !== -1);
     assert.ok(releasePdf.indexOf('Streams') !== -1);
     assert.ok(!/7,412,908|Neon Sermon|Victoria Reyes/.test(releasePdf));
     assert.strictEqual(page.context.PlaigroundStatementPdf.lastDownload().filename, 'plaiground-release-statement.pdf');

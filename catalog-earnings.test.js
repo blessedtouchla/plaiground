@@ -92,6 +92,8 @@ function loadScript(file, nodes) {
     vm.runInNewContext(read('lib/cover-url.js'), context);
     vm.runInNewContext(read('lib/release-status.js'), context);
     vm.runInNewContext(read('lib/release-credits.js'), context);
+    vm.runInNewContext(read('lib/live-player.js'), context);
+    vm.runInNewContext(read('lib/store-stats.js'), context);
   }
   if (file === 'splits.js') {
     vm.runInNewContext(read('lib/split-sheets.js'), context);
@@ -290,8 +292,8 @@ function run() {
   const firstRow = catalogNodes['[data-release-rows]'].children[0];
   assert.strictEqual(firstRow.children.length, 6, 'Release, Edit, Status, Splits, Streams, Earnings');
   assert.strictEqual(firstRow.children[1].className, 'release-edit-col', 'Edit release sits in its own aligned column');
-  assert.strictEqual(firstRow.children[4].textContent, '0');
-  assert.strictEqual(firstRow.children[5].textContent, '$0.00');
+  assert.strictEqual(firstRow.children[4].textContent, 'Not reported yet');
+  assert.strictEqual(firstRow.children[5].textContent, 'Not reported yet');
   assert.ok(catalogNodes['[data-release-tiles]'].children[0].children[0].style.backgroundImage.indexOf('night.jpg') !== -1, 'Releases tiles paint catalog cover art');
   catalog.PlaigroundCatalog.render({
     releases: [{ uuid: '11111111-1111-4111-8111-111111111111', title: 'Night Drive', type: 'single', status: 'pending' }],

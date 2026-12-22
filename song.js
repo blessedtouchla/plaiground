@@ -33,6 +33,24 @@
     return '$' + toNumber(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  function statsApi() {
+    return global.PlaigroundStoreStats || null;
+  }
+
+  var NOT_REPORTED = 'Not reported yet';
+
+  function reportedStreams(analytics, scoped) {
+    var api = statsApi();
+    if (api && typeof api.streamText === 'function') return api.streamText(analytics, scoped);
+    return NOT_REPORTED;
+  }
+
+  function reportedMoney(analytics, scoped) {
+    var api = statsApi();
+    if (api && typeof api.moneyText === 'function') return api.moneyText(analytics, scoped);
+    return NOT_REPORTED;
+  }
+
   var AUDIO_SIZE_COPY = 'Audio must be 200 MB or smaller.';
   var AUDIO_REQUIRED_COPY = 'Audio required. Upload your master before sending';
   var COVER_REQUIRED_COPY = 'Cover art is required.';
@@ -926,7 +944,7 @@
       var name = document.createElement('td');
       name.textContent = row.dsp || row.name || 'Store';
       var count = document.createElement('td');
-      count.textContent = formatCount(streams);
+      count.textContent = row.streams == null || row.streams === '' ? NOT_REPORTED : formatCount(streams);
       var share = document.createElement('td');
       var bar = document.createElement('div');
       bar.className = 'share-bar';
@@ -936,7 +954,7 @@
       bar.appendChild(fill);
       share.appendChild(bar);
       var money = document.createElement('td');
-      money.textContent = row.revenue_usd == null ? '-' : formatMoney(row.revenue_usd);
+      money.textContent = row.revenue_usd == null || row.revenue_usd === '' ? NOT_REPORTED : formatMoney(row.revenue_usd);
       tr.appendChild(name);
       tr.appendChild(count);
       tr.appendChild(share);
@@ -954,6 +972,7 @@
     var analytics = opts.analytics || {};
     var plan = currentPlan(me);
     var paid = isPaid(plan);
+    var lookup = opts.lookup || lastLookup || null;
 
     if (!release) {
       lastEdit = { me: me, draft: draft, release: null, analytics: analytics };
@@ -964,9 +983,9 @@
       setText('[data-song-pill]', 'PLAIGROUND QC');
       markLife('pending');
       setCover('');
-      setText('[data-song-streams]', '0');
-      setText('[data-song-earnings]', '$0.00');
-      setHidden('[data-song-breakdown]', true);
+      setText('[data-song-streams]', NOT_REPORTED);
+      setText('[data-song-earnings]', NOT_REPORTED);
+      setHidden('[data-song-breakdown]', false);
       setHidden('[data-song-publishing]', true);
       setHidden('[data-song-boosts]', true);
       setHidden('[data-song-boost]', true);
@@ -1055,12 +1074,17 @@
       return String(row.release_uuid || row.uuid || '').toLowerCase() === String(release.uuid || '').toLowerCase();
     })[0]) || {};
     var showStats = step === 'live';
-    setText('[data-song-streams]', formatCount(showStats && scoped.streams != null ? scoped.streams : (showStats ? summary.total_streams : 0)));
-    setText('[data-song-earnings]', formatMoney(showStats && scoped.revenue_usd != null ? scoped.revenue_usd : (showStats ? summary.total_revenue_usd : 0)));
+    var streamCopy = showStats ? reportedStreams(analytics, scoped.streams) : NOT_REPORTED;
+    var playCopy = lookup && statsApi() && typeof statsApi().publicPlayText === 'function'
+      ? statsApi().publicPlayText(lookup)
+      : '';
+    if (showStats && streamCopy === NOT_REPORTED && playCopy) streamCopy = playCopy;
+    setText('[data-song-streams]', streamCopy);
+    setText('[data-song-earnings]', showStats ? reportedMoney(analytics, scoped.revenue_usd) : NOT_REPORTED);
 
     var dsps = analytics.dsps || [];
-    setHidden('[data-song-breakdown]', !paid);
-    if (paid) renderDsps(dsps);
+    setHidden('[data-song-breakdown]', false);
+    renderDsps(dsps);
 
     var writers = splitWriters(release, draft, me);
     var storedSplit = storedRelease(me, release) || {};
@@ -1138,7 +1162,7 @@
     var playerRelease = Object.assign({}, release, { status: step });
     mountLivePlayer(playerRelease);
     mountSongLinks(playerRelease);
-    mountStoreStatus(release);
+    mountStoreStatus(release, lookup);
     setText('[data-song-codes]', codesText(release));
     var panelOpen = Boolean(panel && !panel.hidden && !editClosed);
     if (queryEdit() && !editClosed && !panelOpen) {
@@ -1188,12 +1212,52 @@
     return 'UPC: ' + (upc || 'Not assigned') + '\nISRC: ' + (isrcs.length ? isrcs.join(', ') : 'Not assigned');
   }
 
-  function mountStoreStatus(release) {
+  function checkedCopy(iso) {
+    var api = statsApi();
+    if (api && typeof api.formatChecked === 'function') return api.formatChecked(iso);
+    return String(iso || '').slice(0, 10);
+  }
+
+  function mountStoreStatus(release, lookup) {
     var list = $('[data-song-stores-list]');
     var empty = $('[data-song-stores-empty]');
     var api = global.PlaigroundLivePlayer;
     var rows = [];
-    if (list && api && typeof api.mountStoreStatus === 'function') {
+    if (lookup && Array.isArray(lookup.stores) && lookup.stores.length) {
+      rows = lookup.stores;
+      if (list) {
+        list.textContent = '';
+        rows.forEach(function (row) {
+          var line = document.createElement('div');
+          line.className = 'song-store-status-row';
+          var name = document.createElement('span');
+          name.textContent = row.name || 'Store';
+          var st = document.createElement('span');
+          st.textContent = row.status || 'Not delivered';
+          if (row.status === 'Live') st.className = 'live';
+          if (row.status === 'Not delivered') st.className = 'wait';
+          line.appendChild(name);
+          line.appendChild(st);
+          if (row.url) {
+            var link = document.createElement('a');
+            link.href = row.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Open';
+            line.appendChild(link);
+          }
+          var stats = document.createElement('span');
+          stats.className = 'song-store-stats';
+          if (row.stats) {
+            stats.textContent = row.stats + (row.checked_at ? (', checked ' + checkedCopy(row.checked_at)) : '');
+          } else {
+            stats.textContent = NOT_REPORTED;
+          }
+          line.appendChild(stats);
+          list.appendChild(line);
+        });
+      }
+    } else if (list && api && typeof api.mountStoreStatus === 'function') {
       rows = api.mountStoreStatus(list, release) || [];
     } else if (list && api && typeof api.pickDeliveries === 'function') {
       rows = api.pickDeliveries(release && release.deliveries) || [];
@@ -1201,6 +1265,35 @@
     var show = Boolean(rows.length);
     if (list) list.hidden = !show;
     if (empty) empty.hidden = show;
+  }
+
+  function loadStoreLookup(release) {
+    if (!release) return Promise.resolve(null);
+    var isrc = String(release.isrc || '').trim();
+    if (!isrc && Array.isArray(release.tracks) && release.tracks[0]) isrc = String(release.tracks[0].isrc || '').trim();
+    return fetch('/api/me?action=store-lookup', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: 'release',
+        refresh: false,
+        release: {
+          uuid: release.uuid,
+          upc: release.upc,
+          isrc: isrc,
+          title: release.title,
+          artist: release.artist,
+          release_date: release.release_date,
+          deliveries: release.deliveries || [],
+          status: release.status,
+        },
+      }),
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        return response.ok ? body : null;
+      }).catch(function () { return null; });
+    }).catch(function () { return null; });
   }
 
   function load() {
@@ -1261,8 +1354,20 @@
             release: nextRelease,
             analytics: analytics.ok ? analytics.data : {},
             error: nextError,
+            lookup: lastLookup,
           });
-          return nextRelease;
+          return loadStoreLookup(nextRelease).then(function (lookup) {
+            lastLookup = lookup;
+            render({
+              me: me,
+              draft: currentDraft,
+              release: nextRelease,
+              analytics: analytics.ok ? analytics.data : {},
+              error: nextError,
+              lookup: lookup,
+            });
+            return nextRelease;
+          });
         }
         if (release && queryId() && String(release.uuid).toLowerCase() === queryId().toLowerCase() && release.artwork_url == null) {
           return getJson(RELEASES_URL + '/' + encodeURIComponent(release.uuid)).then(function (one) {
@@ -1811,6 +1916,7 @@
   }
 
   var lastEdit = { me: null, draft: {}, release: null, analytics: {} };
+  var lastLookup = null;
   var editClosed = false;
 
   function openEdit(opts) {
@@ -3009,8 +3115,8 @@
     })[0]) || {};
     var showStats = step === 'live';
     return {
-      streams: showStats && scoped.streams != null ? scoped.streams : (showStats ? summary.total_streams : 0),
-      earnings: showStats && scoped.revenue_usd != null ? scoped.revenue_usd : (showStats ? summary.total_revenue_usd : 0),
+      streams: showStats ? reportedStreams(analytics, scoped.streams) : NOT_REPORTED,
+      earnings: showStats ? reportedMoney(analytics, scoped.revenue_usd) : NOT_REPORTED,
     };
   }
 
@@ -3024,13 +3130,13 @@
     var step = statusStep(release, draft);
     var stats = releaseStats(release, draft, analytics);
     var rows = ((analytics.dsps) || []).map(function (row) {
-      return [row.dsp || row.name || 'Store', formatCount(row.streams), row.revenue_usd == null ? formatMoney(0) : formatMoney(row.revenue_usd)];
+      return [row.dsp || row.name || 'Store', row.streams == null ? NOT_REPORTED : formatCount(row.streams), row.revenue_usd == null ? NOT_REPORTED : formatMoney(row.revenue_usd)];
     });
     var fields = [{ label: 'Title', value: release.title || 'Untitled' }];
     if (artist) fields.push({ label: 'Artist', value: artist });
     fields.push({ label: 'Status', value: statusLabel(step) });
-    fields.push({ label: 'Streams', value: formatCount(stats.streams) });
-    fields.push({ label: 'Earnings', value: formatMoney(stats.earnings) });
+    fields.push({ label: 'Streams', value: stats.streams });
+    fields.push({ label: 'Earnings', value: stats.earnings });
     return {
       title: 'PLAIGROUND',
       subtitle: 'Release statement',

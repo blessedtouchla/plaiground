@@ -416,3 +416,11 @@ CREATE TABLE IF NOT EXISTS song_rate_hits (
   updated_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (ip_key, kind, window_ms, bucket)
 );
+
+-- Public UPC / ISRC / delivery-id store lookups. Refresh at most once a day.
+CREATE TABLE IF NOT EXISTS store_lookup_cache (
+  cache_key text PRIMARY KEY,
+  kind text NOT NULL,
+  payload jsonb NOT NULL,
+  checked_at timestamptz NOT NULL DEFAULT now()
+);
