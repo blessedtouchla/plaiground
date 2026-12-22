@@ -23,6 +23,7 @@ const LOGGED_IN_PAGES = [
   'chart-push.html',
   'streaming-push.html',
   'social-push.html',
+  'billboards.html',
   'video-collect.html',
   'how.html',
   'library.html',

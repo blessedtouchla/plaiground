@@ -412,7 +412,7 @@ function runStatic() {
   assert.ok(/body\.app \.plai-bubble-row[\s\S]*?display:\s*none/.test(css), 'signed-in app hides floating Talk/Text pills');
   assert.ok(!read('upload.html').includes('data-plai-coach-float'), 'signed-in submit must not get the landing girl');
   assert.ok(!read('upload.html').includes('plai-avatar.png'), 'signed-in submit must not load the girl PNG');
-  ['dashboard.html', 'faq.html', 'earnings.html', 'boosts.html', 'chart-push.html', 'streaming-push.html', 'social-push.html', 'video-collect.html'].forEach(function (file) {
+  ['dashboard.html', 'faq.html', 'earnings.html', 'boosts.html', 'chart-push.html', 'streaming-push.html', 'social-push.html', 'billboards.html', 'video-collect.html'].forEach(function (file) {
     const html = read(file);
     assert.ok(html.includes('plai-bubble.js'), file + ' must load Talk/Text Plai');
   });
