@@ -3535,7 +3535,7 @@ body:not(.app) > .app-main > .topbar { display: none; }
   --hub-purple: #782fb1;
   --hub-magenta: #782FB1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -3554,7 +3554,7 @@ body:not(.app) > .app-main > .topbar { display: none; }
   min-width: 0;
   min-height: 100%;
   color: inherit;
-  cursor: pointer;
+  cursor: default;
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 .boost-hub-card.is-gold {
@@ -3578,6 +3578,11 @@ body:not(.app) > .app-main > .topbar { display: none; }
   --hub-ink: #ffffff;
   --hub-glow: rgba(208, 48, 131, 0.32);
 }
+.boost-hub-card.is-billboard {
+  --hub-accent: var(--hub-gold);
+  --hub-ink: #000000;
+  --hub-glow: rgba(243, 203, 71, 0.28);
+}
 .boost-hub-card h3 {
   color: var(--hub-title);
   font-size: 1.15rem;
@@ -3589,7 +3594,8 @@ body:not(.app) > .app-main > .topbar { display: none; }
   font-size: 14px;
   overflow-wrap: anywhere;
 }
-.boost-hub-card .not-sale {
+.boost-hub-card .not-sale,
+.boost-hub-card .boost-request {
   margin-top: auto;
   padding-top: 16px;
   color: var(--hub-gold);
@@ -3616,7 +3622,8 @@ body:not(.app) > .app-main > .topbar { display: none; }
   font-weight: 800;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  pointer-events: none;
+  pointer-events: auto;
+  text-decoration: none;
 }
 .boost-hub-chevron {
   display: inline-block;
@@ -3701,6 +3708,35 @@ body:not(.app) > .app-main > .topbar { display: none; }
   color: var(--gold);
   font-weight: 700;
   font-size: 13px;
+}
+.boost-request {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 800;
+  text-decoration: none;
+}
+.boost-request:hover,
+.boost-request:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.boost-option .boost-request,
+.boost-explainer .boost-request {
+  margin-top: 14px;
+}
+.boost-request-note {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 640px;
+}
+.boost-request-note .boost-request {
+  display: inline-block;
+  margin: 0 10px 8px 0;
 }
 @media (max-width: 1180px) {
   .boost-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

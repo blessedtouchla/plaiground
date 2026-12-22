@@ -471,6 +471,7 @@ function run() {
     'chart-push.html',
     'streaming-push.html',
     'social-push.html',
+    'billboards.html',
     'video-collect.html',
     'review.html',
     'submitted.html',

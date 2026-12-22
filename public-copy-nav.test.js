@@ -27,6 +27,7 @@ const APP_PAGES = [
   'chart-push.html',
   'streaming-push.html',
   'social-push.html',
+  'billboards.html',
   'video-collect.html',
   'publishing-register.html',
   'faq.html',
@@ -417,8 +418,8 @@ function run() {
   assert.ok(/Grow Your Music/i.test(boosts), 'boosts.html stays a marketing dashboard');
   assert.ok(!/data-require-paid/i.test(boosts), 'boosts.html must not dump Basic to Pick a plan');
   assert.ok(/data-require-membership="true"/i.test(boosts), 'boosts.html stays a signed-in page');
-  assert.ok(boosts.includes('data-boost-hub'), 'boosts.html is the four-card Boost hub');
-  assert.ok(/Chart Push/.test(boosts) && /Streaming Push/.test(boosts) && /Social Push/.test(boosts) && /Video Collect/.test(boosts), 'hub lists the four live package titles');
+  assert.ok(boosts.includes('data-boost-hub'), 'boosts.html is the Boost hub');
+  assert.ok(/Chart Push/.test(boosts) && /Streaming Push/.test(boosts) && /Social Push/.test(boosts) && /Billboards/.test(boosts) && /Video Collect/.test(boosts), 'hub lists the live package titles');
   assert.ok(/Boosts are open to every artist/i.test(boosts), 'Boosts are open to every artist');
   assert.ok(/Every signed-in artist can add a Boost/i.test(boosts), 'Boost lock is not a plan gate');
 
