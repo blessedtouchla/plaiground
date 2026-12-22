@@ -1984,7 +1984,9 @@
   function firePixel(name) {
     var eventName = String(name || "").trim();
     if (!PIXEL_NAMES[eventName] || !adsAllowed()) return;
-    if (window.fbq && window.PlaigroundPixel.meta) window.fbq("track", eventName);
+    if (window.PlaigroundMetaPixel && window.PlaigroundMetaPixel.track) {
+      if (eventName !== "PageView") window.PlaigroundMetaPixel.track(eventName);
+    } else if (window.fbq && window.PlaigroundPixel.meta) window.fbq("track", eventName);
     if (window.ttq && window.ttq.track && window.PlaigroundPixel.tiktok) {
       if (eventName === "PageView") window.ttq.page();
       else window.ttq.track(TIKTOK_NAMES[eventName]);
@@ -2012,7 +2014,7 @@
     var route = pixelRouteKey();
     if (!route || route === lastPixelRoute) return;
     lastPixelRoute = route;
-    if (window.fbq && window.PlaigroundPixel.meta) window.fbq("track", "PageView");
+    if (!(window.PlaigroundMetaPixel && window.PlaigroundMetaPixel.track) && window.fbq && window.PlaigroundPixel.meta) window.fbq("track", "PageView");
     if (window.ttq && window.ttq.page && window.PlaigroundPixel.tiktok) window.ttq.page();
     if (window.gtag && window.PlaigroundPixel.ga4) {
       var pagePath = route;
@@ -2161,11 +2163,46 @@
     window.PlaigroundPixel.ga4 = id;
   }
 
+  function helperMetaId() {
+    try {
+      if (window.PlaigroundMetaPixel && typeof window.PlaigroundMetaPixel.pixelId === "function") {
+        return String(window.PlaigroundMetaPixel.pixelId() || "").trim();
+      }
+    } catch (err) {}
+    return "";
+  }
+
+  function loadMetaHelper(done) {
+    if (window.PlaigroundMetaPixel) {
+      done();
+      return;
+    }
+    var existing = document.querySelector && document.querySelector('script[src*="meta-pixel.js"]');
+    if (existing) {
+      existing.addEventListener("load", done);
+      existing.addEventListener("error", done);
+      return;
+    }
+    if (!document.createElement) {
+      done();
+      return;
+    }
+    var script = document.createElement("script");
+    script.src = "/meta-pixel.js?v=20261222ads";
+    script.async = false;
+    script.onload = done;
+    script.onerror = done;
+    (document.head || document.documentElement).appendChild(script);
+  }
+
   function loadAdsPixels() {
     if (!adsAllowed()) return;
     function apply(data) {
       data = data || {};
-      var meta = pixelIdOk(data.pixel_id) ? String(data.pixel_id).trim() : META_FALLBACK;
+      var helperId = helperMetaId();
+      var meta = "";
+      if (window.PlaigroundMetaPixel) meta = helperId;
+      else meta = pixelIdOk(data.pixel_id) ? String(data.pixel_id).trim() : META_FALLBACK;
       var ga4 = ga4IdOk(data.ga4_measurement_id) ? String(data.ga4_measurement_id).trim() : GA4_FALLBACK;
       if (pixelIdOk(meta)) injectMetaPixel(meta);
       if (tiktokIdOk(data.tiktok_pixel_id)) injectTikTokPixel(data.tiktok_pixel_id);
@@ -2175,16 +2212,19 @@
       consumeSignupPixel();
       drainPixelQueue();
     }
-    if (!window.fetch) {
-      apply({});
-      return;
+    function afterHelper() {
+      if (!window.fetch) {
+        apply({});
+        return;
+      }
+      fetch("/api/auth/pixel", { credentials: "same-origin", headers: { Accept: "application/json" } })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; });
+        })
+        .then(apply)
+        .catch(function () { apply({}); });
     }
-    fetch("/api/auth/pixel", { credentials: "same-origin", headers: { Accept: "application/json" } })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; });
-      })
-      .then(apply)
-      .catch(function () { apply({}); });
+    loadMetaHelper(afterHelper);
   }
   /* end-launch-pixels */
 
@@ -2213,7 +2253,7 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     if (!document.querySelector('script[src*="/funnel-analytics.js"]')) {
       var events = document.createElement('script');
-      events.src = '/funnel-analytics.js?v=20261111funnel';
+      events.src = '/funnel-analytics.js?v=20261222hobby';
       events.async = false;
       (document.head || document.documentElement).appendChild(events);
     }

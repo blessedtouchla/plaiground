@@ -211,6 +211,7 @@
   <script src="membership.js"></script>
   <script src="roadmap-account.js?v=20260930r1"></script>
   <script src="lyrics-account.js?v=20261005ly1"></script>
+  <script src="/meta-pixel.js?v=20261222ads"></script>
   <script src="site.js?v=20261024acc1"></script>
   <script src="plai-bubble.js" defer></script>
   <script>
@@ -386,13 +387,14 @@
             sessionStorage.setItem('plaigroundMailSent', result.data.mail_sent ? '1' : '0');
             sessionStorage.setItem('plaigroundCompleteRegistration', '1');
           } catch (err) {}
+          if (window.PlaigroundMetaPixel && window.PlaigroundMetaPixel.track) {
+            window.PlaigroundMetaPixel.track('CompleteRegistration');
+          }
           if (window.PlaigroundPixel && window.PlaigroundPixel.track) {
             window.PlaigroundPixel.track('CompleteRegistration');
           }
           if (window.PlaigroundAnalytics && window.PlaigroundAnalytics.track) {
             window.PlaigroundAnalytics.track('signup_completed', { surface: 'signup' });
-          } else if (window.va) {
-            window.va('event', { name: 'signup_completed', data: { surface: 'signup' } });
           }
           window.location.href = 'confirm.html';
         }).catch(function () {
