@@ -1,6 +1,6 @@
 # Vercel Web Analytics events
 
-The public and app pages load `/_vercel/insights/script.js` (from `site.js`, the Song Lab page, or the page itself). Custom events go through `window.va('event', …)` in `funnel-analytics.js`. The catalog page at `analytics.html` keeps its own `analytics.js`.
+The public and app pages load `/_vercel/insights/script.js` (from `site.js`, the Song Lab page, or the page itself). That script records standard page views. Custom events through `window.va('event', …)` need a paid Vercel plan and return HTTP 402 on Hobby, so `funnel-analytics.js` keeps the in-page `PlaigroundAnalytics.track` API and does not send those custom events. The catalog page at `analytics.html` keeps its own `analytics.js`.
 
 The owner still has to turn on **Web Analytics** in the Vercel project dashboard. Until that switch is on, the script does not store page views or these events. This branch does not change Vercel project settings.
 

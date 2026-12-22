@@ -48,9 +48,9 @@
   function track(name, data) {
     var eventName = token(name);
     if (!NAMES[eventName]) return;
-    try {
-      root.va('event', { name: eventName, data: clean(data) });
-    } catch (err) {}
+    // Hobby Web Analytics rejects custom events with HTTP 402.
+    // Keep this function so callers stay safe. Page views still use the insights script.
+    void data;
   }
 
   function labelOf(node) {
