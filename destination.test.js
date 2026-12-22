@@ -313,9 +313,8 @@ function runPage() {
   assert.ok(!/PLAIGROUND Autopilot/.test(added));
   assert.ok(!/\$/.test(added), 'no dollar amounts');
   assert.ok(!/\bAI music\b/i.test(html));
-  assert.ok(/data-nav-group="roadmap"[\s\S]*href="\/destination">Roadmap<\/a>/.test(nav), 'Roadmap is the public nav link to /destination');
-  assert.ok(nav.indexOf('data-nav-group="roadmap"') < nav.indexOf('data-nav-group="product"'), 'Roadmap is the first public nav item');
-  assert.ok(/<h4>After upload<\/h4>[\s\S]*href="\/destination">Route map<\/a>/.test(footer), 'footer lists the route map under After upload');
+  assert.ok(/href="\/destination">Roadmap<\/a>/.test(footer), 'footer lists the roadmap under Learn');
+  assert.ok(nav.indexOf('data-nav-group="song-lab"') < nav.indexOf('data-nav-group="release"'), 'Song Lab is the first public nav item');
   assert.ok(html.includes('id="dest-go"'));
   assert.ok(html.includes('signup.html?plan=basic'));
   assert.ok(html.includes('id="dest-save"'));

@@ -18,17 +18,65 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261007polish" />
+  <link rel="stylesheet" href="site.css?v=20261222menu" />
   <link rel="stylesheet" href="guide.css?v=20261007sec" />
   <link rel="stylesheet" href="copyright.css?v=20261007copy" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PLAIGROUND", "url": "https://www.wannaplai.com/", "logo": "https://www.wannaplai.com/assets/plaiground-logo.png", "sameAs": ["https://www.instagram.com/plaigroundmusic/"]}</script>
 </head>
 <body class="guide-page">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/index.html" aria-label="PLAIGROUND"><img src="/assets/plaiground-logo.png" alt="PLAIGROUND" /></a>
+      <nav class="nav-links" aria-label="Primary" data-nav-sections="1" data-home-groups="1" data-clean-nav="1">
+        <div class="nav-group nav-group-link" data-nav-group="song-lab">
+          <a href="/song-lab">Song Lab</a>
+        </div>
+        <div class="nav-group nav-group-link" data-nav-group="cover-art">
+          <a href="/cover-art">Cover Art</a>
+        </div>
+        <div class="nav-group nav-group-link" data-nav-group="battle-bot">
+          <a href="/battle-bot">Battle the Bot</a>
+        </div>
+        <div class="nav-group nav-group-link" data-nav-group="contracts">
+          <a href="/contracts">Contracts</a>
+        </div>
+        <div class="nav-group" data-nav-group="release">
+          <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-group-release">Release</button>
+          <div class="nav-group-menu" id="nav-group-release">
+            <a href="/signup">Release a song</a>
+            <a href="/copyright">Copyright &amp; Publishing</a>
+            <a href="/boosts">Boosts</a>
+            <a href="/how-it-works">How it works</a>
+            <a href="/artist-services.html">Artist services</a>
+          </div>
+        </div>
+        <div class="nav-group nav-group-link" data-nav-group="listen">
+          <a class="nav-siqa" href="/charts" style="color:#F3CB47">SIQA Charts</a>
+        </div>
+        <div class="nav-group nav-group-link" data-nav-group="stories">
+          <a href="/blog">Blog</a>
+        </div>
+      </nav>
+      <div class="public-header-tools">
+        <a class="login public-header-login" href="/login.html">Log in</a>
+        <button type="button" class="menu-toggle public-menu-toggle" aria-expanded="false" aria-label="Open menu" aria-controls="public-menu">
+          <span class="menu-toggle-bars" aria-hidden="true"></span>
+          <span class="menu-toggle-text">Menu</span>
+        </button>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-gold btn-sm" href="/signup.html">Join free</a>
+      </div>
+    </div>
+  </header>
+
   <main class="guide" data-protect>
-    <header class="guide-top">
-      <img class="guide-mark" src="assets/plaiground-logo.png" alt="PLAIGROUND" />
-      <a class="guide-skip" href="/destination">Skip</a>
-    </header>
+    <nav class="hub-tabs" aria-label="Copyright and publishing">
+      <a href="/publishing">Publishing registration</a>
+      <a href="/ipi-guide">Free IPI guide</a>
+      <a href="/claim">Claim my human parts</a>
+      <a href="/qualify">Is my song ready?</a>
+    </nav>
     <div class="guide-progress">
       <div class="guide-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-label="Copyright progress" data-protect-bar>
         <div class="guide-progress-fill" data-protect-fill></div>
@@ -47,5 +95,75 @@
   <script src="copyright.js?v=20261007copy"></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script src="/plai-ask.js" defer></script>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid" data-footer-journey="1">
+        <div class="footer-brand">
+          <a class="logo" href="/index.html" aria-label="PLAIGROUND"><img loading="lazy" decoding="async" src="/assets/plaiground-logo.png" alt="PLAIGROUND" /></a>
+          <p>Autopilot for your music career.</p>
+        </div>
+        <div class="footer-col" data-footer-journey="create">
+          <h4>Create</h4>
+          <a href="/song-lab">Song Lab</a>
+          <a href="/cover-art">Cover Art</a>
+          <a href="/battle-bot">Battle the Bot</a>
+          <a href="/spark">What's hot</a>
+        </div>
+        <div class="footer-col" data-footer-journey="release">
+          <h4>Release</h4>
+          <a href="/signup">Release a song</a>
+          <a href="/copyright">Copyright &amp; Publishing</a>
+          <a href="/boosts">Boosts</a>
+          <a href="/how-it-works">How it works</a>
+        </div>
+        <div class="footer-col" data-footer-journey="contracts">
+          <h4>Contracts</h4>
+          <a href="/contracts">Contracts</a>
+        </div>
+        <div class="footer-col" data-footer-journey="artist">
+          <h4>Artist services</h4>
+          <a href="/ar">A&amp;R</a>
+          <a href="/epk-maker">EPK</a>
+          <a href="/persona">Artist Development</a>
+          <a href="/#get-booked-form" data-get-booked>Get booked</a>
+          <a href="/release-week">Release week</a>
+          <a href="/research">Research</a>
+        </div>
+        <div class="footer-col" data-footer-journey="learn">
+          <h4>Learn</h4>
+          <a href="/royalties">How you get paid</a>
+          <a href="/transparency">Transparency</a>
+          <a href="/destination">Roadmap</a>
+          <a href="/faq">FAQ</a>
+          <a href="/charts">SIQA Charts</a>
+        </div>
+        <div class="footer-col" data-footer-journey="trust">
+          <h4>Trust</h4>
+          <a href="/transparency">Transparency</a>
+          <a href="/faq">FAQ</a>
+        </div>
+        <div class="footer-col" data-footer-journey="company">
+          <h4>Company</h4>
+          <a href="/about">About us</a>
+          <a href="/blog">Blog</a>
+          <a href="/contact">Contact us</a>
+          <a href="https://www.plainow.com" target="_blank" rel="noopener">PLAINOW</a>
+        </div>
+        <div class="footer-col" data-footer-journey="legal">
+          <h4>Legal</h4>
+          <a href="/terms">Terms of Service</a>
+          <a href="/rights">Rights Attestation</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+        <div class="footer-col" data-footer-journey="account">
+          <h4>Account</h4>
+          <a href="/login.html">Sign in</a>
+          <a href="/signup.html">Create account</a>
+        </div>
+      </div>
+      <p class="copy">© 2026 PLAIGROUND LLC</p>
+    </div>
+  </footer>
+  <script src="/site.js?v=20261222menu"></script>
 </body>
 </html>

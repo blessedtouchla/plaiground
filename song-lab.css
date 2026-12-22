@@ -584,6 +584,9 @@ body.song-lab-notebook.on-home #screen-home { display: block; }
   gap: 12px;
   padding: 14px 16px 4px;
 }
+@media (min-width: 720px) {
+  .lab-tools { grid-template-columns: 1fr 1fr; }
+}
 .lab-tool {
   display: flex;
   align-items: center;

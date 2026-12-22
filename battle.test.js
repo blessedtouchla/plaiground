@@ -504,10 +504,10 @@ function runPage() {
   assert.ok(js.includes('Write exactly 4 lines'));
   assert.ok(js.includes('REMIX_CAP = 3'));
   assert.ok(js.includes('rounds: ROUNDS'));
-  assert.ok(!/battle/i.test(nav), 'the battle page nav does not link to itself');
-  assert.ok(/<h4>Create<\/h4>[\s\S]*href="\/battle">Battle<\/a>/.test(footer), 'battle page footer lists Battle with the other Create tools');
+  assert.ok(/href="\/battle-bot">Battle the Bot<\/a>/.test(nav), 'the battle page nav lists Battle the Bot');
+  assert.ok(/<h4>Create<\/h4>[\s\S]*href="\/battle-bot">Battle the Bot<\/a>/.test(footer), 'battle page footer lists Battle the Bot with the other Create tools');
   assert.ok(!/battle\.html/i.test(footer));
-  assert.ok(index.includes('href="/battle">Battle</a>'));
+  assert.ok(index.includes('href="/battle-bot">Battle the Bot</a>'));
   assert.ok(!index.includes('battle.html'));
   assert.ok((vercel.rewrites || []).some(function (row) {
     return row.source === '/battle' && row.destination === '/battle.html';
@@ -532,8 +532,8 @@ function runPage() {
     const page = read(file);
     const pageNav = page.match(/<nav class="nav-links"[\s\S]*?<\/nav>/);
     const pageFooter = page.match(/<footer[\s\S]*?<\/footer>/);
-    assert.ok(!pageNav || !/\/battle/.test(pageNav[0]), file + ' nav stays clear of battle');
-    assert.ok(pageFooter && /href="\/battle">Battle<\/a>/.test(pageFooter[0]) && !/battle\.html/.test(pageFooter[0]), file + ' footer lists Battle under Create');
+    assert.ok(!pageNav || /href="\/battle-bot">Battle the Bot<\/a>/.test(pageNav[0]), file + ' nav lists Battle the Bot');
+    assert.ok(pageFooter && /href="\/battle-bot">Battle the Bot<\/a>/.test(pageFooter[0]) && !/battle\.html/.test(pageFooter[0]), file + ' footer lists Battle the Bot under Create');
   });
   const helperJs = read('song-helper.js');
   assert.ok(helperJs.includes("params.get('from') !== 'battle'"));

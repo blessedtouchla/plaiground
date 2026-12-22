@@ -1409,7 +1409,7 @@ function runExperience() {
   assert.ok(v2.includes('Send it to release') && v2.includes('Write another') && v2.includes('Replay'), 'reveal actions stay');
   assert.ok(v2.includes('Your draft is ready.'), 'reveal line stays');
   assert.ok(css.includes('prefers-reduced-motion: reduce'), 'motion yields when asked');
-  assert.ok(html.includes('href="/battle"'), 'Battle link stays');
+  assert.ok(html.includes('href="/battle-bot"'), 'Battle the Bot link stays');
   const fresh = [
     'Ask it in your own words.',
     'Your draft is ready.',
