@@ -33,51 +33,51 @@
     <a class="who" href="settings.html"><span class="avatar" data-account-avatar>PG</span> <span data-account-who>Hi there</span></a>
   </div>
   <main class="page wrap-wide upload-page">
-    <h1 class="upload-hero" data-upload-kicker>Submit a song</h1>
+    <h1 class="upload-hero" data-upload-kicker data-i18n="upload.submit">Submit a song</h1>
     <div class="upload-progress-row">
-      <nav class="stepper" aria-label="Release progress">
-        <a class="st on" href="upload.html" aria-current="step"><b>Upload</b></a>
-        <a class="st" href="attest.html"><b>Attest</b></a>
-        <a class="st upload-step-splits sr-only" href="split-sheet.html"><b>Splits</b></a>
-        <a class="st" href="review.html"><b>Review</b></a>
+      <nav class="stepper" aria-label="Release progress" data-i18n-aria="upload.progress">
+        <a class="st on" href="upload.html" aria-current="step"><b data-i18n="upload.upload">Upload</b></a>
+        <a class="st" href="attest.html"><b data-i18n="upload.attest">Attest</b></a>
+        <a class="st upload-step-splits sr-only" href="split-sheet.html"><b data-i18n="upload.splits">Splits</b></a>
+        <a class="st" href="review.html"><b data-i18n="upload.review">Review</b></a>
       </nav>
       <div class="upload-leave-actions">
-        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-cancel aria-label="Cancel" title="Cancel">
+        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-cancel aria-label="Cancel" title="Cancel" data-i18n-aria="upload.cancel" data-i18n-title="upload.cancel">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6"/></svg>
         </button>
-        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-start-over aria-label="Start over" title="Start over">
+        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-start-over aria-label="Start over" title="Start over" data-i18n-aria="upload.startOver" data-i18n-title="upload.startOver">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.6 6A3.6 3.6 0 1 1 8.4 3.1"/><path d="M8.1 1.6v2.2h2.2"/></svg>
         </button>
       </div>
     </div>
-    <p class="upload-page-label sr-only" data-upload-heading>Upload</p>
+    <p class="upload-page-label sr-only" data-upload-heading data-i18n="upload.upload">Upload</p>
 
     <section class="upload-type-line" data-release-type>
       <h3 class="sr-only">Release type</h3>
       <div class="upload-type-toggle" data-type-toggle>
-        <a class="on" href="upload.html" data-type="single">Single</a>
-        <a href="upload.html?type=album" data-type="album">Album</a>
+        <a class="on" href="upload.html" data-type="single" data-i18n="upload.single">Single</a>
+        <a href="upload.html?type=album" data-type="album" data-i18n="upload.album">Album</a>
       </div>
-      <p class="hint" data-album-hint hidden>An album is one store release with multiple tracks under the same artist. Open to every artist.</p>
+      <p class="hint" data-album-hint hidden data-i18n="upload.albumHint">An album is one store release with multiple tracks under the same artist. Open to every artist.</p>
       <p class="hint resume-draft" data-resume-draft hidden>
-        <span data-resume-draft-title>A saved album is on this device.</span>
-        <button type="button" data-resume-draft-go>Resume draft</button>
-        <button type="button" data-start-new>Start new</button>
+        <span data-resume-draft-title data-i18n="upload.saved">A saved album is on this device.</span>
+        <button type="button" data-resume-draft-go data-i18n="upload.resume">Resume draft</button>
+        <button type="button" data-start-new data-i18n="upload.startNew">Start new</button>
       </p>
     </section>
 
     <section class="flow-card upload-quiet-card" data-album-count hidden>
-      <h3>How many songs?</h3>
-      <p class="hint">Pick the track count first. Audio rows show after that.</p>
+      <h3 data-i18n="upload.howMany">How many songs?</h3>
+      <p class="hint" data-i18n="upload.pickCount">Pick the track count first. Audio rows show after that.</p>
       <div class="field" style="max-width:220px">
-        <label for="tg-album-count">Songs / tracks</label>
-        <input id="tg-album-count" type="number" min="1" step="1" inputmode="numeric" data-album-count-input placeholder="e.g. 4" autocomplete="off" />
+        <label for="tg-album-count" data-i18n="upload.tracks">Songs / tracks</label>
+        <input id="tg-album-count" type="number" min="1" step="1" inputmode="numeric" data-album-count-input placeholder="e.g. 4" data-i18n-placeholder="upload.trackPh" autocomplete="off" />
       </div>
-      <p style="margin-top:16px"><button class="btn btn-purple btn-sm" type="button" data-album-count-go>Set track count</button></p>
+      <p style="margin-top:16px"><button class="btn btn-purple btn-sm" type="button" data-album-count-go data-i18n="upload.setCount">Set track count</button></p>
       <div class="upload-limit" data-album-pro-upgrade hidden>
-        <p>Albums are included with your free account. Nothing is charged to submit. All free, all ways.</p>
+        <p data-i18n="upload.albumsFree">Albums are included with your free account. Nothing is charged to submit. All free, all ways.</p>
         <p class="hero-ctas" style="margin:12px 0 0">
-          <a class="btn btn-purple btn-sm" data-album-pro-confirm href="signup.html">Create your free account</a>
+          <a class="btn btn-purple btn-sm" data-album-pro-confirm href="signup.html" data-i18n="upload.createAccount">Create your free account</a>
         </p>
       </div>
     </section>
@@ -85,32 +85,32 @@
     <section class="release-stage" data-release-stage>
       <p class="release-stage-progress sr-only">Building your release<span>Audio · Cover · Credits · Send</span></p>
       <div class="release-stage-board">
-        <button type="button" class="stage-chip chip-audio" data-stage-chip="audio" data-stage-pick="audio">Add audio</button>
-        <button type="button" class="stage-chip chip-cover" data-stage-chip="cover" data-art-pick>Add cover</button>
+        <button type="button" class="stage-chip chip-audio" data-stage-chip="audio" data-stage-pick="audio" data-i18n="upload.addAudio">Add audio</button>
+        <button type="button" class="stage-chip chip-cover" data-stage-chip="cover" data-art-pick data-i18n="upload.addCover">Add cover</button>
         <div class="release-stage-hero">
           <div class="release-sleeve is-empty" id="upload-cover" data-release-sleeve data-stage-drop>
             <div class="release-sleeve-disc" aria-hidden="true"></div>
-            <div class="art release-sleeve-face" role="button" tabindex="0" aria-label="Add cover art" data-art-box data-stage-pick="cover"></div>
+            <div class="art release-sleeve-face" role="button" tabindex="0" aria-label="Add cover art" data-i18n-aria="upload.coverAria" data-art-box data-stage-pick="cover"></div>
           </div>
           <div class="cover-reposition" data-cover-reposition hidden>
             <div class="cover-reposition-row">
-              <p class="cover-reposition-hint" id="cover-reposition-hint">Drag to reposition</p>
-              <button type="button" class="cover-reposition-reset" data-cover-reset>Reset</button>
+              <p class="cover-reposition-hint" id="cover-reposition-hint" data-i18n="upload.reposition">Drag to reposition</p>
+              <button type="button" class="cover-reposition-reset" data-cover-reset data-i18n="upload.reset">Reset</button>
             </div>
             <label class="cover-reposition-zoom">
-              <span class="sr-only">Zoom</span>
-              <input type="range" data-cover-zoom min="1" max="4" step="0.01" value="1" aria-label="Zoom" />
+              <span class="sr-only" data-i18n="upload.zoom">Zoom</span>
+              <input type="range" data-cover-zoom min="1" max="4" step="0.01" value="1" aria-label="Zoom" data-i18n-aria="upload.zoom" />
             </label>
           </div>
           <p class="release-sleeve-actions">
-            <button class="btn btn-ghost btn-sm" type="button" data-cover-make>Create cover with AI <span class="credit-tag">1 credit</span></button>
-            <button class="btn btn-ghost btn-sm" type="button" data-art-clear hidden>Clear</button>
-            <button class="btn btn-purple btn-sm" type="button" data-art-resize hidden>Resize for me</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-cover-make><span data-i18n="upload.makeCover">Create cover with AI </span><span class="credit-tag" data-i18n="upload.credit">1 credit</span></button>
+            <button class="btn btn-ghost btn-sm" type="button" data-art-clear hidden data-i18n="upload.clear">Clear</button>
+            <button class="btn btn-purple btn-sm" type="button" data-art-resize hidden data-i18n="upload.resize">Resize for me</button>
           </p>
           <p class="hint" data-cover-make-status hidden></p>
           <div class="field upload-title-field">
-            <label for="tg-title" data-title-label>Song title</label>
-            <input id="tg-title" name="release-title" type="text" value="" placeholder="Song title" autocomplete="off" />
+            <label for="tg-title" data-title-label data-i18n="upload.songTitle">Song title</label>
+            <input id="tg-title" name="release-title" type="text" value="" placeholder="Song title" data-i18n-placeholder="upload.titlePh" autocomplete="off" />
             <p class="hint" id="title-check-msg" hidden></p>
           </div>
           <p class="release-sleeve-title sr-only" data-stage-title aria-hidden="true"></p>
@@ -129,39 +129,39 @@
             <h3 class="sr-only">Upload your audio</h3>
             <label class="release-stage-drop audio-drop" data-audio-drop data-stage-pick="audio" for="tg-audio-file">
               <span class="upload-audio-splat" aria-hidden="true"></span>
-              <span class="sr-only">Drop WAV, FLAC, or MP3 here</span>
+              <span class="sr-only" data-i18n="upload.dropAudio">Drop WAV, FLAC, or MP3 here</span>
               <input id="tg-audio-file" type="file" accept=".mp3,.wav,.flac" hidden data-audio-input />
             </label>
             <div class="audio-bar" data-audio-preview hidden>
               <div>
-                <b data-audio-name>No file selected</b>
+                <b data-audio-name data-i18n="upload.noFile">No file selected</b>
                 <div style="color:var(--muted);font-size:12px" data-audio-meta></div>
               </div>
               <audio data-audio-player controls preload="metadata"></audio>
-              <button class="btn btn-ghost btn-sm" type="button" data-audio-clear>Clear</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-audio-clear data-i18n="upload.clear">Clear</button>
             </div>
-            <p class="hint upload-stage-caption" data-audio-preview-hint hidden>Preview</p>
+            <p class="hint upload-stage-caption" data-audio-preview-hint hidden data-i18n="upload.preview">Preview</p>
             <div class="upload-opt-toggles">
               <label class="toggle-line" for="tg-instrumental">
                 <input id="tg-instrumental" class="toggle-input" name="release-instrumental" type="checkbox" role="switch" aria-checked="false" />
                 <span class="toggle" aria-hidden="true"></span>
-                <span>Instrumental</span>
+                <span data-i18n="upload.instrumental">Instrumental</span>
               </label>
               <label class="toggle-line" for="tg-lyrics-open" data-lyrics-open-wrap>
                 <input id="tg-lyrics-open" class="toggle-input" name="release-add-lyrics" type="checkbox" role="switch" aria-checked="false" data-lyrics-open aria-expanded="false" aria-controls="tg-lyrics-panel" />
                 <span class="toggle" aria-hidden="true"></span>
-                <span>Add lyrics</span>
+                <span data-i18n="upload.addLyrics">Add lyrics</span>
               </label>
-              <p class="hint upload-opt-hint">Optional</p>
+              <p class="hint upload-opt-hint" data-i18n="upload.optional">Optional</p>
             </div>
             <div class="flow-card field lyrics-field upload-lyrics-card" id="tg-lyrics-panel" data-lyrics-field hidden>
-              <label for="tg-lyrics">Lyrics</label>
-              <textarea id="tg-lyrics" name="release-lyrics" rows="8" placeholder="Type or paste lyrics" autocomplete="off"></textarea>
+              <label for="tg-lyrics" data-i18n="upload.lyrics">Lyrics</label>
+              <textarea id="tg-lyrics" name="release-lyrics" rows="8" placeholder="Type or paste lyrics" data-i18n-placeholder="upload.lyricsPh" autocomplete="off"></textarea>
               <p class="lyrics-tools">
-                <button class="btn btn-ghost btn-sm" type="button" data-lyrics-transcribe>Use AI to transcribe <span class="credit-tag">1 credit</span></button>
+                <button class="btn btn-ghost btn-sm" type="button" data-lyrics-transcribe><span data-i18n="upload.transcribe">Use AI to transcribe </span><span class="credit-tag" data-i18n="upload.credit">1 credit</span></button>
               </p>
               <p class="hint" data-lyrics-status hidden></p>
-              <p class="hint">Paste lyrics, or transcribe the audio and edit them before you submit. Lyrics save with this release.</p>
+              <p class="hint" data-i18n="upload.lyricsHint">Paste lyrics, or transcribe the audio and edit them before you submit. Lyrics save with this release.</p>
             </div>
           </div>
         </div>
@@ -171,62 +171,62 @@
     <section class="flow-card" data-album-tracks hidden>
       <div class="head-row">
         <div>
-          <h3>Tracks</h3>
-          <p class="hint" style="margin:6px 0 0">Add, reorder, or remove tracks after you set the count. Each track needs its own audio and title.</p>
+          <h3 data-i18n="upload.tracksH">Tracks</h3>
+          <p class="hint" style="margin:6px 0 0" data-i18n="upload.tracksHint">Add, reorder, or remove tracks after you set the count. Each track needs its own audio and title.</p>
         </div>
-        <button class="btn btn-ghost btn-sm" type="button" data-add-track>Add track</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-add-track data-i18n="upload.addTrack">Add track</button>
       </div>
       <div data-track-list></div>
     </section>
 
     <section class="flow-card upload-credits-card" id="upload-credits" data-upload-artist data-upload-credits>
-      <h3>Artist</h3>
-      <p class="hint" data-artist-copy>Choose who this song is released under. Profiles hold photo, bio, and genres.</p>
+      <h3 data-i18n="upload.artist">Artist</h3>
+      <p class="hint" data-artist-copy data-i18n="upload.artistCopy">Choose who this song is released under. Profiles hold photo, bio, and genres.</p>
       <div class="field" data-artist-mode-field hidden>
-        <label for="tg-artist-mode" data-artist-mode-label>Artist for this song</label>
+        <label for="tg-artist-mode" data-artist-mode-label data-i18n="upload.artistFor">Artist for this song</label>
         <select id="tg-artist-mode" class="details-select" autocomplete="off">
-          <option value="choose">Choose artist profile</option>
-          <option value="create">Create new artist profile</option>
-          <option value="link">Import an existing artist</option>
+          <option value="choose" data-i18n="upload.chooseProfile">Choose artist profile</option>
+          <option value="create" data-i18n="upload.createProfile">Create new artist profile</option>
+          <option value="link" data-i18n="upload.importArtist">Import an existing artist</option>
         </select>
       </div>
       <div id="artist-choose-wrap" class="field">
         <label for="tg-artist-select" class="sr-only">Artist</label>
         <select id="tg-artist-select" class="details-select" autocomplete="off">
-          <option value="">Select an artist</option>
+          <option value="" data-i18n="upload.selectArtist">Select an artist</option>
         </select>
       </div>
       <div id="artist-create-wrap" hidden>
         <div class="field" style="margin-top:14px">
-          <label for="tg-artist-new">Artist name</label>
-          <input id="tg-artist-new" name="release-artist-new" type="text" value="" placeholder="Artist name" autocomplete="off" />
+          <label for="tg-artist-new" data-i18n="upload.artistName">Artist name</label>
+          <input id="tg-artist-new" name="release-artist-new" type="text" value="" placeholder="Artist name" data-i18n-placeholder="upload.artistNamePh" autocomplete="off" />
           <p class="hint" id="artist-name-check" hidden></p>
         </div>
         <div id="artist-yellow-actions" class="artist-check-box is-yellow" hidden>
-          <p>An artist with this name already exists. Link their page if this is the same artist, or confirm this is a different artist.</p>
+          <p data-i18n="upload.exists">An artist with this name already exists. Link their page if this is the same artist, or confirm this is a different artist.</p>
           <p class="hero-ctas" style="margin:12px 0 0">
-            <button class="btn btn-ghost btn-sm" type="button" data-artist-to-link>Link existing artist</button>
-            <button class="btn btn-purple btn-sm" type="button" id="artist-continue-different">Continue as a different artist</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-artist-to-link data-i18n="upload.linkExisting">Link existing artist</button>
+            <button class="btn btn-purple btn-sm" type="button" id="artist-continue-different" data-i18n="upload.continueDiff">Continue as a different artist</button>
           </p>
           <label class="checkline" id="artist-impersonation-wrap" hidden style="margin-top:12px;display:flex;gap:10px;align-items:flex-start">
             <input id="artist-confirm-different" type="checkbox" />
-            <span>I confirm this is not impersonation and I understand this release may be reviewed.</span>
+            <span data-i18n="upload.confirmDiff">I confirm this is not impersonation and I understand this release may be reviewed.</span>
           </label>
         </div>
         <div id="artist-red-actions" class="artist-check-box is-red" hidden>
-          <p>This name is too close to an existing artist and can’t be released automatically.</p>
+          <p data-i18n="upload.tooClose">This name is too close to an existing artist and can’t be released automatically.</p>
           <p class="hero-ctas" style="margin:12px 0 0">
-            <button class="btn btn-ghost btn-sm" type="button" data-artist-to-link>Link existing artist</button>
-            <button class="btn btn-purple btn-sm" type="button" id="artist-submit-review">Submit for review</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-artist-to-link data-i18n="upload.linkExisting">Link existing artist</button>
+            <button class="btn btn-purple btn-sm" type="button" id="artist-submit-review" data-i18n="upload.submitReview">Submit for review</button>
           </p>
         </div>
       </div>
       <div id="artist-link-wrap" hidden>
         <div class="artist-check-box" data-artist-merge-note style="margin-top:14px">
-          <p>Import lives on Artist Profiles so the song hits the right page. Go import, then come back and pick that artist.</p>
+          <p data-i18n="upload.importNote">Import lives on Artist Profiles so the song hits the right page. Go import, then come back and pick that artist.</p>
           <p class="hero-ctas" style="margin:12px 0 0">
-            <a class="btn btn-purple btn-sm" href="artists.html" data-upload-go-artists>Go to Artist Profiles</a>
-            <button class="btn btn-ghost btn-sm" type="button" data-artist-import-stay>Stay here</button>
+            <a class="btn btn-purple btn-sm" href="artists.html" data-upload-go-artists data-i18n="upload.goProfiles">Go to Artist Profiles</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-artist-import-stay data-i18n="upload.stay">Stay here</button>
           </p>
         </div>
         <input id="tg-artist-link" type="hidden" value="" />
@@ -236,98 +236,98 @@
     </section>
 
     <section class="flow-card upload-credits-card">
-      <h3>Submit the details</h3>
+      <h3 data-i18n="upload.details">Submit the details</h3>
       <div class="form-grid three">
-        <div class="field featured-field"><label for="tg-featured">Featured artist</label><div class="featured-row"><input id="tg-featured" name="release-featured" type="text" value="" placeholder="Optional featured" autocomplete="off" /><button type="button" id="tg-featured-add" class="featured-add" aria-label="Add another featured artist" title="Add another featured artist">+</button></div><div id="tg-featured-more" class="featured-more"></div><p class="hint">Add any artist featured on this song.</p></div>
+        <div class="field featured-field"><label for="tg-featured" data-i18n="upload.featured">Featured artist</label><div class="featured-row"><input id="tg-featured" name="release-featured" type="text" value="" placeholder="Optional featured" data-i18n-placeholder="upload.featuredPh" autocomplete="off" /><button type="button" id="tg-featured-add" class="featured-add" aria-label="Add another featured artist" title="Add another featured artist" data-i18n-aria="upload.addFeatured" data-i18n-title="upload.addFeatured">+</button></div><div id="tg-featured-more" class="featured-more"></div><p class="hint" data-i18n="upload.featuredHint">Add any artist featured on this song.</p></div>
         <div class="field">
-          <label for="tg-genre">Genre</label>
+          <label for="tg-genre" data-i18n="upload.genre">Genre</label>
           <select id="tg-genre" name="release-genre" class="details-select" autocomplete="off">
-            <option value="">Select genre</option>
+            <option value="" data-i18n="upload.selectGenre">Select genre</option>
           </select>
         </div>
         <div class="field" data-language-field>
-          <label for="tg-language">Language</label>
+          <label for="tg-language" data-i18n="upload.language">Language</label>
           <select id="tg-language" name="release-language" class="details-select" autocomplete="off">
-            <option value="">Select language</option>
+            <option value="" data-i18n="upload.selectLanguage">Select language</option>
           </select>
         </div>
         <div class="field">
-          <label for="tg-price">Download price</label>
+          <label for="tg-price" data-i18n="upload.downloadPrice">Download price</label>
           <select id="tg-price" name="release-price" class="details-select" autocomplete="off">
-            <option value="">Select price</option>
+            <option value="" data-i18n="upload.selectPrice">Select price</option>
             <option value="$0.69">$0.69</option>
             <option value="$0.99">$0.99</option>
           </select>
         </div>
         <div class="field">
-          <label for="tg-label">Record label</label>
+          <label for="tg-label" data-i18n="upload.label">Record label</label>
           <input id="tg-label" name="release-label" type="text" value="PLAIGROUND" autocomplete="off" data-record-label />
-          <p class="hint">PLAIGROUND is the default. Type your own imprint if you have one.</p>
+          <p class="hint" data-i18n="upload.labelHint">PLAIGROUND is the default. Type your own imprint if you have one.</p>
         </div>
       </div>
       <div class="form-grid three" style="margin-top:14px" data-copyright-wrap>
         <div class="field">
           <label for="tg-copyright-owner">©</label>
           <input id="tg-copyright-owner" name="release-copyright-owner" type="text" value="" autocomplete="off" data-copyright-owner />
-          <p class="hint">The song.</p>
+          <p class="hint" data-i18n="upload.song">The song.</p>
         </div>
         <div class="field">
           <label for="tg-phonogram-owner">℗</label>
           <input id="tg-phonogram-owner" name="release-phonogram-owner" type="text" value="" autocomplete="off" data-phonogram-owner />
-          <p class="hint">The recording.</p>
+          <p class="hint" data-i18n="upload.recording">The recording.</p>
         </div>
         <div class="field">
-          <label for="tg-copyright-year">Year</label>
+          <label for="tg-copyright-year" data-i18n="upload.year">Year</label>
           <input id="tg-copyright-year" name="release-copyright-year" type="text" inputmode="numeric" maxlength="4" value="" autocomplete="off" data-copyright-year />
         </div>
       </div>
-      <p class="hint" style="margin-top:8px">Explicit content</p>
+      <p class="hint" style="margin-top:8px" data-i18n="upload.explicit">Explicit content</p>
       <div class="auth-toggle" style="max-width:200px" data-explicit-toggle>
-        <a class="on" href="#explicit" data-explicit="false">No</a>
-        <a href="#explicit" data-explicit="true">Yes</a>
+        <a class="on" href="#explicit" data-explicit="false" data-i18n="upload.no">No</a>
+        <a href="#explicit" data-explicit="true" data-i18n="upload.yes">Yes</a>
       </div>
       <div class="field" style="margin-top:18px" data-store-pick>
-        <label>Stores</label>
+        <label data-i18n="upload.stores">Stores</label>
         <div class="store-pick-bar">
           <label class="toggle-line" for="tg-store-all">
             <input id="tg-store-all" class="toggle-input" type="checkbox" role="switch" checked aria-checked="true" data-store-all />
             <span class="toggle on" aria-hidden="true"></span>
-            <span>Pre-select all stores</span>
+            <span data-i18n="upload.preselect">Pre-select all stores</span>
           </label>
-          <button class="btn btn-ghost btn-sm" type="button" data-store-customize>Customize</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-store-customize data-i18n="upload.customize">Customize</button>
         </div>
-        <p class="hint" data-store-summary>All stores will receive this release.</p>
+        <p class="hint" data-store-summary data-i18n="upload.allStores">All stores will receive this release.</p>
         <div class="store-pick is-hidden" data-store-list hidden></div>
       </div>
       <div class="upload-continue-row" id="upload-send">
-        <a class="btn btn-purple btn-lg" data-store-continue href="attest.html">Continue to attest rights</a>
+        <a class="btn btn-purple btn-lg" data-store-continue href="attest.html" data-i18n="upload.continueAttest">Continue to attest rights</a>
       </div>
-      <p class="hint" data-stage-missing data-stage-send-hint>Add audio to start this release.</p>
+      <p class="hint" data-stage-missing data-stage-send-hint data-i18n="upload.needAudio">Add audio to start this release.</p>
       <p class="hint" id="tg-status" hidden></p>
       <p id="tg-retry-wrap" data-upload-retry-wrap hidden>
         <button type="button" class="btn btn-purple btn-sm" data-upload-retry>Retry</button>
       </p>
       <div class="upload-limit" id="tg-limit" hidden>
-        <p id="tg-limit-copy">This account has reached the releases currently allowed.</p>
+        <p id="tg-limit-copy" data-i18n="upload.limit">This account has reached the releases currently allowed.</p>
       </div>
-      <p class="hint" id="tg-upgrade" hidden>This account has reached the releases currently allowed.</p>
+      <p class="hint" id="tg-upgrade" hidden data-i18n="upload.limit">This account has reached the releases currently allowed.</p>
     </section>
-    <a class="btn btn-ghost btn-sm have-problem" href="problem.html" data-have-problem>Have a problem?</a>
+    <a class="btn btn-ghost btn-sm have-problem" href="problem.html" data-have-problem data-i18n="upload.problem">Have a problem?</a>
   </main>
   <div class="cover-make" data-cover-make-modal hidden>
-    <button type="button" class="cover-make-backdrop" data-cover-make-close aria-label="Close cover maker"></button>
+    <button type="button" class="cover-make-backdrop" data-cover-make-close aria-label="Close cover maker" data-i18n-aria="upload.closeAria"></button>
     <div class="cover-make-panel" role="dialog" aria-modal="true" aria-labelledby="cover-make-title">
       <div class="cover-make-bar">
-        <h2 id="cover-make-title">Make a cover</h2>
-        <button type="button" class="btn btn-ghost btn-sm" data-cover-make-close>Close</button>
+        <h2 id="cover-make-title" data-i18n="upload.makeCoverTitle">Make a cover</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-cover-make-close data-i18n="upload.close">Close</button>
       </div>
       <iframe data-cover-make-frame title="Cover Art generator"></iframe>
     </div>
   </div>
   <div class="upload-loader is-hidden" data-upload-loader hidden aria-live="polite" aria-busy="true">
     <div class="flow-card upload-loader-card">
-      <p class="kicker">Working</p>
-      <h3 data-upload-loader-step>Uploading audio</h3>
+      <p class="kicker" data-i18n="upload.working">Working</p>
+      <h3 data-upload-loader-step data-i18n="upload.uploading">Uploading audio</h3>
       <div class="bar" data-upload-loader-bar><i data-upload-loader-fill></i></div>
       <p class="hint" data-upload-loader-meta></p>
     </div>

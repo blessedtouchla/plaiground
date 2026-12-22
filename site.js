@@ -2281,3 +2281,27 @@
   if (!h1 || h1.getAttribute("data-section-mark")) return;
   h1.setAttribute("data-section-mark", name);
 })();
+
+/* Language switcher + translations. Loads after nav chrome is in place. */
+(function () {
+  if (!document || !document.createElement) return;
+  function boot() {
+    if (window.PlaigroundI18n && typeof window.PlaigroundI18n.init === "function") {
+      window.PlaigroundI18n.init();
+    }
+  }
+  if (window.PlaigroundI18n && window.PlaigroundI18nStrings) {
+    boot();
+    return;
+  }
+  var parent = document.head || document.documentElement;
+  if (!parent || !parent.appendChild) return;
+  function add(src, next) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = next;
+    parent.appendChild(script);
+  }
+  if (window.PlaigroundI18nStrings) add("/lib/i18n.js", boot);
+  else add("/lib/i18n-strings.js", function () { add("/lib/i18n.js", boot); });
+})();

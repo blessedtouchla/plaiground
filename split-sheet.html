@@ -24,83 +24,84 @@
     <a class="who" href="settings.html"><span class="avatar" data-account-avatar>PG</span> <span data-account-who>Hi there</span></a>
   </div>
   <main class="page wrap-wide upload-page">
-    <h1 class="upload-hero" data-upload-kicker>Submit a song</h1>
+    <h1 class="upload-hero" data-upload-kicker data-i18n="split.submitSong">Submit a song</h1>
     <div class="upload-progress-row">
-      <nav class="stepper" aria-label="Release progress">
-        <a class="st" href="upload.html"><b>Upload</b></a>
-        <a class="st" href="attest.html"><b>Attest</b></a>
-        <a class="st on upload-step-splits sr-only" href="split-sheet.html" aria-current="step"><b>Splits</b></a>
-        <a class="st" href="review.html"><b>Review</b></a>
+      <nav class="stepper" aria-label="Release progress" data-i18n-aria="split.progress">
+        <a class="st" href="upload.html"><b data-i18n="split.upload">Upload</b></a>
+        <a class="st" href="attest.html"><b data-i18n="split.attest">Attest</b></a>
+        <a class="st on upload-step-splits sr-only" href="split-sheet.html" aria-current="step"><b data-i18n="split.splits">Splits</b></a>
+        <a class="st" href="review.html"><b data-i18n="split.review">Review</b></a>
       </nav>
       <div class="upload-leave-actions">
-        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-cancel aria-label="Cancel" title="Cancel">
+        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-cancel aria-label="Cancel" title="Cancel" data-i18n-aria="split.cancel" data-i18n-title="split.cancel">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6"/></svg>
         </button>
-        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-start-over aria-label="Start over" title="Start over">
+        <button type="button" class="btn btn-ghost btn-sm upload-leave-icon" data-upload-start-over aria-label="Start over" title="Start over" data-i18n-aria="split.startOver" data-i18n-title="split.startOver">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.6 6A3.6 3.6 0 1 1 8.4 3.1"/><path d="M8.1 1.6v2.2h2.2"/></svg>
         </button>
       </div>
     </div>
-    <p class="upload-page-label sr-only">Splits</p>
+    <p class="upload-page-label sr-only" data-i18n="split.splits">Splits</p>
 
-    <div id="config-banner" class="alert is-hidden" role="status">SignWell is not configured. You can still fill in writers and shares.</div>
+    <div id="config-banner" class="alert is-hidden" role="status" data-i18n="split.config">SignWell is not configured. You can still fill in writers and shares.</div>
+    <p class="split-legal-note" data-i18n="split.legalNote" hidden></p>
 
     <section class="flow-card" id="sheet-form">
       <div class="head-row">
         <div>
-          <h3>Who wrote it</h3>
-          <p class="hint">Writers sign the sheet. The song can still submit. Status stays pending until signed. Shares must total 100%.</p>
-          <p class="hint">This sheet covers the writers’ 50% only. Shares among writers must total 100% of that writer’s half. PLAIGROUND is the publisher and holds the 50% publisher share. There is no admin fee.</p>
+          <h3 data-i18n="split.who">Who wrote it</h3>
+          <p class="hint" data-i18n="split.hint1">Writers sign the sheet. The song can still submit. Status stays pending until signed. Shares must total 100%.</p>
+          <p class="hint" data-i18n="split.hint2">This sheet covers the writers’ 50% only. Shares among writers must total 100% of that writer’s half. PLAIGROUND is the publisher and holds the 50% publisher share. There is no admin fee.</p>
         </div>
-        <div id="total-box" class="total-box">Total 100%</div>
+        <div id="total-box" class="total-box" data-i18n="split.total">Total 100%</div>
       </div>
 
       <div class="field" style="max-width:420px">
-        <label for="song-title">Song title</label>
-        <input id="song-title" type="text" value="" placeholder="SONG TITLE" autocomplete="off" />
+        <label for="song-title" data-i18n="split.title">Song title</label>
+        <input id="song-title" type="text" value="" placeholder="SONG TITLE" data-i18n-placeholder="split.titlePh" autocomplete="off" />
       </div>
 
       <div id="writers"></div>
       <p style="margin-top:14px">
-        <button class="btn btn-gold btn-sm" id="add-writer" type="button">+ Add collaborator</button>
+        <button class="btn btn-gold btn-sm" id="add-writer" type="button" data-i18n="split.add">+ Add collaborator</button>
       </p>
-      <p class="hint">Add every writer who contributed. Each one signs their share. Submit does not wait.</p>
-      <div id="incomplete-alert" class="alert" style="margin-top:12px">1 row incomplete: every collaborator needs an email before this sheet can be sent.</div>
-      <p id="slot-note" class="hint is-hidden">The signing template currently has two writer slots. Extra writers are collected for the record.</p>
-      <p class="hint">A writer with no PRO can still be added. Their publishing share is held until they have one on file.</p>
-      <p class="hint">PLAIGROUND collects the publisher’s share through BMI only.</p>
+      <p class="hint" data-i18n="split.addHint">Add every writer who contributed. Each one signs their share. Submit does not wait.</p>
+      <div id="incomplete-alert" class="alert" style="margin-top:12px" data-i18n="split.incomplete">1 row incomplete: every collaborator needs an email before this sheet can be sent.</div>
+      <p id="slot-note" class="hint is-hidden" data-i18n="split.slot">The signing template currently has two writer slots. Extra writers are collected for the record.</p>
+      <p class="hint" data-i18n="split.noPro">A writer with no PRO can still be added. Their publishing share is held until they have one on file.</p>
+      <p class="hint" data-i18n="split.bmi">PLAIGROUND collects the publisher’s share through BMI only.</p>
       <div id="form-status" class="alert is-hidden" role="status"></div>
     </section>
 
     <section class="flow-card">
-      <p class="kicker" style="text-align:right">Before you continue</p>
+      <p class="kicker" style="text-align:right" data-i18n="split.before">Before you continue</p>
       <div class="fees-grid">
-        <div><small>Publishing registration</small>Included with your free account</div>
-        <div><small>Distribution</small>Free with your account</div>
-        <div><small>Commission on royalties</small><span class="live">None taken by PLAIGROUND</span></div>
+        <div><small data-i18n="split.pubReg">Publishing registration</small><span data-i18n="split.included">Included with your free account</span></div>
+        <div><small data-i18n="split.distro">Distribution</small><span data-i18n="split.freeAccount">Free with your account</span></div>
+        <div><small data-i18n="split.commission">Commission on royalties</small><span class="live" data-i18n="split.noneTaken">None taken by PLAIGROUND</span></div>
       </div>
-      <p class="hint" style="margin-top:14px">Writers are paid their share after store and payment-processor deductions. Releasing is free. All free, all ways.</p>
+      <p class="hint" style="margin-top:14px" data-i18n="split.paidHint">Writers are paid their share after store and payment-processor deductions. Releasing is free. All free, all ways.</p>
     </section>
 
-    <p class="hint">Writers are not contacted yet. The sheet goes out for signature after the content scan is clean. Writer 1 (you) signs in this page. Co-writers receive a SignWell email.</p>
+    <p class="hint" data-i18n="split.signHint">Writers are not contacted yet. The sheet goes out for signature after the content scan is clean. Writer 1 (you) signs in this page. Co-writers receive a SignWell email.</p>
     <div class="flow-actions" id="sign-actions">
-      <a class="btn btn-ghost btn-md" href="attest.html">Back</a>
+      <a class="btn btn-ghost btn-md" href="attest.html" data-i18n="split.back">Back</a>
       <div class="sign-buttons">
-        <button class="btn btn-ghost btn-md" id="email-link" type="button">Email me the link instead</button>
-        <button class="btn btn-gold btn-md" id="sign-in-page" type="button">Sign in this page</button>
+        <button class="btn btn-ghost btn-md" id="email-link" type="button" data-i18n="split.emailLink">Email me the link instead</button>
+        <button class="btn btn-gold btn-md" id="sign-in-page" type="button" data-i18n="split.signPage">Sign in this page</button>
       </div>
     </div>
-    <a class="btn btn-ghost btn-sm have-problem" href="problem.html" data-have-problem>Have a problem?</a>
+    <a class="btn btn-ghost btn-sm have-problem" href="problem.html" data-have-problem data-i18n="split.problem">Have a problem?</a>
 
     <section id="email-done" class="flow-card is-hidden">
-      <h3>Signing link emailed</h3>
-      <p class="hint">SignWell emailed Writer 1 and any co-writer on the template. Extra writers above two slots were collected for the record.</p>
-      <p><a class="btn btn-gold btn-md" href="review.html">Continue to schedule and review</a></p>
+      <h3 data-i18n="split.emailed">Signing link emailed</h3>
+      <p class="hint" data-i18n="split.emailedHint">SignWell emailed Writer 1 and any co-writer on the template. Extra writers above two slots were collected for the record.</p>
+      <p><a class="btn btn-gold btn-md" href="review.html" data-i18n="split.continue">Continue to schedule and review</a></p>
     </section>
 
     <section id="embed-card" class="flow-card embed-card is-hidden">
-      <h3>Sign in this page</h3>
-      <p class="hint">Complete Writer 1’s signature in the SignWell form below. This is not a homemade signature pad.</p>
+      <h3 data-i18n="split.signPage">Sign in this page</h3>
+      <p class="hint" data-i18n="split.signHint2">Complete Writer 1’s signature in the SignWell form below. This is not a homemade signature pad.</p>
       <div id="signwell-embed"></div>
     </section>
   </main>

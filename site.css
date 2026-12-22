@@ -10353,3 +10353,123 @@ body.artist-services-page .lead,
 body.artist-services-page .eyebrow {
   color: #f6f1ff !important;
 }
+
+/* Compact dark-neon language switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #12081c;
+  border: 1px solid rgba(196, 92, 255, 0.55);
+  box-shadow: 0 0 12px rgba(196, 92, 255, 0.18);
+  flex: 0 0 auto;
+}
+.lang-switch-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #f6f1ff;
+  font: 700 11px/1 Inter, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.04em;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lang-switch-btn.is-on {
+  background: #ffe14a;
+  color: #14081c;
+}
+.lang-switch-btn:focus-visible {
+  outline: 2px solid #3ee0ff;
+  outline-offset: 1px;
+}
+.lang-switch-drawer {
+  display: none;
+  padding: 12px 16px 4px;
+}
+.nav-inner > .lang-switch {
+  position: relative;
+  z-index: 4;
+  margin-left: 10px;
+  margin-right: 10px;
+  flex: 0 0 auto;
+}
+header.nav .logo {
+  flex: 0 0 auto;
+}
+.legal-lang-note,
+.split-legal-note {
+  margin: 10px 0 16px;
+  color: #ffe14a;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.flow-top .lang-switch,
+.topbar .lang-switch {
+  margin-left: auto;
+  margin-right: 10px;
+}
+@media (max-width: 1180px) {
+  .nav.nav-open .lang-switch-drawer { display: block; }
+  header.nav .nav-inner {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  header.nav .logo img {
+    height: 32px;
+    max-width: 108px;
+  }
+  .nav-inner > .lang-switch {
+    margin-left: 4px;
+    margin-right: 4px;
+  }
+  .public-header-tools {
+    gap: 6px;
+    margin-left: auto;
+  }
+}
+@media (min-width: 1181px) {
+  header.nav .nav-inner {
+    flex-wrap: nowrap;
+  }
+  header.nav .logo {
+    margin-left: 10px;
+  }
+  header.nav .logo img {
+    height: 52px;
+  }
+  header.nav .nav-inner > .lang-switch {
+    margin-left: 0;
+    margin-right: 12px;
+  }
+  header.nav .nav-links {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+  header.nav .lang-switch-btn {
+    min-width: 26px;
+    padding: 0 5px;
+  }
+}
+@media (max-width: 420px) {
+  header.nav .logo img {
+    height: 28px;
+    max-width: 88px;
+  }
+  .public-menu-toggle .menu-toggle-text {
+    display: none;
+  }
+  .public-header-tools .login {
+    padding: 6px 10px;
+  }
+  .lang-switch-btn {
+    min-width: 24px;
+    min-height: 26px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+}

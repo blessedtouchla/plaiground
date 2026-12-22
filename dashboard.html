@@ -50,9 +50,9 @@
       <a class="nav-siqa" href="/charts" style="color:#F3CB47">SIQA Charts</a>
     </nav>
     <div class="pro-card">
-      <h4 data-account-plan-title>Free account</h4>
-      <p>Release your music free. One free account covers every PLAIGROUND service. All free, all ways.</p>
-      <p style="margin-top:8px" data-account-plan-price>Free</p>
+      <h4 data-account-plan-title data-i18n="dash.freeAccount">Free account</h4>
+      <p data-i18n="dash.freeBlurb">Release your music free. One free account covers every PLAIGROUND service. All free, all ways.</p>
+      <p style="margin-top:8px" data-account-plan-price data-i18n="dash.free">Free</p>
       <p style="margin-top:4px" data-account-plan-year hidden></p>
       
     </div>
@@ -71,72 +71,72 @@
         <p>The renewal payment did not go through. Payouts stay paused until a later successful payment.</p>
       </div>
       <div class="next-up" data-next-up hidden>
-        <p class="kicker">Next up</p>
-        <h2 data-next-up-title>Submit your first song</h2>
-        <p data-next-up-body>Upload a finished track, confirm the rights, sign the split sheet.</p>
+        <p class="kicker" data-i18n="dash.next">Next up</p>
+        <h2 data-next-up-title data-i18n="dash.submitFirst">Submit your first song</h2>
+        <p data-next-up-body data-i18n="dash.nextBody">Upload a finished track, confirm the rights, sign the split sheet.</p>
         <p style="margin-top:16px">
-          <a class="btn btn-purple btn-md" href="upload.html" data-next-up-link data-signed-in-upload>Submit your first song</a>
+          <a class="btn btn-purple btn-md" href="upload.html" data-next-up-link data-signed-in-upload data-i18n="dash.submitFirst">Submit your first song</a>
         </p>
       </div>
       <div class="dash-top">
         <div class="page-head" style="margin:0">
-          <p class="kicker">Account</p>
+          <p class="kicker" data-i18n="dash.overviewKicker">Account</p>
           <h1>Overview</h1>
-          <p>The account is free. Publishing, Boosts, and payouts are open to every artist.</p>
+          <p data-i18n="dash.overviewLead">The account is free. Publishing, Boosts, and payouts are open to every artist.</p>
         </div>
         <div class="account-card">
           <div class="head-row" style="margin-bottom:8px">
-            <h3 style="letter-spacing:0.14em;font-size:11px;color:var(--muted)">Your account</h3>
+            <h3 style="letter-spacing:0.14em;font-size:11px;color:var(--muted)" data-i18n="dash.yourAccount">Your account</h3>
             <span style="color:var(--gold);font-weight:800;font-size:12px" data-account-plan>Free</span>
           </div>
-          <div class="row"><span>Releases live</span><b data-account-releases>0</b></div>
-          <div class="row"><span>Releases pending</span><b data-account-pending>0</b></div>
-          <a class="row" href="artists.html"><span>Artist profiles</span><b data-account-artists>0</b></a>
-          <div class="row"><span>Payout method</span><b style="color:var(--gold)">Not set up</b></div>
-          <p style="margin-top:14px"><a class="learn" href="payouts.html" style="text-align:left;color:var(--gold)">Add a payout method</a></p>
+          <div class="row"><span data-i18n="dash.live">Releases live</span><b data-account-releases>0</b></div>
+          <div class="row"><span data-i18n="dash.pending">Releases pending</span><b data-account-pending>0</b></div>
+          <a class="row" href="artists.html"><span data-i18n="dash.artistProfiles">Artist profiles</span><b data-account-artists>0</b></a>
+          <div class="row"><span data-i18n="dash.payoutMethod">Payout method</span><b style="color:var(--gold)" data-i18n="dash.notSet">Not set up</b></div>
+          <p style="margin-top:14px"><a class="learn" href="payouts.html" style="text-align:left;color:var(--gold)" data-i18n="dash.addPayout">Add a payout method</a></p>
         </div>
       </div>
       <div class="release-board">
         <div class="head-row" style="margin-bottom:14px">
-          <h3>Recent releases</h3>
-          <span style="color:var(--muted)" data-first-song>Nothing here yet</span>
-          <a class="learn" href="releases.html" data-has-release data-all-releases hidden style="text-align:left">All releases</a>
+          <h3 data-i18n="dash.recent">Recent releases</h3>
+          <span style="color:var(--muted)" data-first-song data-i18n="dash.nothing">Nothing here yet</span>
+          <a class="learn" href="releases.html" data-has-release data-all-releases hidden style="text-align:left" data-i18n="dash.allReleases">All releases</a>
         </div>
         <div class="release-tiles is-strip" data-release-tiles hidden></div>
         <div class="empty" data-first-song>
-          <h3>Your first release goes here.</h3>
-          <p>Once you submit, it shows on Releases with its real status.</p>
+          <h3 data-i18n="dash.firstGoes">Your first release goes here.</h3>
+          <p data-i18n="dash.firstHint">Once you submit, it shows on Releases with its real status.</p>
         </div>
       </div>
       <div class="release-board" data-split-sheets>
         <div class="head-row" style="margin-bottom:14px">
-          <h3>Split sheets</h3>
-          <a class="btn btn-purple btn-sm" href="splits.html" data-split-sheets-all>Split sheets</a>
+          <h3 data-i18n="dash.splits">Split sheets</h3>
+          <a class="btn btn-purple btn-sm" href="splits.html" data-split-sheets-all data-i18n="dash.splits">Split sheets</a>
         </div>
-        <p>Writers sign the sheet. The song can still submit. Status stays pending until signed.</p>
+        <p data-i18n="dash.splitHint">Writers sign the sheet. The song can still submit. Status stays pending until signed.</p>
         <table class="data" data-split-sheets-table hidden>
           <thead>
-            <tr><th>Work</th><th>Writer</th><th>Status</th></tr>
+            <tr><th data-i18n="dash.work">Work</th><th data-i18n="dash.writer">Writer</th><th data-i18n="dash.status">Status</th></tr>
           </thead>
           <tbody data-split-sheets-rows></tbody>
         </table>
-        <p class="hint" data-split-sheets-empty>No releases yet.</p>
+        <p class="hint" data-split-sheets-empty data-i18n="dash.noReleases">No releases yet.</p>
       </div>
       <div class="dash-shortcuts" data-dash-shortcuts>
         <a class="dash-shortcut" href="boosts.html">
-          <h3>Boosts</h3>
-          <p>Grow a live release.</p>
+          <h3 data-i18n="dash.boosts">Boosts</h3>
+          <p data-i18n="dash.boostsGrow">Grow a live release.</p>
         </a>
         <a class="dash-shortcut" href="publishing-register.html" data-publishing-register>
-          <h3>Publishing</h3>
-          <p>Register for publishing.</p>
+          <h3 data-i18n="dash.publishing">Publishing</h3>
+          <p data-i18n="dash.pubRegister">Register for publishing.</p>
         </a>
       </div>
       <p class="dash-talk">
-        <button type="button" class="btn btn-ghost btn-md" data-plai-talk aria-label="Talk to Plai, pronounced PLAY">Talk to Plai</button>
+        <button type="button" class="btn btn-ghost btn-md" data-plai-talk aria-label="Talk to Plai, pronounced PLAY" data-i18n="dash.talk" data-i18n-aria="dash.talkAria">Talk to Plai</button>
       </p>
       <p class="how-link" style="margin-top:24px">
-        <a class="learn" href="how.html" style="text-align:left">How a submission works</a>
+        <a class="learn" href="how.html" style="text-align:left" data-i18n="dash.howSubmit">How a submission works</a>
       </p>
     </div>
   </div>

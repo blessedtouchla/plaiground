@@ -68,59 +68,59 @@
 
   <main class="auth">
     <section class="auth-hero">
-      <h1>Join free.</h1>
-      <p class="starter-cta" data-starter-cta>Release your music free. All free, all ways.</p>
-      <p>Release your music free. One free account covers every PLAIGROUND service. All free, all ways. You keep 100% of your recording royalties. Publishing is optional, under a separate agreement.</p>
+      <h1 data-i18n="signup.h1">Join free.</h1>
+      <p class="starter-cta" data-starter-cta data-i18n="signup.cta">Release your music free. All free, all ways.</p>
+      <p data-i18n="signup.lead">Release your music free. One free account covers every PLAIGROUND service. All free, all ways. You keep 100% of your recording royalties. Publishing is optional, under a separate agreement.</p>
     </section>
     <section class="auth-panel">
       <div class="auth-card">
         <div class="auth-toggle">
-          <a href="login.html">Sign in</a>
-          <a class="on" href="signup.html">Create account</a>
+          <a href="login.html" data-i18n="signup.signIn">Sign in</a>
+          <a class="on" href="signup.html" data-i18n="signup.create">Create account</a>
         </div>
-        <h2>Make an account</h2>
-        <p class="lead">Email and a password. That is the whole signup. Free to join.</p>
+        <h2 data-i18n="signup.h2">Make an account</h2>
+        <p class="lead" data-i18n="signup.formLead">Email and a password. That is the whole signup. Free to join.</p>
         <form id="signup-form">
           <div class="field">
-            <label for="username">Username</label>
-            <input id="username" name="username" type="text" placeholder="Optional community handle" autocomplete="nickname" />
-            <p class="hint">Optional. Unique if you set one. Sign-in stays email.</p>
+            <label for="username" data-i18n="signup.username">Username</label>
+            <input id="username" name="username" type="text" placeholder="Optional community handle" data-i18n-placeholder="signup.usernamePh" autocomplete="nickname" />
+            <p class="hint" data-i18n="signup.usernameHint">Optional. Unique if you set one. Sign-in stays email.</p>
           </div>
           <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" />
+            <label for="email" data-i18n="signup.email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" data-i18n-placeholder="signup.emailPh" autocomplete="email" />
           </div>
           <div class="field">
-            <label for="password">Password</label>
-            <input id="password" type="password" placeholder="8+ characters" autocomplete="new-password" minlength="8" />
-            <p class="hint" id="password-rule">Password must be at least 8 characters.</p>
+            <label for="password" data-i18n="signup.password">Password</label>
+            <input id="password" type="password" placeholder="8+ characters" data-i18n-placeholder="signup.passwordPh" autocomplete="new-password" minlength="8" />
+            <p class="hint" id="password-rule" data-i18n="signup.passwordRule">Password must be at least 8 characters.</p>
           </div>
           <div class="field">
-            <label for="role">I'm a...</label>
+            <label for="role" data-i18n="signup.role">I'm a...</label>
             <select id="role" name="role">
-              <option value="" selected>Skip for now</option>
-              <option value="artist">Artist</option>
-              <option value="producer">Producer</option>
-              <option value="songwriter">Songwriter</option>
-              <option value="team">Team or label</option>
-              <option value="manager">Manager</option>
+              <option value="" selected data-i18n="signup.skip">Skip for now</option>
+              <option value="artist" data-i18n="signup.artist">Artist</option>
+              <option value="producer" data-i18n="signup.producer">Producer</option>
+              <option value="songwriter" data-i18n="signup.songwriter">Songwriter</option>
+              <option value="team" data-i18n="signup.team">Team or label</option>
+              <option value="manager" data-i18n="signup.manager">Manager</option>
             </select>
-            <p class="hint">Optional. Artists first. Skip this if you want.</p>
+            <p class="hint" data-i18n="signup.roleHint">Optional. Artists first. Skip this if you want.</p>
           </div>
           <div class="field">
-            <label for="heard-about">How did you hear about us?</label>
+            <label for="heard-about" data-i18n="signup.heard">How did you hear about us?</label>
             <select id="heard-about" name="heard_about">
-              <option value="" selected>Skip for now</option>
-              <option value="instagram">Instagram</option>
-              <option value="tiktok">TikTok</option>
+              <option value="" selected data-i18n="signup.skip">Skip for now</option>
+              <option value="instagram" data-i18n="signup.ig">Instagram</option>
+              <option value="tiktok" data-i18n="signup.tt">TikTok</option>
               <option value="plainow">plainow</option>
               <option value="plaipals">plaipals</option>
-              <option value="friend">Friend or artist</option>
-              <option value="google">Google search</option>
-              <option value="other">Other</option>
+              <option value="friend" data-i18n="signup.friend">Friend or artist</option>
+              <option value="google" data-i18n="signup.google">Google search</option>
+              <option value="other" data-i18n="signup.other">Other</option>
             </select>
-            <input id="heard-about-other" name="heard_about_other" type="text" maxlength="80" placeholder="Tell us where" autocomplete="off" style="display:none;margin-top:8px" />
-            <p class="hint">Optional. Helps us know what is working.</p>
+            <input id="heard-about-other" name="heard_about_other" type="text" maxlength="80" placeholder="Tell us where" data-i18n-placeholder="signup.heardPh" autocomplete="off" style="display:none;margin-top:8px" />
+            <p class="hint" data-i18n="signup.heardHint">Optional. Helps us know what is working.</p>
           </div>
           <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
             <label for="website">Leave this empty</label>
@@ -129,12 +129,13 @@
           <div id="signup-turnstile" hidden></div>
           <label class="checkline">
             <input type="checkbox" required />
-            <span>I agree to the <a href="terms.html">Terms of Service</a> and the <a href="rights.html">Rights Attestation</a>.</span>
+            <span><span data-i18n="signup.agreeBefore">I agree to the </span><a href="terms.html" data-i18n="signup.terms">Terms of Service</a><span data-i18n="signup.agreeMid"> and the </span><a href="rights.html" data-i18n="signup.rights">Rights Attestation</a><span data-i18n="signup.agreeAfter">.</span></span>
           </label>
           <p class="hint" id="auth-status" hidden></p>
-          <button class="btn btn-purple btn-lg" type="submit">Create account</button>
+          <button class="btn btn-purple btn-lg" type="submit" data-i18n="signup.submit">Create account</button>
         </form>
-        <p class="switch">Already released with us? <a href="login.html">Sign in</a></p>
+        <p class="switch"><span data-i18n="signup.already">Already released with us? </span><a href="login.html" data-i18n="signup.signIn">Sign in</a></p>
+        <p class="legal-lang-note" data-i18n="signup.legalNote" hidden></p>
       </div>
     </section>
   </main>
@@ -201,7 +202,7 @@
         </div>
         <div class="footer-col" data-footer-journey="account">
           <h4>Account</h4>
-          <a href="login.html">Sign in</a>
+          <a href="login.html" data-i18n="signup.signIn">Sign in</a>
           <a href="signup.html">Create account</a>
         </div>
       </div>
