@@ -13,6 +13,7 @@ const cover = require('./lib/cover-art');
 const importer = require('./scripts/import-slang');
 const handler = require('./api/song-helper');
 const questions = require('./lib/song-questions');
+const versions = require('./lib/version-maker');
 
 function read(file) {
   return fs.readFileSync(path.join(__dirname, file), 'utf8');
@@ -1417,6 +1418,27 @@ function runExperience() {
   ].join(' ');
   assert.ok(!/—|–/.test(fresh), 'new scene copy has no dash');
   assert.ok(!/Suno|ToneGrid/i.test(fresh), 'new scene copy does not name tools');
+  const made = versions.make('We never sell plays tonight');
+  assert.strictEqual(made.ok, true);
+  assert.deepStrictEqual(made.words, ['never', 'sell', 'plays']);
+  assert.strictEqual(made.echo, 'never, never... never\nsell, sell... sell\nplays, plays... plays');
+  assert.ok(made.prompt.indexOf('reggae dub') !== -1);
+  assert.ok(made.prompt.indexOf('The singing is mostly gone.') !== -1);
+  assert.ok(made.copy.indexOf('Echo lines\n' + made.echo) === 0);
+  assert.strictEqual(versions.echoWord('Stay'), 'Stay, Stay... Stay');
+  assert.deepStrictEqual(versions.hookWords("don't stop now"), ["don't", 'stop', 'now']);
+  const one = versions.make('Home');
+  assert.strictEqual(one.echo, 'Home, Home... Home');
+  const empty = versions.make('   ');
+  assert.strictEqual(empty.ok, false);
+  assert.ok(empty.message.indexOf('Write a hook first.') === 0);
+  const versionCopy = made.copy + '\n' + empty.message;
+  assert.ok(!/—|–/.test(versionCopy));
+  assert.ok(!/Suno|ToneGrid|TooLost|DistroKid/i.test(versionCopy));
+  assert.ok(v2.includes('Make the version'));
+  assert.ok(v2.includes('mountVersionCard'));
+  assert.ok(html.includes('lib/version-maker.js'));
+  assert.ok(read('song-helper.css').includes('.sh-version-make'));
 }
 
 async function run() {

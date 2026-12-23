@@ -1856,7 +1856,98 @@ body.song-helper-page .hook-label { margin: 8px 0 0; color: #F3CB47; }
   opacity: 0.85;
 }
 
+.sh-version {
+  margin: 16px 0 8px;
+  padding: 16px 14px;
+  background: #160a22;
+  border: 1px solid #c45cff;
+  border-radius: 16px;
+  box-shadow: 0 0 16px rgba(196, 92, 255, 0.28);
+  color: #f6f1ff;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.sh-version-make,
+.sh-version-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-family: Satoshi, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.sh-version-make {
+  background: #ffe14a;
+  color: #160a22;
+  border: 2px solid #ffe14a;
+}
+.sh-version-copy {
+  margin-top: 10px;
+  background: #782fb1;
+  color: #f6f1ff;
+  border: 2px solid #c45cff;
+}
+.sh-version-make:focus-visible,
+.sh-version-copy:focus-visible {
+  outline: 3px solid #3ee0ff;
+  outline-offset: 3px;
+}
+.sh-version-out { margin-top: 14px; }
+.sh-version h3 {
+  margin: 0 0 10px;
+  font-family: "Space Grotesk", Satoshi, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffe14a;
+}
+.sh-version-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3ee0ff;
+}
+.sh-version-echo {
+  margin: 0 0 14px;
+  white-space: pre-line;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #f6f1ff;
+}
+.sh-version-note {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #f6f1ff;
+}
+.sh-version-box {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(62, 224, 255, 0.55);
+  background: #100816;
+  color: #f6f1ff;
+  font-family: Satoshi, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+}
 @media (max-width: 640px) {
+  .sh-version { margin-left: 0; margin-right: 0; }
   #sh-page-ready,
   .sh-page-clean,
   .sh-record,

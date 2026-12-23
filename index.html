@@ -1140,8 +1140,56 @@
     body.home-portal .park-stop:focus-visible{outline:3px solid #ffe14a;outline-offset:3px}
     body.home-portal .park-stop:active,
     body.home-portal .home-simple-battle:active{transform:scale(.98)}
+    body.home-portal .real-check{
+      width:100%;
+      box-sizing:border-box;
+      margin:6px 0 8px;
+      padding:16px 14px 14px;
+      background:#160a22;
+      border:1px solid #c45cff;
+      border-radius:16px;
+      box-shadow:0 0 18px rgba(196,92,255,.35);
+      color:#f6f1ff
+    }
+    body.home-portal .real-check h2{
+      margin:0 0 12px;
+      font-family:"Park Display","Arial Narrow",Impact,sans-serif;
+      font-weight:400;
+      font-size:1.45rem;
+      letter-spacing:.04em;
+      line-height:1.1;
+      color:#ffe14a;
+      text-shadow:0 0 12px rgba(255,225,74,.4)
+    }
+    body.home-portal .real-check ul{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:8px
+    }
+    body.home-portal .real-check li{
+      margin:0;
+      padding:12px 12px;
+      min-height:44px;
+      display:flex;
+      align-items:center;
+      box-sizing:border-box;
+      font-family:Satoshi,"Helvetica Neue",Arial,sans-serif;
+      font-weight:700;
+      font-size:1.05rem;
+      line-height:1.35;
+      color:#f6f1ff;
+      background:rgba(12,6,20,.72);
+      border-left:3px solid #3ee0ff;
+      border-radius:10px
+    }
+    body.home-portal .real-check li:nth-child(2){border-left-color:#ff4fd8}
+    body.home-portal .real-check li:nth-child(3){border-left-color:#ffe14a}
     @media (min-width:840px){
       body.home-portal .park-trail{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;max-width:880px}
+      body.home-portal .park-trail .real-check{grid-column:1 / -1}
       body.home-portal .park-equip{flex-basis:112px;width:112px;height:100px}
     }
     @media (hover:hover) and (prefers-reduced-motion:no-preference){
@@ -1252,6 +1300,14 @@
             <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><path d="M24 110 Q24 36 80 36 H140 V110" fill="none" stroke="#c45cff" stroke-width="3"/><path d="M36 110 Q36 54 80 54 H128" fill="none" stroke="#3ee0ff" stroke-width="2"/><circle cx="112" cy="82" r="11" fill="none" stroke="#ffe14a" stroke-width="2.5"/><path d="M104 82 h16 M112 74 v16" stroke="#ffe14a" stroke-width="1.6"/></svg></span>
             <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>03</small><b data-i18n="home.release">Release free</b><span data-i18n="home.releaseSub">Drop in on your release</span></span></span>
           </a>
+          <aside class="real-check" aria-label="Real check">
+            <h2>Real check</h2>
+            <ul>
+              <li>We never own your music.</li>
+              <li>We never promise streams or playlists.</li>
+              <li>We never sell plays.</li>
+            </ul>
+          </aside>
           <a class="park-stop park-stop-chest" href="/claim">
             <span class="park-equip" aria-hidden="true"><svg viewBox="0 0 160 140"><rect x="30" y="22" width="100" height="96" rx="8" fill="none" stroke="#c45cff" stroke-width="3"/><circle cx="80" cy="70" r="26" fill="none" stroke="#ffe14a" stroke-width="3"/><circle cx="80" cy="70" r="5" fill="#ff4fd8"/><path d="M80 50 v8 M80 82 v8 M60 70 h8 M92 70 h8" stroke="#3ee0ff" stroke-width="2" stroke-linecap="round"/></svg></span>
             <span class="park-sign"><span class="park-sign-post" aria-hidden="true"></span><span class="park-sign-board"><small>04</small><b data-i18n="home.keep">Keep your original files</b><span data-i18n="home.keepSub">Your proof, locked in</span></span></span>
