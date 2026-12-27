@@ -42,6 +42,9 @@ function fileForRoute(p) {
   }
   const direct = p.replace(/^\//, '');
   if (/\.html$/.test(direct) && fs.existsSync(path.join(root, direct))) return direct;
+  // A folder with index.html is served at its own path (for example /start), with no vercel.json rewrite.
+  const index = path.join(direct, 'index.html');
+  if (direct && fs.existsSync(path.join(root, index))) return index;
   return null;
 }
 
