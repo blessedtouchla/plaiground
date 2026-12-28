@@ -11,11 +11,11 @@ function read(rel) {
 }
 
 function visibleFaqs(html) {
-  const marker = html.split(/aria-label="Questions"|<h2>Quick answers<\/h2>/);
+  const marker = html.split(/aria-label="Questions"|<h2[^>]*>Quick answers<\/h2>/);
   assert.ok(marker.length > 1, 'missing visible FAQ block');
   const block = marker.pop().split(/<\/section>/)[0];
   const faqs = [];
-  const re = /<strong>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/p>/g;
+  const re = /<strong[^>]*>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/p>/g;
   let match;
   while ((match = re.exec(block))) {
     faqs.push({

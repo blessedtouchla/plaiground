@@ -10473,3 +10473,168 @@ header.nav .logo {
     font-size: 10px;
   }
 }
+
+/* Restore dark neon contrast on public inner pages.
+   Paper theme paints html/body white with !important, then later night
+   rules recolor paragraphs light. That leaves pale text on a white page.
+   These selectors sit last and beat the paper background. */
+html:has(body.home-portal[data-locale-home]),
+html:has(body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page)),
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) {
+  color-scheme: dark;
+  background-color: #0c0614 !important;
+  background-image:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%) !important;
+  color: #f6f1ff !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+  h1, h2, h3, h4, p, li, label, td, th, summary, .sub, .lead, .eyebrow, .hint, .muted,
+  .faq-lead p, .faq-item .a, .faq-plain, .faq-plain-list li, .faq-troubleshoot p, .faq-plai,
+  .feature-lines li, .tease-grid p, .how-col p, .how-col li, .about-grid .lead, .about-grid .bio,
+  .legal p, .legal li, .legal-doc p, .legal-doc li, .seo-answer, .seo-note, .seo-table, .seo-table caption,
+  .direct-row span, .copy, .footer-col a, .footer-col h4, .footer-brand p
+) {
+  color: #f6f1ff !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+  .eyebrow, .eyebrow.magenta, .faq-group h2, .how-col .n, .about-grid .call, .page-hero .accent, .page-hero .gold
+) {
+  color: #ffe14a !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+  .nav, header.nav, footer, main, .page, .page-hero, .landing-tease, .legal, .legal-doc, .faq-lead,
+  .hw-top, .hw-flow, .hw-dev, .hj-phase, .hj-tools, .hj-p1, .hj-p2, .hj-p3
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #f6f1ff !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .nav,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) header.nav {
+  background: rgba(12, 6, 20, 0.94) !important;
+  border-bottom: 1px solid rgba(196, 92, 255, 0.45) !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) footer {
+  background: #100816 !important;
+  border-top: 1px solid rgba(196, 92, 255, 0.4) !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+  .nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text, .nav-quiet
+) {
+  color: #f6f1ff !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .menu-toggle-bars {
+  background:
+    linear-gradient(#f6f1ff, #f6f1ff) 0 0 / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 4.5px / 100% 2px no-repeat,
+    linear-gradient(#f6f1ff, #f6f1ff) 0 9px / 100% 2px no-repeat !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .faq-item button.q {
+  color: #f6f1ff !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .faq-item button.q::after {
+  color: #f6f1ff !important;
+  border-color: rgba(246, 241, 255, 0.35) !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .faq-filters button {
+  background: #1c1030 !important;
+  color: #f6f1ff !important;
+  border: 1px solid rgba(196, 92, 255, 0.45) !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .faq-filters button.on {
+  background: #ffe14a !important;
+  color: #14081c !important;
+  border-color: #ffe14a !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+  .tease-grid article, .how-col, .contact-card, .stuck, .legal-toc, .seo-table-wrap
+) {
+  background: rgba(18, 8, 28, 0.92) !important;
+  color: #f6f1ff !important;
+  border-color: rgba(196, 92, 255, 0.4) !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+  a:not(.btn):not(.logo), .learn, .faq-lead a, .legal-doc a:not(.btn), .seo-table a, .tease-grid h3 a
+) {
+  color: #3ee0ff !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+  input, textarea, select
+) {
+  background: #120818 !important;
+  color: #f6f1ff !important;
+  border-color: #cbb6e4 !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(input, textarea)::placeholder {
+  color: #e7dff3 !important;
+  opacity: 1;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .btn-purple,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .btn-gold {
+  background: #ffe14a !important;
+  color: #14081c !important;
+  border: 2px solid #ffe14a !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .btn-ghost {
+  color: #f6f1ff !important;
+  border-color: rgba(246, 241, 255, 0.45) !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .seo-answer {
+  background: rgba(255, 225, 74, 0.12) !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .cta-band {
+  background: #1c1030 !important;
+  border: 1px solid rgba(196, 92, 255, 0.45);
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .cta-inner p,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .cta-inner h2 {
+  color: #f6f1ff !important;
+}
+
+body.home-portal[data-locale-home] .footer-col h4,
+body.home-portal[data-locale-home] .footer-col a,
+body.home-portal[data-locale-home] .footer-brand p,
+body.home-portal[data-locale-home] .copy {
+  color: #f6f1ff !important;
+}
+body.home-portal[data-locale-home] footer {
+  background: #100816 !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .faq-lead strong,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .faq-plai strong,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .faq-troubleshoot strong {
+  color: #ffe14a !important;
+}
+
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) p.hj-tag,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .hj-p1 .hj-tag,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .hj-tools .hj-tag {
+  color: #14081c !important;
+}
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .hj-p2 .hj-tag,
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) .hj-p3 .hj-tag {
+  color: #ffffff !important;
+}

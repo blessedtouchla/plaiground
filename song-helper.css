@@ -2,7 +2,12 @@
 
 html:has(body.song-helper-page),
 body.song-helper-page {
-  background: #000;
+  background: #0c0614 !important;
+  background-image:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%) !important;
+  color: #f6f1ff !important;
   overflow-x: hidden;
 }
 
@@ -1874,4 +1879,52 @@ body.song-helper-page .hook-label { margin: 8px 0 0; color: #F3CB47; }
     box-sizing: border-box;
     writing-mode: horizontal-tb;
   }
+}
+
+/* Beat the paper theme so /lyric-helper stays dark with readable type. */
+html:has(body.song-helper-page),
+body.song-helper-page {
+  color-scheme: dark;
+  background-color: #0c0614 !important;
+  background-image:
+    radial-gradient(ellipse 42% 28% at 12% 0%, rgba(196, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 24% at 92% 8%, rgba(62, 224, 255, 0.16), transparent 68%),
+    linear-gradient(#14081f 0%, #0c0614 42%, #100816 100%) !important;
+  color: #f6f1ff !important;
+}
+body.song-helper-page :is(h1, h2, h3, h4, p, li, label, td, th, summary, .sub, .lead, .sh-intro, .sh-honest, .sh-q, .sh-help, .seo-answer) {
+  color: #f6f1ff !important;
+}
+body.song-helper-page :is(.sh-kicker, .sh-age, .eyebrow) {
+  color: #ffe14a !important;
+}
+body.song-helper-page .nav,
+body.song-helper-page header.nav {
+  background: rgba(12, 6, 20, 0.94) !important;
+  border-bottom: 1px solid rgba(196, 92, 255, 0.45) !important;
+}
+body.song-helper-page :is(.nav-links a, .nav-group-toggle, .public-header-login, .menu-toggle, .menu-toggle-text) {
+  color: #f6f1ff !important;
+}
+body.song-helper-page footer {
+  background: #100816 !important;
+  color: #f6f1ff !important;
+}
+body.song-helper-page :is(.footer-col a, .footer-col h4, .footer-brand p, .copy) {
+  color: #ddd4ea !important;
+}
+body.song-helper-page a:not(.btn):not(.logo) {
+  color: #3ee0ff !important;
+}
+body.song-helper-page :is(input, textarea, select) {
+  background: #120818 !important;
+  color: #f6f1ff !important;
+  border-color: #cbb6e4 !important;
+}
+body.song-helper-page .ly-questions,
+body.song-helper-page .sh-profile,
+body.song-helper-page .sh-next-card {
+  background: rgba(18, 8, 28, 0.92) !important;
+  color: #f6f1ff !important;
+  border-color: rgba(196, 92, 255, 0.4) !important;
 }

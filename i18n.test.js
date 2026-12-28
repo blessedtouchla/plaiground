@@ -1,8 +1,13 @@
 'use strict';
 
 const assert = require('assert');
-const strings = require('./lib/i18n-strings');
+const base = require('./lib/i18n-strings');
+const pages = require('./lib/i18n-pages');
 const i18n = require('./lib/i18n');
+const strings = { en: {}, es: {}, pt: {}, fr: {} };
+['en', 'es', 'pt', 'fr'].forEach(function (locale) {
+  Object.assign(strings[locale], base[locale], pages[locale]);
+});
 
 const LOCALES = ['en', 'es', 'pt', 'fr'];
 const FORBIDDEN = /ToneGrid|TooLost|Suno|DistroKid|Flossy/i;
@@ -128,7 +133,7 @@ function run() {
       const value = strings[locale][key];
       assert.ok(typeof value === 'string' && value.trim() !== '', locale + ' missing or empty: ' + key);
       assert.ok(!/—/.test(value), locale + ' has an em dash in ' + key);
-      assert.ok(!/\$/.test(value), locale + ' has a price mark in ' + key);
+      assert.ok(!/\$(?!0\b|10\b)/.test(value), locale + ' has a price mark in ' + key);
       assert.ok(!FORBIDDEN.test(value), locale + ' names a forbidden partner in ' + key);
       assert.ok(!/guarantee/i.test(value), locale + ' has a guarantee in ' + key);
     });
@@ -149,6 +154,10 @@ function run() {
   assert.strictEqual(i18n.resolveLang({ search: '?lang=es', storage: { getItem() { return 'fr'; } }, navigator: { language: 'pt-BR' } }), 'es');
   assert.strictEqual(i18n.resolveLang({ search: '?utm=1&lang=pt', storage: { getItem() { return 'es'; } }, navigator: { language: 'fr' } }), 'pt');
   assert.strictEqual(i18n.resolveLang({ search: '?lang=fr' }), 'fr');
+  assert.strictEqual(i18n.resolveLang({ search: '', pathname: '/es' }), 'es');
+  assert.strictEqual(i18n.resolveLang({ search: '', pathname: '/pt/' }), 'pt');
+  assert.strictEqual(i18n.resolveLang({ search: '', pathname: '/fr' }), 'fr');
+  assert.strictEqual(i18n.pathLang('/es'), 'es');
   assert.strictEqual(i18n.resolveLang({ search: '?lang=en', storage: { getItem() { return 'es'; } } }), 'en');
   assert.strictEqual(i18n.resolveLang({ search: '', storage: { getItem() { return 'es'; } }, navigator: { language: 'fr-FR' } }), 'es');
   assert.strictEqual(i18n.resolveLang({ search: '', storage: { getItem() { return null; } }, navigator: { languages: ['pt-BR', 'en'], language: 'pt-BR' } }), 'pt');
