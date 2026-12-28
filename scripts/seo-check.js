@@ -42,6 +42,7 @@ function fileForRoute(p) {
   }
   const direct = p.replace(/^\//, '');
   if (/\.html$/.test(direct) && fs.existsSync(path.join(root, direct))) return direct;
+  if (direct && fs.existsSync(path.join(root, direct, 'index.html'))) return direct + '/index.html';
   return null;
 }
 
@@ -87,6 +88,9 @@ for (const loc of locs) {
 
 // 2. every page with a canonical
 const htmlFiles = fs.readdirSync(root).filter((f) => f.endsWith('.html'));
+for (const dir of ['es', 'pt', 'fr']) {
+  if (fs.existsSync(path.join(root, dir, 'index.html'))) htmlFiles.push(dir + '/index.html');
+}
 const titles = new Map();
 for (const f of htmlFiles) {
   const html = read(f);

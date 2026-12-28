@@ -2302,6 +2302,10 @@
     script.onload = next;
     parent.appendChild(script);
   }
-  if (window.PlaigroundI18nStrings) add("/lib/i18n.js", boot);
-  else add("/lib/i18n-strings.js", function () { add("/lib/i18n.js", boot); });
+  function loadPages() {
+    if (window.PlaigroundI18nPages) add("/lib/i18n.js", boot);
+    else add("/lib/i18n-pages.js", function () { add("/lib/i18n.js", boot); });
+  }
+  if (window.PlaigroundI18nStrings) loadPages();
+  else add("/lib/i18n-strings.js", loadPages);
 })();

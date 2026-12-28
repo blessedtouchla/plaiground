@@ -3,7 +3,8 @@
 body.ipg-page{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;color:#fff;background-color:#0b0614;background-image:radial-gradient(120% 70% at 50% 0%,rgba(155,92,255,.35),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(255,62,165,.18),transparent 60%)}
 html{background:#0b0614}
 .ipg{max-width:480px;margin:0 auto;padding:14px 16px 40px}
-.ipg-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ipg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.ipg-top .lang-switch{margin-left:auto}
 .ipg-word{font-weight:900;letter-spacing:.08em;color:#fff;text-decoration:none;font-size:15px}
 .ipg-badge{font-size:10px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;color:#111;background:linear-gradient(90deg,#F5C542,#FF3EA5)}
 .ipg-title{font-size:1.05rem;font-weight:800;margin:6px 0 10px;color:rgba(255,255,255,.9)}
