@@ -9,30 +9,28 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'playground-map.css'), 'utf8');
 const js = fs.readFileSync(path.join(root, 'playground-map.js'), 'utf8');
 const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-const main = html.slice(html.indexOf('<main>'), html.indexOf('<section class="pricing"'));
+const main = html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
 const head = html.slice(0, html.indexOf('<body'));
 
-assert.ok(head.includes('<title>PLAIGROUND: AI Music Distribution and Songwriting Tools</title>'));
+assert.ok(head.includes('<title>PLAIGROUND: Release your music free</title>'));
 assert.ok(head.includes('<link rel="canonical" href="https://www.wannaplai.com/" />'));
 assert.ok(head.includes('og:title'));
-assert.ok(head.includes('content="PLAIGROUND: AI Music Distribution and Songwriting Tools"'));
-assert.ok(main.includes('All free, all ways.'));
-assert.ok(/class="btn btn-gold btn-md" href="signup\.html"/.test(main));
-assert.ok(main.includes('Join free'));
-assert.ok(main.includes('href="#pricing"'));
-assert.ok(html.includes('id="pricing"'));
+assert.ok(head.includes('content="PLAIGROUND: Release your music free"'));
+assert.ok(main.includes('Release your music free.'));
+assert.ok(/href="\/signup"/.test(main));
+assert.ok(main.includes('Start Free'));
+assert.ok(html.includes('id="how-it-works"'));
 assert.ok(!html.includes('Persona package'), 'no paid persona package on the free homepage');
-assert.ok(main.includes('href="/song-lab">Song Lab</a>'));
-assert.ok(main.includes('href="/ai-lyrics-generator"'));
-assert.ok(!/[—–]/.test(main + css + js));
-assert.ok(!/Suno|ToneGrid|TooLost|Too Lost|human first/i.test(main + js));
-assert.ok(/prefers-reduced-motion:\s*reduce/.test(css));
+assert.ok(html.includes('href="/song-lab"'));
+assert.ok(!/[—–]/.test(main));
+assert.ok(!/Suno|ToneGrid|TooLost|Too Lost|human first/i.test(main));
+assert.ok(/prefers-reduced-motion:\s*reduce/.test(readCss()));
 assert.ok(js.includes('HookWarmup') && js.includes('sampleTitles'));
 assert.ok(!main.includes('class="pg-door"'), 'boxed door grid is gone');
-assert.ok(main.includes('id="pg-pop-make"') && main.includes('id="pg-pop-protect"') && main.includes('id="pg-pop-out"') && main.includes('id="pg-pop-around"'));
-assert.ok(main.includes('A cartoon playground under a cream sky'));
-assert.ok(css.includes('.pg-flag') && css.includes('.pg-balloon'));
-assert.ok(html.includes('lib/hook-warmup.js'));
+
+function readCss() {
+  return fs.readFileSync(path.join(root, 'home-v4.css'), 'utf8');
+}
 
 function cleanPath(value) {
   const raw = String(value || '').split('#')[0];

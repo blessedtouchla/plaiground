@@ -436,7 +436,8 @@
     var actions = header.querySelector(".nav-actions");
     if (!inner || (!links && !actions)) return;
     var join = actions && actions.querySelector("a");
-    if (join && /signup\.html/.test(join.getAttribute("href") || "")) {
+    var homeV4 = document.body && document.body.classList.contains("home-v4");
+    if (!homeV4 && join && /signup\.html/.test(join.getAttribute("href") || "")) {
       join.className = "btn btn-gold btn-sm";
       join.textContent = "Join free";
     }
@@ -1272,6 +1273,7 @@
 
   function setupPublicNavSections(links) {
     if (!links) return;
+    if (document.body && document.body.classList.contains("home-v4")) return;
     foldPublicPlanHeroes(links);
     buildCleanPublicNav(links);
     return;
@@ -1524,7 +1526,7 @@
     var path = "/";
     try { path = String(window.location.pathname || "/"); } catch (err) {}
     if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
-    return path === "" || path === "/" || path === "/index.html" || path === "/index";
+    return path === "" || path === "/" || path === "/index.html" || path === "/index" || path === "/es" || path === "/pt" || path === "/fr";
   }
 
   function ensureSiteIcons() {
@@ -1625,6 +1627,7 @@
   function setupPublicFooter() {
     var footer = document.querySelector("footer");
     if (!footer || !footer.querySelector) return;
+    if (document.body && document.body.classList.contains("home-v4")) return;
     var grid = footer.querySelector(".footer-grid");
     if (!grid) {
       ensurePlainowFooter(footer);
