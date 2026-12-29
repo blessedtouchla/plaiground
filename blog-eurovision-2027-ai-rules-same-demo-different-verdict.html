@@ -26,7 +26,17 @@
   <link rel="stylesheet" href="/plai-bubble.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.wannaplai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.wannaplai.com/blog"},{"@type":"ListItem","position":3,"name":"Same Demo, Different Verdict: What Eurovision 2027's AI Rules Teach Every Songwriter","item":"https://www.wannaplai.com/blog/eurovision-2027-ai-rules-same-demo-different-verdict"}]}</script>
   <style>
-    .post-page .page-hero h1 { max-width: 22ch; }
+    .post-page .page-hero {
+      padding-top: calc(var(--nav-h) + 36px);
+      padding-bottom: 10px;
+    }
+    .post-page .page-hero h1 {
+      max-width: 28ch;
+      font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+    .post-page .page-hero .sub { margin-top: 0; }
     body .post-page,
     body .post,
     body .post-col {
@@ -34,7 +44,10 @@
       background-color: transparent !important;
       color: #f6f1ff !important;
     }
+    .post-hero { margin-top: 0; margin-bottom: 36px; }
     .post-hero img {
+      height: auto;
+      aspect-ratio: 16 / 9;
       object-fit: contain;
       background: #070709;
     }
