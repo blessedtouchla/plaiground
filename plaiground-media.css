@@ -1,0 +1,131 @@
+/* PLAIGROUND Media page. Dark news layout. Brand: Gold #F3CB47, Purple #782FB1, Magenta #D03083. */
+.media-page {
+  padding-bottom: 72px;
+}
+.media-page .wrap {
+  max-width: 760px;
+}
+.media-kicker {
+  color: #D03083 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.media-page h1 {
+  color: #F3CB47 !important;
+}
+.media-dek {
+  color: #f6f1ff !important;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  max-width: 40rem;
+  margin: 0 0 18px;
+}
+.media-about {
+  color: #f6f1ff !important;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 40rem;
+}
+.media-section {
+  padding: 8px 0 28px;
+}
+.media-section h2 {
+  color: #F3CB47 !important;
+  font-size: 1.25rem;
+  margin: 0 0 14px;
+}
+.media-card {
+  background: rgba(18, 8, 28, 0.92);
+  border: 1px solid rgba(120, 47, 177, 0.55);
+  border-radius: 16px;
+  padding: 18px 18px 8px;
+}
+.media-masthead {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.media-masthead li {
+  padding: 0 0 14px;
+  color: #f6f1ff !important;
+}
+.media-masthead strong {
+  display: block;
+  color: #F3CB47 !important;
+  font-size: 1.05rem;
+}
+.media-masthead span {
+  color: #f6f1ff !important;
+}
+.media-note,
+.media-note a {
+  color: #f6f1ff !important;
+  line-height: 1.6;
+}
+.media-note a,
+.media-coverage-item a,
+.media-channels a,
+.media-contact a {
+  color: #F3CB47 !important;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.media-coverage {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.media-coverage-item {
+  padding: 14px 0;
+  border-top: 1px solid rgba(208, 48, 131, 0.35);
+}
+.media-coverage-item:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+.media-coverage-meta {
+  color: #D03083 !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+.media-coverage-item h3 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+}
+.media-festivals,
+.media-channels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.media-festivals li,
+.media-channels li {
+  color: #f6f1ff !important;
+  padding: 0 0 12px;
+  line-height: 1.5;
+}
+.media-festivals strong {
+  color: #F3CB47 !important;
+}
+.media-contact p {
+  margin: 0 0 8px;
+}
+@media (max-width: 640px) {
+  .media-page .page-hero {
+    padding-top: calc(var(--nav-h) + 36px);
+    padding-bottom: 28px;
+  }
+  .media-page h1 {
+    font-size: 2.1rem;
+  }
+  .media-card {
+    padding: 16px 14px 6px;
+  }
+}
