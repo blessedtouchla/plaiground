@@ -1628,11 +1628,14 @@
     var grid = footer.querySelector(".footer-grid");
     if (!grid) {
       ensurePlainowFooter(footer);
+      ensurePlaigroundMediaFooter(footer);
+      ensureBlogMediaLink();
       return;
     }
     var path = String((window.location && window.location.pathname) || "");
     if (/(^|\/)terms\.html$/.test(path)) {
       ensurePlainowFooter(footer);
+      ensurePlaigroundMediaFooter(footer);
       return;
     }
     var root = footerUsesRoot(footer);
@@ -1669,6 +1672,36 @@
     grid.appendChild(account);
     grid.setAttribute("data-footer-journey", "1");
     ensurePlainowFooter(footer);
+    ensurePlaigroundMediaFooter(footer);
+    ensureBlogMediaLink();
+  }
+
+  function ensurePlaigroundMediaFooter(footer) {
+    if (!footer) footer = document.querySelector("footer");
+    if (!footer) return;
+    ensureFooterLink(footer, "Company", "/plaiground-media", "PLAIGROUND Media");
+  }
+
+  function ensureBlogMediaLink() {
+    var path = "/";
+    try { path = String(window.location.pathname || "/"); } catch (err) {}
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
+    if (path !== "/blog" && path !== "/blog.html") return;
+    if (!document.querySelector || document.querySelector('a[data-media-newsroom]')) return;
+    var tease = document.querySelector(".landing-tease .wrap");
+    if (!tease) return;
+    var line = document.createElement("p");
+    line.className = "sub";
+    var link = document.createElement("a");
+    link.setAttribute("href", "/plaiground-media");
+    link.setAttribute("data-media-newsroom", "1");
+    link.textContent = "PLAIGROUND Media";
+    line.appendChild(document.createTextNode(""));
+    line.appendChild(link);
+    line.appendChild(document.createTextNode(" covers AI film, AI music, and creator rights."));
+    var heading = tease.querySelector("h2");
+    if (heading && heading.nextSibling) tease.insertBefore(line, heading.nextSibling);
+    else tease.appendChild(line);
   }
 
   function ensureCreateToolFooter(footer) {

@@ -1,0 +1,98 @@
+/* PLAIGROUND Media newsroom. Dark page, gold / purple / magenta accents. */
+.media-page .page-hero h1 {
+  max-width: 16ch;
+}
+
+.media-page .media-kicker {
+  color: #D03083 !important;
+}
+
+.media-page .media-deck {
+  max-width: 42rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.media-page .media-section {
+  padding: 8px 0 36px;
+}
+
+.media-page .media-section h2 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  color: #F3CB47 !important;
+}
+
+.media-page .media-card,
+.media-page .media-list,
+.media-page .media-channels {
+  background: rgba(18, 8, 28, 0.92);
+  border: 1px solid rgba(120, 47, 177, 0.55);
+  border-radius: 16px;
+  padding: 18px 18px 8px;
+}
+
+.media-page .media-list,
+.media-page .media-channels {
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+}
+
+.media-page .media-list li,
+.media-page .media-channels li {
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(120, 47, 177, 0.35);
+}
+
+.media-page .media-list li:last-child,
+.media-page .media-channels li:last-child {
+  border-bottom: 0;
+}
+
+.media-page .media-meta {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #D03083 !important;
+  margin-bottom: 4px;
+}
+
+.media-page .media-list a,
+.media-page .media-channels a,
+.media-page .media-card a {
+  color: #F3CB47 !important;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.media-page .masthead {
+  display: grid;
+  gap: 12px;
+}
+
+.media-page .masthead p {
+  margin: 0;
+}
+
+.media-page .masthead strong {
+  color: #F3CB47;
+}
+
+.media-page .media-note {
+  max-width: 42rem;
+}
+
+@media (max-width: 640px) {
+  .media-page .media-deck {
+    font-size: 1.05rem;
+  }
+
+  .media-page .media-card,
+  .media-page .media-list li,
+  .media-page .media-channels li {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
