@@ -1615,6 +1615,7 @@
     ensureFooterLink(footer, "Trust", "/publishing", "Publishing");
     ensureFooterLink(footer, "Trust", "/persona", "Artist development");
     ensureFooterLink(footer, "Company", "/about", "About us");
+    ensureFooterLink(footer, "Company", "/plaiground-media", "PLAIGROUND Media");
     ensureFooterLink(footer, "Company", "/contact", "Contact us");
     ensurePlainowFooter(footer);
     ensureFooterLink(footer, "Legal", "/rights", "Rights Attestation");
@@ -1668,7 +1669,28 @@
     grid.appendChild(legal);
     grid.appendChild(account);
     grid.setAttribute("data-footer-journey", "1");
+    ensureFooterLink(footer, "Company", "/plaiground-media", "PLAIGROUND Media");
     ensurePlainowFooter(footer);
+  }
+
+  function ensureBlogMediaLink() {
+    var path = "/";
+    try { path = String(window.location.pathname || "/"); } catch (err) {}
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
+    if (path !== "/blog" && path !== "/blog.html") return;
+    if (!document.querySelector || document.querySelector("[data-plaiground-media-link]")) return;
+    var hero = document.querySelector(".page-hero .wrap") || document.querySelector(".page-hero");
+    if (!hero) return;
+    var line = document.createElement("p");
+    line.className = "sub";
+    line.setAttribute("data-plaiground-media-link", "1");
+    line.appendChild(document.createTextNode("PLAIGROUND Media coverage is listed on "));
+    var link = document.createElement("a");
+    link.href = "/plaiground-media";
+    link.textContent = "the PLAIGROUND Media page";
+    line.appendChild(link);
+    line.appendChild(document.createTextNode("."));
+    hero.appendChild(line);
   }
 
   function ensureCreateToolFooter(footer) {
@@ -1863,6 +1885,7 @@
     window.PlaigroundMembership.whenReady(pointSongLabEntries);
   }
   pointTrustHrefs();
+  ensureBlogMediaLink();
   setupPublicSocials();
   setupBrandLogos();
   loadProblemChrome();
