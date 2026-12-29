@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Same demo. Different verdict.</title>
+  <desc id="heroDesc">A gold cassette demo on an obsidian stage, lit by two gold spotlights, with tags that read Accepted and Disqualified.</desc>
+  <defs>
+    <linearGradient id="obsidian" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141418"/>
+      <stop offset="1" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6D56A"/>
+      <stop offset="1" stop-color="#C8962A"/>
+    </linearGradient>
+    <linearGradient id="spotL" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F3CB47" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F3CB47" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spotR" x1="1" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#F3CB47" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F3CB47" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="50%" cy="62%" r="28%">
+      <stop offset="0" stop-color="#F3CB47" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#F3CB47" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#obsidian)"/>
+  <ellipse cx="800" cy="560" rx="420" ry="160" fill="url(#pool)"/>
+
+  <polygon points="210,40 430,40 760,620 430,700" fill="url(#spotL)"/>
+  <polygon points="1390,40 1170,40 840,620 1170,700" fill="url(#spotR)"/>
+
+  <g fill="#F3CB47">
+    <rect x="292" y="18" width="56" height="28" rx="6"/>
+    <rect x="1252" y="18" width="56" height="28" rx="6"/>
+  </g>
+  <g fill="#1a1408">
+    <rect x="304" y="26" width="32" height="12" rx="3"/>
+    <rect x="1264" y="26" width="32" height="12" rx="3"/>
+  </g>
+
+  <g transform="translate(560 318)">
+    <rect x="0" y="0" width="480" height="300" rx="28" fill="url(#goldFill)" stroke="#F8E7A0" stroke-width="6"/>
+    <rect x="36" y="36" width="408" height="168" rx="16" fill="#1a1408"/>
+    <rect x="58" y="58" width="364" height="124" rx="10" fill="#2a2110"/>
+    <circle cx="168" cy="120" r="46" fill="none" stroke="#F3CB47" stroke-width="10"/>
+    <circle cx="312" cy="120" r="46" fill="none" stroke="#F3CB47" stroke-width="10"/>
+    <circle cx="168" cy="120" r="14" fill="#F3CB47"/>
+    <circle cx="312" cy="120" r="14" fill="#F3CB47"/>
+    <rect x="214" y="112" width="52" height="16" rx="4" fill="#C8962A"/>
+    <rect x="70" y="228" width="340" height="18" rx="6" fill="#1a1408"/>
+    <rect x="118" y="258" width="244" height="14" rx="5" fill="#8a6a1e"/>
+  </g>
+
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <rect x="248" y="668" width="168" height="52" rx="8" fill="#1a1408" stroke="#F3CB47" stroke-width="2"/>
+    <text x="332" y="702" text-anchor="middle" fill="#F3CB47" font-size="26">Accepted</text>
+    <rect x="1184" y="668" width="196" height="52" rx="8" fill="#1a1408" stroke="#F3CB47" stroke-width="2"/>
+    <text x="1282" y="702" text-anchor="middle" fill="#F3CB47" font-size="26">Disqualified</text>
+    <text x="72" y="842" fill="#F6E7B0" font-size="36">Same demo. Different verdict.</text>
+  </g>
+</svg>
