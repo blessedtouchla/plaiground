@@ -25,6 +25,8 @@ function run() {
     const copy = visible(html);
     assert.ok(html.includes('home-v4'), file + ' is the V4 homepage');
     assert.ok(html.includes('assets/plaiground-logo.png'), file + ' uses the official logo');
+    assert.ok(/<img class="hero-logo" src="(?:\/)?assets\/plaiground-logo\.png"/.test(html), file + ' puts the official logo at the top of the hero');
+    assert.ok(html.indexOf('class="hero-logo"') < html.indexOf('id="home-title"'), file + ' hero logo sits above the headline');
     assert.ok(html.includes('assets/plai-avatar.png'), file + ' uses the real Plai avatar');
     assert.ok(html.includes('hreflang="es"') && html.includes('hreflang="pt-BR"') && html.includes('hreflang="fr"'), file + ' keeps hreflang');
     assert.ok(!html.includes('$'), file + ' has no dollar signs');
@@ -44,6 +46,8 @@ function run() {
   assert.ok(index.includes('href="/signup"'), 'Start Free uses the real signup route');
   assert.ok(read('home-v4.css').includes('#F3CB47') && read('home-v4.css').includes('#782FB1') && read('home-v4.css').includes('#D03083'), 'V4 CSS uses brand-board colors');
   assert.ok(read('home-v4.css').includes('background: #050505 !important'), 'V4 CSS keeps the homepage dark against the paper theme');
+  assert.ok(read('home-v4.css').includes('width: clamp(320px, 34vw, 480px)'), 'desktop hero logo stays in the 320-480px range');
+  assert.ok(read('home-v4.css').includes('width: 76vw'), 'phone hero logo stays about three quarters of the screen');
   assert.ok(!BAD_COLOR.test(read('home-v4.css')), 'V4 CSS avoids retired brand colors');
   const catalog = JSON.parse(read('data/released-on-plaiground.json'));
   assert.ok(Array.isArray(catalog.tracks) && catalog.tracks.length === 0, 'playlist catalog ships empty until real opted-in tracks exist');

@@ -160,7 +160,7 @@ body.home-v4 .hero {
 body.home-v4 .hero-glow {
   position: absolute;
   left: 50%;
-  top: 28%;
+  top: 22%;
   width: min(720px, 90vw);
   height: 280px;
   transform: translate(-50%, -50%);
@@ -176,6 +176,19 @@ body.home-v4 .hero-copy {
   position: relative;
   z-index: 1;
   width: min(820px, 100%);
+}
+
+body.home-v4 .hero-logo {
+  display: block;
+  width: clamp(320px, 34vw, 480px);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 22px;
+  object-fit: contain;
+  object-position: center;
+  filter:
+    drop-shadow(0 0 16px rgba(120, 47, 177, 0.42))
+    drop-shadow(0 0 10px rgba(243, 203, 71, 0.18));
 }
 
 body.home-v4 .hero-eyebrow {
@@ -535,7 +548,12 @@ body.home-v4 .plai-drawer-close {
   }
   body.home-v4 .hero {
     min-height: auto;
-    padding: 40px 16px 64px;
+    padding: 28px 16px 64px;
+  }
+  body.home-v4 .hero-logo {
+    width: 76vw;
+    max-width: 76vw;
+    margin-bottom: 18px;
   }
   body.home-v4 .hero h1 {
     font-size: clamp(2rem, 10vw, 2.8rem);
