@@ -1,0 +1,42 @@
+# PLAIGROUND Media
+
+Standalone static site for [plaigroundmedia.com](https://plaigroundmedia.com). Plain HTML, CSS, and a little vanilla JavaScript. No build step. All paths are relative to this folder.
+
+This folder is independent of the wannaplai.com site in the repo root. Do not point the existing wannaplai Vercel project at this folder, and do not change the root `vercel.json` to serve it.
+
+## Deploy as its own Vercel project
+
+1. In Vercel, create a new project from this GitHub repository.
+2. Set **Root Directory** to `plaigroundmedia`.
+3. Leave the framework preset as Other.
+4. Leave the build command empty. This is a static folder.
+5. Set the output directory to `.` (the `plaigroundmedia` folder itself).
+6. Attach the domain `plaigroundmedia.com` (and `www` if you use it) to this project only.
+
+After that, `/` on the new project is the PLAIGROUND Media home page.
+
+## Local preview
+
+From this folder:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open `http://127.0.0.1:4173/`.
+
+## Press email
+
+The press address is a single constant in `js/config.js`:
+
+```js
+PRESS_EMAIL: "emailplaiground@gmail.com"
+```
+
+Change that value when the desk moves to `press@plaigroundmedia.com`. Corrections currently use the same constant.
+
+## Launch notes
+
+- Every page sends `noindex` until the site is public.
+- Interview videos are scheduled to go public on YouTube on Jan 1 and Jan 3, 2027. Embeds may look unavailable until then.
+- Items marked `[CONFIRM]` are highlighted in yellow for the Editor.
