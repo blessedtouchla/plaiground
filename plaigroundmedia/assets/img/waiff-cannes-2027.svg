@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="WAIFF Cannes 2027 preview art">
+  <rect width="1600" height="900" fill="#000000"/>
+  <rect x="0" y="0" width="28" height="900" fill="#782FB1"/>
+  <rect x="1572" y="0" width="28" height="900" fill="#D03083"/>
+  <rect x="786" y="118" width="28" height="28" fill="#F3CB47" transform="rotate(45 800 132)"/>
+  <text x="800" y="230" text-anchor="middle" fill="#F3CB47" font-family="Anton, Oswald, Impact, sans-serif" font-size="42" letter-spacing="6">UPCOMING PREVIEW</text>
+  <text x="800" y="420" text-anchor="middle" fill="#FFFFFF" font-family="Anton, Oswald, Impact, sans-serif" font-size="120" letter-spacing="2">WAIFF CANNES</text>
+  <text x="800" y="560" text-anchor="middle" fill="#FFFFFF" font-family="Anton, Oswald, Impact, sans-serif" font-size="84" letter-spacing="2">APRIL 6-7, 2027</text>
+  <text x="800" y="680" text-anchor="middle" fill="#D03083" font-family="Oswald, Arial Narrow, sans-serif" font-size="36" letter-spacing="4">PALAIS DES FESTIVALS</text>
+</svg>

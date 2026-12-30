@@ -30,13 +30,13 @@ Then open `http://127.0.0.1:4173/`.
 The press address is a single constant in `js/config.js`:
 
 ```js
-PRESS_EMAIL: "emailplaiground@gmail.com"
+PRESS_EMAIL: "press@plaigroundmedia.com"
 ```
 
-Change that value when the desk moves to `press@plaigroundmedia.com`. Corrections currently use the same constant.
+Corrections currently use the same constant.
 
 ## Launch notes
 
 - Every page sends `noindex` until the site is public.
-- Interview videos stay as stills until their premiere times in `js/config.js`. Tim: `2027-01-01T16:00:00-08:00`. Megan: `2027-01-03T16:00:00-08:00`. With JavaScript off, the still stays on the page.
+- Interview videos stay as stills labeled Premieres Jan 1 or Premieres Jan 3 until their premiere times in `js/config.js`. Tim: `2027-01-01T16:00:00-08:00`. Megan: `2027-01-03T16:00:00-08:00`. With JavaScript off, the still stays on the page.
 - `SHOW_CONFIRM_MARKERS` is `false` in `js/config.js`. Verified names and credits are in the published copy.

@@ -1,6 +1,6 @@
 (function () {
   var config = window.PM_CONFIG || {};
-  var pressEmail = config.PRESS_EMAIL || "emailplaiground@gmail.com";
+  var pressEmail = config.PRESS_EMAIL || "press@plaigroundmedia.com";
   var correctionsEmail = config.CORRECTIONS_EMAIL || pressEmail;
 
   function fillEmail(selector, email) {
@@ -40,8 +40,9 @@
     if (Date.now() < Date.parse(premiere.at)) return;
 
     var iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/" + premiere.youtubeId;
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + premiere.youtubeId;
     iframe.title = premiere.title || "Interview video";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     slot.innerHTML = "";
@@ -61,6 +62,16 @@
         archiveItems.forEach(function (item) {
           var show = value === "all" || item.getAttribute("data-event") === value;
           item.hidden = !show;
+        });
+        document.querySelectorAll(".archive-list").forEach(function (list) {
+          var anyVisible = Array.prototype.some.call(list.querySelectorAll("[data-event]"), function (item) {
+            return !item.hidden;
+          });
+          list.hidden = !anyVisible;
+          var heading = list.previousElementSibling;
+          if (heading && heading.classList.contains("section-kicker")) {
+            heading.hidden = !anyVisible;
+          }
         });
       });
     });
