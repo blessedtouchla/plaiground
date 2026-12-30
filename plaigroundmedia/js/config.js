@@ -1,5 +1,18 @@
 /* Press contact lives here so it can switch later without hunting through pages. */
 window.PM_CONFIG = {
   PRESS_EMAIL: "emailplaiground@gmail.com",
-  CORRECTIONS_EMAIL: "emailplaiground@gmail.com"
+  CORRECTIONS_EMAIL: "emailplaiground@gmail.com",
+  SHOW_CONFIRM_MARKERS: true,
+  PREMIERES: {
+    tim: {
+      at: "2027-01-01T16:00:00-08:00",
+      youtubeId: "1w6x11drC1Y",
+      title: "Who Made This? Tim McGregor on Screen Time"
+    },
+    megan: {
+      at: "2027-01-03T16:00:00-08:00",
+      youtubeId: "uoiTOeV0-qg",
+      title: "Who Made This? Megan Gamez and team on Cleanliness Is Next to Godliness"
+    }
+  }
 };

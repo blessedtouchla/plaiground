@@ -38,5 +38,5 @@ Change that value when the desk moves to `press@plaigroundmedia.com`. Correction
 ## Launch notes
 
 - Every page sends `noindex` until the site is public.
-- Interview videos are scheduled to go public on YouTube on Jan 1 and Jan 3, 2027. Embeds may look unavailable until then.
-- Items marked `[CONFIRM]` are highlighted in yellow for the Editor.
+- Interview videos stay as stills until their premiere times in `js/config.js`. Tim: `2027-01-01T16:00:00-08:00`. Megan: `2027-01-03T16:00:00-08:00`. With JavaScript off, the still stays on the page.
+- Items marked `[CONFIRM]` are highlighted in yellow for the Editor. Set `SHOW_CONFIRM_MARKERS` to `false` in `js/config.js` to hide that highlight styling.
