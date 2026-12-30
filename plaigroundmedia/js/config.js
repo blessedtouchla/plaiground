@@ -2,12 +2,12 @@
 window.PM_CONFIG = {
   PRESS_EMAIL: "emailplaiground@gmail.com",
   CORRECTIONS_EMAIL: "emailplaiground@gmail.com",
-  SHOW_CONFIRM_MARKERS: true,
+  SHOW_CONFIRM_MARKERS: false,
   PREMIERES: {
     tim: {
       at: "2027-01-01T16:00:00-08:00",
       youtubeId: "1w6x11drC1Y",
-      title: "Who Made This? Tim McGregor on Screen Time"
+      title: "Who Made This? Timothy McGregor on Screen Time"
     },
     megan: {
       at: "2027-01-03T16:00:00-08:00",

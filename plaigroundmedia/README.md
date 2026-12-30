@@ -39,4 +39,4 @@ Change that value when the desk moves to `press@plaigroundmedia.com`. Correction
 
 - Every page sends `noindex` until the site is public.
 - Interview videos stay as stills until their premiere times in `js/config.js`. Tim: `2027-01-01T16:00:00-08:00`. Megan: `2027-01-03T16:00:00-08:00`. With JavaScript off, the still stays on the page.
-- Items marked `[CONFIRM]` are highlighted in yellow for the Editor. Set `SHOW_CONFIRM_MARKERS` to `false` in `js/config.js` to hide that highlight styling.
+- `SHOW_CONFIRM_MARKERS` is `false` in `js/config.js`. Verified names and credits are in the published copy.
