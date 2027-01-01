@@ -115,18 +115,24 @@
           </div>
           <div class="field">
             <label for="heard-about" data-i18n="signup.heard">How did you hear about us?</label>
-            <select id="heard-about" name="heard_about">
-              <option value="" selected data-i18n="signup.skip">Skip for now</option>
+            <select id="heard-about" name="heard_about" required>
+              <option value="" selected disabled data-i18n="signup.heardPick">Choose one</option>
+              <option value="chatgpt">ChatGPT</option>
+              <option value="claude">Claude</option>
+              <option value="gemini">Gemini</option>
+              <option value="perplexity">Perplexity</option>
+              <option value="google" data-i18n="signup.google">Google search</option>
+              <option value="bing">Bing</option>
               <option value="instagram" data-i18n="signup.ig">Instagram</option>
               <option value="tiktok" data-i18n="signup.tt">TikTok</option>
-              <option value="plainow">plainow</option>
-              <option value="plaipals">plaipals</option>
-              <option value="friend" data-i18n="signup.friend">Friend or artist</option>
-              <option value="google" data-i18n="signup.google">Google search</option>
+              <option value="youtube">YouTube</option>
+              <option value="reddit">Reddit</option>
+              <option value="x">X</option>
+              <option value="friend">a friend or artist</option>
               <option value="other" data-i18n="signup.other">Other</option>
             </select>
             <input id="heard-about-other" name="heard_about_other" type="text" maxlength="80" placeholder="Tell us where" data-i18n-placeholder="signup.heardPh" autocomplete="off" style="display:none;margin-top:8px" />
-            <p class="hint" data-i18n="signup.heardHint">Optional. Helps us know what is working.</p>
+            <p class="hint" data-i18n="signup.heardHint">Required. Helps us know what is working.</p>
           </div>
           <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
             <label for="website">Leave this empty</label>
@@ -311,12 +317,18 @@
         if (role) body.role = role;
         var heardEl = document.getElementById('heard-about');
         var heard = heardEl ? String(heardEl.value || '').trim() : '';
-        if (heard) {
-          body.heard_about = heard;
-          var heardOtherEl = document.getElementById('heard-about-other');
-          var heardOther = heardOtherEl ? String(heardOtherEl.value || '').trim().slice(0, 80) : '';
-          if (heard === 'other' && heardOther) body.heard_about_other = heardOther;
+        var heardOtherEl = document.getElementById('heard-about-other');
+        var heardOther = heardOtherEl ? String(heardOtherEl.value || '').trim().slice(0, 80) : '';
+        if (!heard) {
+          setStatus('Please tell us how you heard about us.');
+          return;
         }
+        if (heard === 'other' && !heardOther) {
+          setStatus('Please tell us where you heard about us.');
+          return;
+        }
+        body.heard_about = heard;
+        if (heard === 'other' && heardOther) body.heard_about_other = heardOther;
         try {
           if (window.PlaigroundEvents && window.PlaigroundEvents.readAttribution) {
             body.attribution = window.PlaigroundEvents.readAttribution();

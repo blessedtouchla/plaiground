@@ -45,7 +45,9 @@ function run() {
   const index = read('index.html');
   assert.ok(index.includes('Release your music free.'), 'English hero headline is locked');
   assert.ok(index.includes('HUMAN · AI-ASSISTED · FULL AI'), 'English eyebrow is locked');
-  assert.ok(index.includes('Keep 100% of your royalties · BMI-Approved Publisher · No upfront fees'), 'trust bar is locked');
+  assert.ok(index.includes('Keep 100% of your royalties · BMI-Approved Publisher · All free, all ways'), 'trust bar is locked');
+  assert.ok(index.includes('PLAIGROUND is free music distribution and publishing for every musician.'), 'homepage definition is plain HTML');
+  assert.ok(index.includes('<title>PLAIGROUND: Free Music Distribution and Publishing for Every Musician</title>'), 'homepage title is the free distribution line');
   assert.ok(index.includes('Make it. Own it. Release it.'), 'closing headline is locked');
   assert.ok(index.includes('href="/signup"'), 'Start Free uses the real signup route');
   assert.ok(read('home-v4.css').includes('#F3CB47') && read('home-v4.css').includes('#782FB1') && read('home-v4.css').includes('#D03083'), 'V4 CSS uses brand-board colors');

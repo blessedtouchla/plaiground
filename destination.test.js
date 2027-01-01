@@ -119,7 +119,7 @@ function runRoutes() {
   assert.strictEqual(core.STOPS.distro.href, '/how-it-works.html#distribute');
   assert.strictEqual(core.STOPS.royalties.href, '/royalties.html');
   assert.strictEqual(core.STOPS.publishing.href, '/publishing.html');
-  assert.strictEqual(core.STOPS.sync.href, '/#pricing');
+  assert.strictEqual(core.STOPS.sync.href, '/free');
   assert.ok(core.STOPS.sync.what.includes('No placement promise'));
   assert.strictEqual(core.STOPS.pitch.status, 'soon');
   assert.strictEqual(core.STOPS.pitch.href, '');

@@ -210,6 +210,19 @@ body.home-v4 .hero h1 {
   color: #fff;
 }
 
+body.home-v4 .hero-define {
+  margin: 0 auto 16px;
+  max-width: 38rem;
+  color: var(--v4-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body.home-v4 .hero-define a {
+  color: var(--v4-gold);
+  text-decoration: underline;
+}
+
 body.home-v4 .hero-sub {
   margin: 0 auto 28px;
   max-width: 38rem;
@@ -669,6 +682,7 @@ body.home-v4 .plai-drawer-panel h2 {
 }
 
 body.home-v4 .hero-eyebrow,
+body.home-v4 .hero-define,
 body.home-v4 .hero-sub,
 body.home-v4 .hero-trust,
 body.home-v4 .how-card p,

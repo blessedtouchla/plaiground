@@ -287,37 +287,37 @@
     },
     {
       "source": "/pricing.html",
-      "destination": "/index.html#pricing",
+      "destination": "/free",
       "permanent": true
     },
     {
       "source": "/plans.html",
-      "destination": "/index.html#pricing",
+      "destination": "/free",
       "permanent": true
     },
     {
       "source": "/pricing",
-      "destination": "/index.html#pricing",
+      "destination": "/free",
       "permanent": true
     },
     {
       "source": "/plans",
-      "destination": "/index.html#pricing",
+      "destination": "/free",
       "permanent": true
     },
     {
       "source": "/basic.html",
-      "destination": "/index.html#pricing",
+      "destination": "/free",
       "permanent": true
     },
     {
       "source": "/creator.html",
-      "destination": "/index.html#pricing",
+      "destination": "/free",
       "permanent": true
     },
     {
       "source": "/pro.html",
-      "destination": "/index.html#pricing",
+      "destination": "/free",
       "permanent": true
     },
     {
@@ -1202,7 +1202,9 @@
     { "source": "/blog-afm-still-waiting.html", "destination": "/blog/afm-still-waiting", "permanent": true },
     { "source": "/split-sheet-template", "destination": "/split-sheets", "permanent": true },
     { "source": "/split-sheet", "destination": "/split-sheets", "permanent": true },
-    { "source": "/split-sheet.html", "destination": "/split-sheets", "permanent": true }
+    { "source": "/split-sheet.html", "destination": "/split-sheets", "permanent": true },
+    { "source": "/free.html", "destination": "/free", "permanent": true },
+    { "source": "/vs/distrokid.html", "destination": "/vs/distrokid", "permanent": true }
   ],
   "rewrites": [
     { "source": "/siqa/2026", "destination": "/siqa-2026.html" },

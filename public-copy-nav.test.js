@@ -314,7 +314,7 @@ function run() {
   assert.ok(read('basic.html').includes('href="royalties.html">How you get paid</a>'), 'Basic Learn more links the royalties page from the existing payout copy');
 
   assert.ok(/Release your music free/.test(index), 'membership leads with a free release');
-  assert.ok(/No upfront fees/.test(index), 'homepage uses the free fee line');
+  assert.ok(/All free, all ways/.test(index), 'homepage uses the free line');
   assert.ok(!/plan-name">Distribute</.test(index) && !/offer-distro/.test(index), 'distribute is not a peer pricing card');
   assert.ok(!/\$149/.test(index) && !/\$2\.49/.test(index), 'homepage does not list paid packages');
   assert.ok(!/plan-name">(?:Basic|Creator|Pro)<\/div>/.test(index), 'Basic / Creator / Pro are not the pricing hero');
@@ -335,7 +335,7 @@ function run() {
 
   const creator = read('creator.html');
   assert.ok(/superseded/i.test(creator), 'Creator Learn more is marked superseded');
-  assert.ok(creator.includes('href="index.html#pricing"'), 'Creator Learn more points at the new pricing story');
+  assert.ok(creator.includes('href="/free"'), 'Creator Learn more points at the free page');
   assert.ok(!/data-checkout-plan/.test(creator), 'Creator Learn more does not start the old checkout');
   assert.ok(!/The same product as/i.test(creator), 'Creator must not headline same product as Pro');
   assert.ok(!/same as Pro|same product as Pro|Creator is Pro|It is Pro|Same features as Pro|only difference from Pro|a month for Pro|Pro with a monthly cap|Pro with the monthly cap|Pro with 8|Same release tools as Pro/i.test(creator), 'Creator-facing same-as-Pro copy is banned');
@@ -370,7 +370,7 @@ function run() {
 
   const pro = read('pro.html');
   assert.ok(/superseded/i.test(pro), 'Pro Learn more is marked superseded');
-  assert.ok(pro.includes('href="index.html#pricing"'), 'Pro Learn more points at the new pricing story');
+  assert.ok(pro.includes('href="/free"'), 'Pro Learn more points at the free page');
   assert.ok(!/data-checkout-plan/.test(pro), 'Pro Learn more does not start the old checkout');
   assert.ok(!/Everything in Creator, plus publishing/i.test(pro), 'Pro must not sell extras Creator already has');
   assert.ok(!/The same product as Creator/.test(pro), 'Pro page is not the membership hero');
@@ -592,8 +592,8 @@ function run() {
   }), '/login must rewrite to login.html');
   ['/pricing.html', '/plans.html', '/pricing', '/plans'].forEach(function (source) {
     assert.ok((vercel.redirects || []).some(function (row) {
-      return row.source === source && String(row.destination).indexOf('#pricing') !== -1;
-    }), source + ' must redirect to the live plans section');
+      return row.source === source && String(row.destination).indexOf('/free') !== -1;
+    }), source + ' must redirect to the free page');
   });
   fs.readdirSync(__dirname).filter(function (name) { return name.endsWith('.html'); }).forEach(function (file) {
     const html = read(file);
