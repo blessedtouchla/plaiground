@@ -1167,6 +1167,14 @@
 
   function openPageMode(useMic, event) {
     if (event && event.preventDefault) event.preventDefault();
+    if (useMic) {
+      var path = '';
+      try { path = String((window.location && window.location.pathname) || ''); } catch (e) { path = ''; }
+      if (!/\/plai\.html$/.test(path) && path !== '/plai' && path !== '/talk.html' && path !== '/talk') {
+        window.location.href = '/plai.html';
+        return;
+      }
+    }
     ensureMounted();
     if (!root) return;
     root.hidden = false;

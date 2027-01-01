@@ -10568,7 +10568,7 @@ body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.son
   border-color: rgba(196, 92, 255, 0.4) !important;
 }
 
-body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page) :is(
+body:not(.app):not(.home-portal):not(.auth-full):not(.song-helper-page):not(.song-lab-notebook):not(.cover-art-page):not(.guide-page):not(.attest-page):not(.start-page):not(.ipg-page):not(.charts-page):not(.acts-page):not(.neon-page):not(.siqa-page):not(.artist-services-page):not(.destination-page):not(.play-page):not(.battle-page):not(.slang-page):not(.roster-page):not(.review-page):not(.submitted-page):not(.essay-page):not(.talk-plai-page) :is(
   a:not(.btn):not(.logo), .learn, .faq-lead a, .legal-doc a:not(.btn), .seo-table a, .tease-grid h3 a
 ) {
   color: #3ee0ff !important;
