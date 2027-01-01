@@ -7,6 +7,11 @@ body.stats-hub {
   background-color: #000000 !important;
 }
 body.stats-hub .stats-block { margin-bottom: 28px; }
+body.stats-hub .metric strong {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
 body.stats-hub .stats-block h2 {
   font-size: 1.15rem;
   margin: 0 0 12px;
@@ -75,6 +80,7 @@ body.stats-hub .stats-song-embed {
 body.stats-hub .stats-table-wrap { overflow-x: auto; }
 body.stats-hub .stats-table {
   width: 100%;
+  min-width: 520px;
   border-collapse: collapse;
   font-size: 14px;
 }
