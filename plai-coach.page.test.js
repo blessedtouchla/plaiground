@@ -121,22 +121,13 @@ function runStatic() {
   assert.ok(!/Real AI coming soon/i.test(page) && !/function sendMessage/.test(page), 'do not ship a fake sendMessage AI');
   assert.ok(!/<style[\s>]/.test(page), 'do not paste standalone inline page styles');
 
-  const welcome = index.match(/data-plai-coach-float[\s\S]*?<\/div>\s*<script src="membership\.js">/);
-  assert.ok(index.includes('data-plai-coach-float'), 'homepage has the circular Plai float');
-  assert.ok(welcome, 'homepage welcome is the existing Plai girl card');
-  assert.ok(/Is it your first time here\?/.test(welcome[0]), 'homepage welcome copy is locked');
-  assert.ok(/Feel free to click Talk/.test(welcome[0]) && /or Text to ask/.test(welcome[0]), 'welcome points at Talk and Text');
-  assert.ok(/uploading your first song/.test(welcome[0]), 'welcome mentions uploading a first song');
-  assert.ok(/data-plai-talk[^>]*>Talk</.test(welcome[0]), 'welcome Talk opens the existing Talk path');
-  assert.ok(/data-plai-text[^>]*>Text</.test(welcome[0]), 'welcome Text opens the existing Text path');
-  assert.ok(/data-plai-welcome-dismiss/.test(welcome[0]) && /Got it</.test(welcome[0]), 'welcome is dismissible');
-  assert.ok(!/href="plai\.html"/.test(welcome[0]), 'welcome must not invent a new public bot page');
+  assert.ok(index.includes('assets/plai-avatar.png'), 'homepage has the real Plai avatar');
+  assert.ok(index.includes('Ask Plai about releasing or your roadmap'), 'homepage Ask Plai pill stays');
+  assert.ok(index.includes('data-plai-text'), 'homepage Ask Plai opens the existing Text path');
   assert.ok(!/Need help getting your track out\?/.test(index), 'old always-on nag copy is gone');
-  assert.ok(!/ToneGrid|Tonegrid|DistroKid|chart|stream/i.test(welcome[0]), 'welcome must not promise charts or name distributors');
-  assert.ok(!/Capacitor|App Store|hop\/submit/i.test(welcome[0]), 'welcome must not invent hop or store work');
-  assert.ok(index.includes('plai-welcome.js?v=20260912w1'), 'homepage cache-busts the welcome script at 20260912w1');
-  assert.ok(index.includes('site.css?v=20261007polish'), 'homepage cache-busts site.css at 20261007polish');
-  assert.ok(index.includes('site.js?v=20261014pixels'), 'homepage cache-busts site.js at 20261014pixels');
+  assert.ok(!/Capacitor|App Store|hop\/submit/i.test(index), 'homepage must not invent hop or store work');
+  assert.ok(index.includes('site.css?v=20261023menu2'), 'homepage cache-busts site.css');
+  assert.ok(index.includes('site.js?v=20261024acc1'), 'homepage cache-busts site.js');
   assert.ok(!index.includes('site.css?v=20260918n1'), 'n1 stamp is retired after the visible-bar fix');
   assert.ok(!index.includes('site.css?v=20260912ae1'), 'ae1 stamp is retired after the homepage Tesla pass');
   assert.ok(!index.includes('site.css?v=20260912w1'), 'homepage must cache-bust past 20260912w1');
