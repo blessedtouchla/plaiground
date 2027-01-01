@@ -1,0 +1,11 @@
+{
+  "generated_at": "2027-01-01",
+  "fields": [
+    "title",
+    "artist",
+    "release_date",
+    "cover_url",
+    "store_links"
+  ],
+  "releases": []
+}

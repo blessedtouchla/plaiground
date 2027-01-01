@@ -177,9 +177,17 @@ function buildReleasePage(track) {
   const slugName = releaseSlug(track);
   const canonical = 'https://www.wannaplai.com/release/' + slugName;
   const date = track.release_date || 'Data unavailable';
+  const storeLinks = Array.isArray(track.store_links) ? track.store_links : [];
   const stream = track.spotify_track_url
     ? '<p>Streaming: <a href="' + esc(track.spotify_track_url) + '">' + esc(track.spotify_track_url) + '</a></p>'
-    : '<p>Streaming links: Data unavailable</p>';
+    : storeLinks.length
+      ? '<p>Streaming: ' + storeLinks.map(function (link) {
+        return '<a href="' + esc(link.url) + '">' + esc(link.label || link.url) + '</a>';
+      }).join(' · ') + '</p>'
+      : '<p>Streaming links: Data unavailable</p>';
+  const cover = track.cover_url
+    ? '<p><img src="' + esc(track.cover_url) + '" alt="Cover for ' + esc(track.title) + '" width="300" height="300" /></p>'
+    : '<p>Cover: Data unavailable</p>';
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'MusicRecording',
@@ -203,11 +211,11 @@ function buildReleasePage(track) {
       '<p class="eyebrow magenta">Release</p>',
       '<h1>' + esc(track.title) + '</h1>',
       '<p class="lead">Artist: <a href="/artist/' + artistSlug(track.artist) + '">' + esc(track.artist) + '</a></p>',
-      '<p>Cover: Data unavailable</p>',
+      cover,
       '<p>Release date: ' + esc(date) + '</p>',
       track.label_class ? '<p>Label: ' + esc(track.label_class) + '</p>' : '',
       stream,
-      '<p>Source: <a href="' + FEATURED_SRC + '">' + FEATURED_SRC + '</a>, public featured list as of ' + FEATURED_DATE + '.</p>',
+      '<p>Source: <a href="' + (track.source || FEATURED_SRC) + '">' + esc(track.source || FEATURED_SRC) + '</a>, ' + (track.source ? 'public catalog' : 'public featured list') + ' as of ' + FEATURED_DATE + '.</p>',
       '<p><a href="/featured">Back to featured songs</a></p>'
     ].filter(Boolean).join('\n        ')
   });
@@ -339,6 +347,13 @@ function patchSitemap(urls) {
 function main() {
   const featured = JSON.parse(read('data/featured-player.json'));
   if (!Array.isArray(featured)) throw new Error('featured-player.json must be an array');
+  let catalog = [];
+  try {
+    const exported = JSON.parse(read('data/public-catalog.json'));
+    catalog = Array.isArray(exported.releases) ? exported.releases : [];
+  } catch (err) {
+    catalog = [];
+  }
   patchFeatured(featured);
   patchHome(featured);
   patchChart('charts-top-100.html', 'data/siqa-chart.json');
@@ -348,7 +363,25 @@ function main() {
 
   const byArtist = {};
   const urls = [];
+  const pageTracks = featured.slice();
+  const seen = {};
   featured.forEach(function (track) {
+    seen[(track.artist + '\n' + track.title).toLowerCase()] = true;
+  });
+  catalog.forEach(function (row) {
+    const key = (row.artist + '\n' + row.title).toLowerCase();
+    if (seen[key]) return;
+    seen[key] = true;
+    pageTracks.push({
+      title: row.title,
+      artist: row.artist,
+      release_date: row.release_date,
+      cover_url: row.cover_url || '',
+      store_links: Array.isArray(row.store_links) ? row.store_links : [],
+      source: '/data/public-catalog.json',
+    });
+  });
+  pageTracks.forEach(function (track) {
     urls.push(buildReleasePage(track));
     if (!byArtist[track.artist]) byArtist[track.artist] = [];
     byArtist[track.artist].push(track);

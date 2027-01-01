@@ -666,7 +666,8 @@ function run() {
 
   const terms = read('terms.html');
   assert.ok(/src="site\.js(?:\?v=[^"]*)?"/.test(terms), 'terms.html has public nav chrome and needs the hamburger');
-  assert.ok(terms.includes('href="index.html#pricing">Pricing</a>'), 'do not overwrite terms.html public copy');
+  assert.ok(terms.includes('href="/free">How it\'s free</a>'), 'terms.html Pricing links point at the free page');
+  assert.ok(!terms.includes('href="index.html#pricing">Pricing</a>'), 'terms.html no longer links Pricing');
   assert.ok(terms.includes('emailplaiground@gmail.com'), 'terms.html keeps the public contact email');
   assert.ok(terms.includes('mailto:emailplaiground@gmail.com'), 'terms.html contact is a mailto link');
   assert.ok(!/Alfred/.test(terms), 'terms.html must not contain Alfred');
