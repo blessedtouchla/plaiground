@@ -2332,3 +2332,41 @@
   if (window.PlaigroundI18nStrings) loadPages();
   else add("/lib/i18n-strings.js", loadPages);
 })();
+
+/* Featured mini player on public listen pages. Hidden when the list is empty. */
+(function () {
+  if (!document || !document.createElement) return;
+  var path = String((window.location && window.location.pathname) || "/");
+  function blocked(p) {
+    return /^\/(admin|login|upload|dashboard|settings|signup)(\.html)?(\/|$)/i.test(p);
+  }
+  function allowed(p) {
+    p = String(p || "/").split("?")[0].replace(/\/+$/, "") || "/";
+    if (blocked(p)) return false;
+    if (p === "/" || p === "/index.html") return true;
+    if (/^\/releases(\.html)?$/i.test(p)) return true;
+    if (p === "/blog" || p === "/blog.html" || p.indexOf("/blog/") === 0 || /^\/blog-[^/]+\.html$/i.test(p)) return true;
+    if (/^\/artists(\.html)?$/i.test(p)) return true;
+    if (p === "/charts" || p === "/charts.html" || p.indexOf("/charts/") === 0) return true;
+    if (/^\/charts-(top-100|rnb|country|gospel)\.html$/i.test(p)) return true;
+    return false;
+  }
+  if (!allowed(path)) return;
+  var parent = document.head || document.documentElement;
+  if (!parent || !parent.appendChild) return;
+  if (!document.querySelector('link[href*="featured-player.css"]')) {
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/featured-player.css";
+    parent.appendChild(css);
+  }
+  function add(src, next) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = next;
+    parent.appendChild(script);
+  }
+  add("/lib/featured-player.js", function () {
+    add("/featured-player.js");
+  });
+})();

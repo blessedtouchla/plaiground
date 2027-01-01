@@ -1,0 +1,23 @@
+[
+  {
+    "artist": "Ada Night",
+    "title": "Night Drive",
+    "spotify_track_url": "https://open.spotify.com/track/0000000000000000000001",
+    "release_date": "2026-11-01",
+    "label_class": "Human"
+  },
+  {
+    "artist": "Jules Park",
+    "title": "Gold Line",
+    "spotify_track_url": "https://open.spotify.com/track/0000000000000000000002",
+    "release_date": "2026-11-08",
+    "label_class": "AI-assisted"
+  },
+  {
+    "artist": "Nia Bell",
+    "title": "Static Bloom",
+    "spotify_track_url": "https://open.spotify.com/track/0000000000000000000003",
+    "release_date": "2026-11-15",
+    "label_class": "Fully AI"
+  }
+]
