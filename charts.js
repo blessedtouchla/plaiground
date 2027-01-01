@@ -166,6 +166,12 @@
       artist.textContent = track.artist;
       meta.appendChild(title);
       meta.appendChild(artist);
+      if (!track.youtubeId) {
+        var missing = document.createElement("span");
+        missing.className = "charts-missing";
+        missing.textContent = "Cover: Data unavailable";
+        meta.appendChild(missing);
+      }
 
       var play = document.createElement("span");
       play.className = "charts-play";

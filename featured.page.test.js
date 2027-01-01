@@ -18,6 +18,8 @@ function run() {
   assert.ok(html.includes('Featured on plai'), 'featured page heading is Featured on plai');
   assert.ok(html.includes('official Spotify player'), 'featured page names the official Spotify player');
   assert.ok(html.includes('No featured songs are listed yet.'), 'empty list has a plain empty state');
+  assert.ok(html.includes('My way back home'), 'featured page ships crawlable song titles');
+  assert.ok(html.includes('/release/herman-watson-my-way-back-home'), 'featured titles link to public release pages');
   assert.ok(js.includes('https://open.spotify.com/embed/track/') || js.includes('embed_url'), 'cards use the official embed URL');
   assert.ok(js.includes("height', '80'") || js.includes('height="80"') || js.includes("'80'"), 'cards use the compact 80px embed');
   assert.ok(!/autoplay/i.test(html + js), 'featured page does not autoplay');
