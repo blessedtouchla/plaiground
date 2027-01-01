@@ -1,0 +1,168 @@
+/* Site mini player for featured released songs. Dark neon dock. */
+
+.featured-player {
+  --fp-gold: #F3CB47;
+  --fp-purple: #782FB1;
+  --fp-magenta: #D03083;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 68;
+  box-sizing: border-box;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #050308;
+  color: #f6f1ff;
+  border-top: 1px solid rgba(243, 203, 71, 0.35);
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
+  font-family: Inter, Satoshi, "Helvetica Neue", Arial, sans-serif;
+}
+
+.featured-player[hidden] {
+  display: none !important;
+}
+
+.featured-player-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 10px;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.featured-player-kicker {
+  margin: 0;
+  color: var(--fp-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.featured-player-now {
+  min-width: 0;
+}
+
+.featured-player-title {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.featured-player-artist {
+  margin: 0;
+  color: rgba(246, 241, 255, 0.78);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.featured-player-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(208, 48, 131, 0.7);
+  color: #fff;
+  background: rgba(120, 47, 177, 0.45);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.featured-player-chip[hidden] {
+  display: none !important;
+}
+
+.featured-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.featured-player-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(243, 203, 71, 0.45);
+  border-radius: 12px;
+  background: #12081c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.featured-player-btn:focus-visible {
+  outline: 2px solid var(--fp-gold);
+  outline-offset: 2px;
+}
+
+.featured-player-toggle {
+  border-color: var(--fp-magenta);
+  background: var(--fp-purple);
+}
+
+.featured-player-frame-wrap {
+  grid-column: 1 / -1;
+  display: none;
+}
+
+.featured-player.is-expanded .featured-player-frame-wrap {
+  display: block;
+}
+
+.featured-player-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+
+body.has-featured-player {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+body.has-featured-player.has-featured-player-expanded {
+  padding-bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+}
+
+body.has-featured-player .plai-bubble {
+  --plai-sticky-clearance: 84px;
+}
+
+body.has-featured-player.has-featured-player-expanded .plai-bubble {
+  --plai-sticky-clearance: 172px;
+}
+
+body.charts-page.has-featured-player .featured-player {
+  bottom: 0;
+}
+
+body.charts-page:has(.charts-player:not([hidden])).has-featured-player .featured-player {
+  bottom: 72px;
+}
+
+body.charts-page:has(.charts-player:not([hidden])).has-featured-player .plai-bubble {
+  --plai-sticky-clearance: 168px;
+}
+
+@media (max-width: 640px) {
+  .featured-player-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-player-controls {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}

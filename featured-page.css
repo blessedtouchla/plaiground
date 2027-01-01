@@ -1,0 +1,66 @@
+.featured-page {
+  background: #050308;
+  color: #f6f1ff;
+}
+
+.featured-page main {
+  padding: calc(var(--nav-h, 96px) + 36px) 0 80px;
+}
+
+.featured-page h1 {
+  margin: 0 0 10px;
+  color: #F3CB47;
+}
+
+.featured-page .lead {
+  margin: 0 0 24px;
+  max-width: 40rem;
+  color: rgba(246, 241, 255, 0.82);
+}
+
+.featured-list {
+  display: grid;
+  gap: 16px;
+}
+
+.featured-card {
+  padding: 16px;
+  border: 1px solid rgba(120, 47, 177, 0.55);
+  border-radius: 16px;
+  background: #12081c;
+}
+
+.featured-card-kicker {
+  display: inline-flex;
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(208, 48, 131, 0.35);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.featured-card h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.featured-card-artist {
+  margin: 0 0 12px;
+  color: rgba(246, 241, 255, 0.78);
+}
+
+.featured-card iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+
+.featured-empty {
+  margin: 0;
+  color: rgba(246, 241, 255, 0.78);
+}

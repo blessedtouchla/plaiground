@@ -88,7 +88,7 @@ for (const loc of locs) {
 
 // 2. every page with a canonical
 const htmlFiles = fs.readdirSync(root).filter((f) => f.endsWith('.html'));
-for (const dir of ['es', 'pt', 'fr']) {
+for (const dir of ['es', 'pt', 'fr', 'featured']) {
   if (fs.existsSync(path.join(root, dir, 'index.html'))) htmlFiles.push(dir + '/index.html');
 }
 const titles = new Map();
