@@ -1,0 +1,332 @@
+/* Talk to Plai. Dark neon playground. iPhone first. */
+body.talk-plai-page {
+  background: #0b0712;
+  color: #f6f1ff;
+  overflow-x: hidden;
+}
+
+body.talk-plai-page .app-main,
+body.talk-plai-page main {
+  background: transparent;
+}
+
+.talk-shell {
+  width: min(760px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: calc(var(--nav-h, 96px) + 16px) 0 28px;
+}
+
+.talk-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  height: calc(100dvh - var(--nav-h, 96px) - 28px);
+  min-height: 560px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(120, 47, 177, 0.38), transparent 42%),
+    radial-gradient(circle at 90% 18%, rgba(208, 48, 131, 0.22), transparent 36%),
+    #120a1c;
+  border: 1px solid rgba(243, 203, 71, 0.28);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.talk-face-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 16px 8px;
+  text-align: center;
+}
+
+.talk-face {
+  position: relative;
+  width: min(240px, 68vw);
+  height: min(300px, 85vw);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3px solid #f3cb47;
+  box-shadow:
+    0 0 0 6px rgba(120, 47, 177, 0.45),
+    0 0 28px rgba(208, 48, 131, 0.35);
+  background: #1a1028;
+}
+
+.talk-face img,
+.talk-face video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.talk-face video[hidden],
+.talk-face img[hidden] {
+  display: none;
+}
+
+.talk-face.is-speaking {
+  animation: talk-speak 1.1s ease-in-out infinite;
+}
+
+.talk-face.is-speaking::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(243, 203, 71, 0.7);
+  animation: talk-ring 1.1s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes talk-speak {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+@keyframes talk-ring {
+  0% { transform: scale(0.96); opacity: 0.8; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-face video { display: none; }
+  .talk-face img { display: block; }
+  .talk-face.is-speaking,
+  .talk-face.is-speaking::after { animation: none; }
+}
+
+.talk-face-wrap h1 {
+  margin: 14px 0 0;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.talk-kicker {
+  margin: 4px 0 0;
+  color: #f3cb47;
+  font-weight: 700;
+}
+
+.talk-lead {
+  margin: 8px 16px 0;
+  max-width: 34rem;
+  color: rgba(246, 241, 255, 0.82);
+  line-height: 1.45;
+}
+
+.talk-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px 0;
+}
+
+.talk-toolbar button,
+.talk-chip,
+.talk-actions a,
+.talk-composer button {
+  min-height: 44px;
+  border-radius: 999px;
+  font: 700 14px/1 Inter, sans-serif;
+  cursor: pointer;
+}
+
+.talk-toolbar button {
+  border: 1px solid rgba(243, 203, 71, 0.55);
+  background: transparent;
+  color: #f3cb47;
+  padding: 0 14px;
+}
+
+.talk-log {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  min-height: 0;
+}
+
+.talk-msg {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.talk-msg.is-user {
+  align-self: flex-end;
+  background: #782fb1;
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+.talk-msg.is-plai {
+  align-self: flex-start;
+  background: #1c1228;
+  color: #f6f1ff;
+  border: 1px solid rgba(243, 203, 71, 0.28);
+  border-bottom-left-radius: 6px;
+}
+
+.talk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+body.talk-plai-page .talk-actions a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #f3cb47;
+  color: #161616 !important;
+  text-decoration: none;
+}
+
+.talk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+
+.talk-chips[hidden] {
+  display: none !important;
+}
+
+.talk-chip {
+  border: 1px solid #d03083;
+  background: rgba(208, 48, 131, 0.12);
+  color: #fff;
+  padding: 0 12px;
+}
+
+.talk-composer {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  background: rgba(8, 5, 14, 0.92);
+  border-top: 1px solid rgba(120, 47, 177, 0.45);
+}
+
+.talk-composer .plai-coach-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.talk-composer input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(243, 203, 71, 0.35);
+  border-radius: 999px;
+  background: #160e22;
+  color: #fff;
+  padding: 0 14px;
+  font: 16px/1.3 Inter, sans-serif;
+}
+
+.talk-composer button {
+  border: 0;
+  padding: 0 14px;
+}
+
+.talk-icon {
+  width: 44px;
+  padding: 0;
+  background: #241433;
+  color: #f3cb47;
+  border: 1px solid rgba(243, 203, 71, 0.4);
+}
+
+.talk-icon.is-on,
+.talk-icon[aria-pressed="true"] {
+  background: #d03083;
+  color: #fff;
+  border-color: #d03083;
+}
+
+.talk-send {
+  background: #f3cb47;
+  color: #161616;
+}
+
+.talk-note,
+.talk-status {
+  margin: 0;
+  padding: 0 16px 12px;
+  color: rgba(246, 241, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.talk-extra {
+  margin: 14px 4px 0;
+  color: rgba(246, 241, 255, 0.72);
+}
+
+body.talk-plai-page .talk-extra a {
+  color: #f3cb47 !important;
+}
+
+@media (max-width: 720px) {
+  .talk-stage {
+    height: auto;
+    min-height: 0;
+  }
+
+  .talk-log {
+    min-height: 160px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .talk-face {
+    width: min(168px, 46vw);
+    height: min(210px, 58vw);
+  }
+
+  .talk-face-wrap {
+    padding-top: 12px;
+  }
+
+  .talk-lead {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 860px) {
+  .talk-shell {
+    padding-top: calc(var(--nav-h, 96px) + 20px);
+  }
+
+  .talk-stage {
+    height: auto;
+    min-height: 760px;
+  }
+
+  .talk-face {
+    width: 260px;
+    height: 325px;
+  }
+}

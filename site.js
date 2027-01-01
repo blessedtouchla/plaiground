@@ -1204,7 +1204,8 @@
       { href: "/artist-services.html", label: "Artist services" }
     ] },
     { id: "charts", href: "/charts", label: "SIQA Charts", siqa: true },
-    { id: "blog", href: "/blog", label: "Blog" }
+    { id: "blog", href: "/blog", label: "Blog" },
+    { id: "talk-plai", href: "/plai.html", label: "Talk to Plai" }
   ];
 
   function publicNavCurrent(href) {
@@ -1222,6 +1223,7 @@
     if (target === "/boosts") return file === "boosts" || file === "boosts.html" || file === "billboards" || file === "billboards.html";
     if (target === "/how-it-works") return file === "how-it-works" || file === "how-it-works.html" || file === "royalties" || file === "royalties.html" || file === "transparency" || file === "transparency.html" || file === "faq" || file === "faq.html" || file === "destination" || file === "destination.html";
     if (target.indexOf("artist-services") !== -1) return file.indexOf("artist-services") === 0 || file === "ar" || file === "ar.html" || file === "epk" || file === "epk.html" || file === "persona" || file === "persona.html" || file === "release-week" || file === "release-week.html" || file === "research" || file === "research.html";
+    if (target === "/plai.html" || target === "/plai" || target === "/talk.html") return file === "plai" || file === "plai.html" || file === "talk" || file === "talk.html";
     return false;
   }
 

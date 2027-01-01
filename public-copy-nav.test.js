@@ -264,7 +264,7 @@ function run() {
     assert.ok(!/href="boost.html">Marketing Boost<\/a>/.test(nav[0]), file + ' must not put Marketing Boost in the public header');
     const navLinks = nav[0].match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || [];
     const lastNav = navLinks[navLinks.length - 1] || '';
-    assert.ok(/Blog/.test(lastNav), file + ' last public nav item is Blog under Stories');
+    assert.ok(/Talk to Plai/.test(lastNav), file + ' last public nav item is Talk to Plai');
     const siqa = nav[0].match(/<a\b[^>]*class="[^"]*nav-siqa[^"]*"[^>]*>[\s\S]*?<\/a>/);
     assert.ok(siqa && /SIQA Charts/.test(siqa[0]), file + ' SIQA Charts stays in the public nav');
     assert.ok(siqa && /href="\/charts"/.test(siqa[0]), file + ' SIQA Charts goes to /charts');
