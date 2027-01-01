@@ -40,7 +40,9 @@ function run() {
   });
   const robots = read('robots.txt');
   assert.ok(/User-agent:\s*OAI-SearchBot[\s\S]*Allow:\s*\//.test(robots), 'OAI-SearchBot is allowed');
-  assert.ok(!/User-agent:\s*OAI-SearchBot[\s\S]*Disallow:\s*\//.test(robots), 'OAI-SearchBot is not blocked');
+  assert.ok(!/User-agent:\s*OAI-SearchBot[\s\S]*Disallow:\s*\/\s*$/m.test(robots), 'OAI-SearchBot is not blocked from the public site');
+  assert.ok(/User-agent:\s*OAI-SearchBot[\s\S]*Disallow:\s*\/api\//.test(robots), 'OAI-SearchBot cannot crawl /api/');
+  assert.ok(/User-agent:\s*OAI-SearchBot[\s\S]*Disallow:\s*\/admin/.test(robots), 'OAI-SearchBot cannot crawl /admin');
   assert.ok(html.includes('Not affiliated · not a copy of SIQA'), 'disclaimer is exact');
   assert.ok(html.includes('assets/plaiground-logo.png'), 'uses the existing PLAIGROUND logo');
   assert.ok(!/collab/i.test(html) && !/PLAIGROUND × SIQA/.test(html), 'must not call this a collab');
@@ -235,9 +237,9 @@ function run() {
   assert.ok(loginRewrite, 'vercel.json rewrites /login to /login.html');
   ['/pricing.html', '/plans.html', '/pricing', '/plans'].forEach(function (source) {
     const rule = (vercel.redirects || []).find(function (row) {
-      return row.source === source && String(row.destination).indexOf('#pricing') !== -1;
+      return row.source === source && String(row.destination).indexOf('/free') !== -1;
     });
-    assert.ok(rule, 'vercel.json redirects ' + source + ' to the live plans section');
+    assert.ok(rule, 'vercel.json redirects ' + source + ' to the free page');
   });
 
   const nav = html.match(/<nav class="nav-links"[^>]*>[\s\S]*?<\/nav>/);

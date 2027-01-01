@@ -259,7 +259,7 @@
       title: 'Sync pitching',
       face: 'plai',
       status: 'live',
-      href: '/#pricing',
+      href: '/free',
       link: 'Sync add-on',
       what: 'Sync sits with your free account, for film, TV, games, and ads. No placement promise.',
       get: 'The sync add-on. No placement promise. People check the work.',

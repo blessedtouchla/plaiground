@@ -1436,6 +1436,7 @@
         { href: "/transparency", label: "Transparency" },
         { href: "/destination", label: "Roadmap" },
         { href: "/faq", label: "FAQ" },
+        { href: "/free", label: "How is PLAIGROUND free?" },
         { href: "/charts", label: "SIQA Charts" }
       ]
     }
@@ -1617,6 +1618,7 @@
     var footer = document.querySelector("footer");
     if (!footer) return;
     ensureFooterLink(footer, "After upload", "/royalties", "How you get paid");
+    ensureFooterLink(footer, "Learn", "/free", "How is PLAIGROUND free?");
     ensureFooterLink(footer, "Trust", "/transparency", "Transparency");
     ensureFooterLink(footer, "Trust", "/publishing", "Publishing");
     ensureFooterLink(footer, "Trust", "/persona", "Artist development");

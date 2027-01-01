@@ -193,7 +193,7 @@ function run() {
 
   const index = read('index.html');
   assert.ok(index.includes('Release your music free'), 'homepage leads with a free release');
-  assert.ok(index.includes('No upfront fees'), 'homepage uses the free fee line');
+  assert.ok(index.includes('All free, all ways'), 'homepage uses the free line');
   assert.ok(!/\$\d/.test(index), 'homepage shows no dollar prices');
   assert.ok(!index.includes('$79') && !/Growth campaign|Sync package/.test(index), 'old EPK, Growth campaign, and Sync package prices are gone');
   assert.ok(!index.includes('$14.99'), 'monthly Creator is not the public price');
