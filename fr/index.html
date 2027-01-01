@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/home-flow.css?v=20261020a" />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/brand-arcade.css?v=20261020a" />
+  <link rel="stylesheet" href="/home-featured.css?v=20270101listen" />
   <style id="home-studio">
     html,body.home-portal{margin:0;background:#efe6ff;color:#2a1848;font-family:Satoshi,"Helvetica Neue",Arial,sans-serif}
     body.home-portal .hf-five,
@@ -1197,6 +1198,9 @@
           </div>
         </div>
         <div class="nav-group nav-group-link" data-nav-group="listen">
+          <a href="/featured">Listen</a>
+        </div>
+        <div class="nav-group nav-group-link" data-nav-group="charts">
           <a class="nav-siqa" href="/charts" style="color:#F3CB47">SIQA Charts</a>
         </div>
         <div class="nav-group nav-group-link" data-nav-group="stories">
@@ -1241,6 +1245,13 @@
         </a>
         <p class="home-simple-people" data-i18n="home.people">Par le peuple, pour le peuple</p>
         <p class="home-simple-fun" data-i18n="home.fun">Amuse-toi en faisant de la musique🤩</p>
+        <section class="home-featured" data-home-featured hidden>
+          <p class="home-featured-kicker">Listen</p>
+          <h2>Featured songs</h2>
+          <p class="home-featured-lead">Play a few songs that are already out.</p>
+          <a class="home-featured-all" href="/featured">See all featured songs</a>
+          <div class="home-featured-row" data-home-featured-row></div>
+        </section>
         <nav class="park-trail" aria-label="Playground map" data-i18n-aria="home.map">
           <svg class="park-path" viewBox="0 0 100 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M52 0 C 86 70, 16 140, 50 210 S 88 350, 48 420 S 14 560, 52 640 S 78 690, 48 700" fill="none" stroke="#efd3a2" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -1413,7 +1424,9 @@
   </div>
   <script src="/membership.js?v=20261017free"></script>
   <script src="/meta-pixel.js?v=20261222ads"></script>
-  <script src="/site.js?v=20261024acc1"></script>
+  <script src="/site.js?v=20270101listen"></script>
+  <script src="/lib/featured-player.js"></script>
+  <script src="/home-featured.js"></script>
   <script src="/plai-welcome.js?v=20260912w1"></script>
   <script src="/plai-bubble.js" defer></script>
   <script src="/apply.js" defer></script>
