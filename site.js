@@ -1203,6 +1203,7 @@
       { href: "/how-it-works", label: "How it works" },
       { href: "/artist-services.html", label: "Artist services" }
     ] },
+    { id: "listen", href: "/featured", label: "Listen" },
     { id: "charts", href: "/charts", label: "SIQA Charts", siqa: true },
     { id: "blog", href: "/blog", label: "Blog" },
     { id: "talk-plai", href: "/plai.html", label: "Talk to Plai" }
@@ -1213,6 +1214,7 @@
     var file = hrefFile(path);
     var target = String(href || "").split("?")[0].split("#")[0];
     if (target === "/blog" || target === "/blog.html") return isBlogPage();
+    if (target === "/featured") return file === "featured" || file === "featured.html" || /(^|\/)featured(\/|$)/.test(path);
     if (target === "/charts") return file === "charts" || file.indexOf("charts") === 0;
     if (target === "/song-lab") return file === "song-lab" || file === "song-lab.html";
     if (target === "/cover-art" || target === "/album-cover-maker") return file === "cover-art" || file === "cover-art.html" || file === "album-cover-maker";
@@ -2345,7 +2347,6 @@
   function allowed(p) {
     p = String(p || "/").split("?")[0].replace(/\/+$/, "") || "/";
     if (blocked(p)) return false;
-    if (p === "/" || p === "/index.html") return true;
     if (/^\/releases(\.html)?$/i.test(p)) return true;
     if (p === "/blog" || p === "/blog.html" || p.indexOf("/blog/") === 0 || /^\/blog-[^/]+\.html$/i.test(p)) return true;
     if (/^\/artists(\.html)?$/i.test(p)) return true;

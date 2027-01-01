@@ -253,8 +253,9 @@ function run() {
     assert.ok(nav[0].includes('href="/artist-services.html">Artist services</a>'), file + ' Release menu lists Artist services');
     assert.ok(!/Prompt Generator|Style Generator|Make it human|What's hot|All free|Route map|Roadmap/.test(nav[0]), file + ' public menu drops the old bloat links');
     assert.ok(!/public-plans-submenu/.test(nav[0]), file + ' Pricing is not a Basic / Creator / Pro submenu');
-    assert.ok(/data-nav-group="song-lab"[\s\S]*data-nav-group="cover-art"[\s\S]*data-nav-group="battle-bot"[\s\S]*data-nav-group="contracts"[\s\S]*data-nav-group="release"[\s\S]*data-nav-group="listen"[\s\S]*data-nav-group="stories"/.test(nav[0]), file + ' public nav is Song Lab, Cover Art, Battle the Bot, Contracts, Release, Charts, Blog');
-    assert.ok(/data-nav-group="listen"[\s\S]*SIQA Charts/.test(nav[0]), file + ' Listen keeps SIQA Charts');
+    assert.ok(/data-nav-group="song-lab"[\s\S]*data-nav-group="cover-art"[\s\S]*data-nav-group="battle-bot"[\s\S]*data-nav-group="contracts"[\s\S]*data-nav-group="release"[\s\S]*data-nav-group="listen"[\s\S]*data-nav-group="stories"/.test(nav[0]), file + ' public nav is Song Lab, Cover Art, Battle the Bot, Contracts, Release, Listen, Blog');
+    assert.ok(/data-nav-group="listen"[\s\S]*href="\/featured">Listen<\/a>/.test(nav[0]), file + ' Listen goes to /featured');
+    assert.ok(/SIQA Charts/.test(nav[0]), file + ' public nav keeps SIQA Charts');
     assert.ok(/data-nav-group="stories"[\s\S]*href="\/blog"[^>]*>Blog<\/a>/.test(nav[0]), file + ' Stories is Blog');
     assert.ok(!/href="[^"]*video-collect\.html"/.test(nav[0]) && !/href="[^"]*sync\.html"/.test(nav[0]), file + ' public nav does not add Sync or Video Collect');
     assert.ok(!nav[0].includes('Learn more: Basic') && !nav[0].includes('Learn more: Creator') && !nav[0].includes('Learn more: Pro'), file + ' Product nav does not nest Basic / Creator / Pro as plan heroes');

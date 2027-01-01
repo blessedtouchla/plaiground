@@ -33,6 +33,28 @@ function run() {
   assert.ok(!/[—–]/.test(html + js), 'featured page copy has no em dash');
   assert.ok(html.includes('plai'), 'brand is spelled plai in sentences');
   assert.ok(/padding:\s*calc\(var\(--nav-h/.test(read('featured-page.css')), 'featured page clears the fixed header');
+  assert.ok(html.includes('href="/featured">Listen</a>'), 'featured page public nav links Listen to /featured');
+
+  const index = read('index.html');
+  const homeJs = read('home-featured.js');
+  const homeCss = read('home-featured.css');
+  const site = read('site.js');
+  assert.ok(index.includes('href="/featured">Listen</a>'), 'homepage public nav links Listen to /featured');
+  assert.ok(index.includes('data-home-featured'), 'homepage has a featured songs section');
+  assert.ok(index.includes('See all featured songs'), 'homepage featured row links to the full list');
+  assert.ok(index.includes('home-featured.js'), 'homepage loads the featured songs row');
+  assert.ok(index.includes('lib/featured-player.js'), 'homepage uses the featured player library');
+  assert.ok(homeJs.includes('DATA_URL') && homeJs.includes('normalizeList'), 'homepage row reads the featured player list');
+  assert.ok(homeJs.includes('embed_url'), 'homepage row uses official Spotify embeds');
+  assert.ok(!/autoplay/i.test(index + homeJs), 'homepage featured row does not autoplay');
+  assert.ok(homeCss.includes('#F3CB47') && homeCss.includes('#782FB1') && homeCss.includes('#D03083'), 'homepage featured row uses the site neon colors');
+  assert.ok(/min-height:\s*44px/.test(homeCss), 'homepage featured link is iPhone tappable');
+  assert.ok(/height:\s*152px/.test(homeCss), 'homepage Spotify embeds stay tall enough to tap on iPhone');
+  assert.ok(/-webkit-overflow-scrolling:\s*touch/.test(homeCss), 'homepage featured row scrolls on iPhone');
+  assert.ok(homeJs.includes("'152'") || homeJs.includes('"152"'), 'homepage row uses the 152px Spotify embed');
+  assert.ok(site.includes('href: "/featured"') && site.includes('label: "Listen"'), 'shared public nav adds Listen before login');
+  assert.ok(!/ToneGrid|TooLost|Suno|DistroKid|Flossy/i.test(homeJs + homeCss + index.slice(index.indexOf('data-home-featured'), index.indexOf('data-home-featured') + 800)), 'homepage featured copy stays clear of partner names');
+  assert.ok(!/[—–]/.test(homeJs + homeCss), 'homepage featured copy has no em dash');
 
   const blocked = ['admin.html', 'login.html', 'upload.html', 'dashboard.html', 'settings.html'];
   blocked.forEach(function (file) {
