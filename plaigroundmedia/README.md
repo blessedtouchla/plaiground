@@ -12,6 +12,7 @@ This folder is independent of the wannaplai.com site in the repo root. Do not po
 4. Leave the build command empty. This is a static folder.
 5. Set the output directory to `.` (the `plaigroundmedia` folder itself).
 6. Attach the domain `plaigroundmedia.com` (and `www` if you use it) to this project only.
+7. Keep `plaigroundmedia/vercel.json` in this folder. The repo-root `vercel.json` build command belongs to the wannaplai project. This folder needs its own file so the media project does not inherit `node scripts/guard-build.js`.
 
 After that, `/` on the new project is the PLAIGROUND Media home page.
 
