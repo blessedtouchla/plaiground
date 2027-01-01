@@ -1204,8 +1204,10 @@
       { href: "/how-it-works", label: "How it works" },
       { href: "/artist-services.html", label: "Artist services" }
     ] },
+    { id: "listen", href: "/featured", label: "Listen" },
     { id: "charts", href: "/charts", label: "SIQA Charts", siqa: true },
-    { id: "blog", href: "/blog", label: "Blog" }
+    { id: "blog", href: "/blog", label: "Blog" },
+    { id: "talk-plai", href: "/plai.html", label: "Talk to Plai" }
   ];
 
   function publicNavCurrent(href) {
@@ -1213,6 +1215,7 @@
     var file = hrefFile(path);
     var target = String(href || "").split("?")[0].split("#")[0];
     if (target === "/blog" || target === "/blog.html") return isBlogPage();
+    if (target === "/featured") return file === "featured" || file === "featured.html" || /(^|\/)featured(\/|$)/.test(path);
     if (target === "/charts") return file === "charts" || file.indexOf("charts") === 0;
     if (target === "/song-lab") return file === "song-lab" || file === "song-lab.html";
     if (target === "/cover-art" || target === "/album-cover-maker") return file === "cover-art" || file === "cover-art.html" || file === "album-cover-maker";
@@ -1223,6 +1226,7 @@
     if (target === "/boosts") return file === "boosts" || file === "boosts.html" || file === "billboards" || file === "billboards.html";
     if (target === "/how-it-works") return file === "how-it-works" || file === "how-it-works.html" || file === "royalties" || file === "royalties.html" || file === "transparency" || file === "transparency.html" || file === "faq" || file === "faq.html" || file === "destination" || file === "destination.html";
     if (target.indexOf("artist-services") !== -1) return file.indexOf("artist-services") === 0 || file === "ar" || file === "ar.html" || file === "epk" || file === "epk.html" || file === "persona" || file === "persona.html" || file === "release-week" || file === "release-week.html" || file === "research" || file === "research.html";
+    if (target === "/plai.html" || target === "/plai" || target === "/talk.html") return file === "plai" || file === "plai.html" || file === "talk" || file === "talk.html";
     return false;
   }
 
@@ -1617,6 +1621,7 @@
     ensureFooterLink(footer, "Trust", "/publishing", "Publishing");
     ensureFooterLink(footer, "Trust", "/persona", "Artist development");
     ensureFooterLink(footer, "Company", "/about", "About us");
+    ensureFooterLink(footer, "Company", "/plaiground-media", "PLAIGROUND Media");
     ensureFooterLink(footer, "Company", "/contact", "Contact us");
     ensurePlainowFooter(footer);
     ensureFooterLink(footer, "Legal", "/rights", "Rights Attestation");
@@ -1671,7 +1676,28 @@
     grid.appendChild(legal);
     grid.appendChild(account);
     grid.setAttribute("data-footer-journey", "1");
+    ensureFooterLink(footer, "Company", "/plaiground-media", "PLAIGROUND Media");
     ensurePlainowFooter(footer);
+  }
+
+  function ensureBlogMediaLink() {
+    var path = "/";
+    try { path = String(window.location.pathname || "/"); } catch (err) {}
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
+    if (path !== "/blog" && path !== "/blog.html") return;
+    if (!document.querySelector || document.querySelector("[data-plaiground-media-link]")) return;
+    var hero = document.querySelector(".page-hero .wrap") || document.querySelector(".page-hero");
+    if (!hero) return;
+    var line = document.createElement("p");
+    line.className = "sub";
+    line.setAttribute("data-plaiground-media-link", "1");
+    line.appendChild(document.createTextNode("PLAIGROUND Media coverage is listed on "));
+    var link = document.createElement("a");
+    link.href = "/plaiground-media";
+    link.textContent = "the PLAIGROUND Media page";
+    line.appendChild(link);
+    line.appendChild(document.createTextNode("."));
+    hero.appendChild(line);
   }
 
   function ensureCreateToolFooter(footer) {
@@ -1866,6 +1892,7 @@
     window.PlaigroundMembership.whenReady(pointSongLabEntries);
   }
   pointTrustHrefs();
+  ensureBlogMediaLink();
   setupPublicSocials();
   setupBrandLogos();
   loadProblemChrome();
@@ -2311,4 +2338,41 @@
   }
   if (window.PlaigroundI18nStrings) loadPages();
   else add("/lib/i18n-strings.js", loadPages);
+})();
+
+/* Featured mini player on public listen pages. Hidden when the list is empty. */
+(function () {
+  if (!document || !document.createElement) return;
+  var path = String((window.location && window.location.pathname) || "/");
+  function blocked(p) {
+    return /^\/(admin|login|upload|dashboard|settings|signup)(\.html)?(\/|$)/i.test(p);
+  }
+  function allowed(p) {
+    p = String(p || "/").split("?")[0].replace(/\/+$/, "") || "/";
+    if (blocked(p)) return false;
+    if (/^\/releases(\.html)?$/i.test(p)) return true;
+    if (p === "/blog" || p === "/blog.html" || p.indexOf("/blog/") === 0 || /^\/blog-[^/]+\.html$/i.test(p)) return true;
+    if (/^\/artists(\.html)?$/i.test(p)) return true;
+    if (p === "/charts" || p === "/charts.html" || p.indexOf("/charts/") === 0) return true;
+    if (/^\/charts-(top-100|rnb|country|gospel)\.html$/i.test(p)) return true;
+    return false;
+  }
+  if (!allowed(path)) return;
+  var parent = document.head || document.documentElement;
+  if (!parent || !parent.appendChild) return;
+  if (!document.querySelector('link[href*="featured-player.css"]')) {
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/featured-player.css";
+    parent.appendChild(css);
+  }
+  function add(src, next) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = next;
+    parent.appendChild(script);
+  }
+  add("/lib/featured-player.js", function () {
+    add("/featured-player.js");
+  });
 })();

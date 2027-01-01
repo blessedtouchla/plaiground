@@ -1764,6 +1764,104 @@ function testPendingPickedCoverStillPosts() {
   });
 }
 
+function testPendingTrackTitlePut() {
+  const me = {
+    artist: 'Ada Night',
+    plan: 'basic',
+    legal_first: 'Ada',
+    legal_last: 'Night',
+    tonegrid_release_ids: ['aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'],
+  };
+  const releaseId = me.tonegrid_release_ids[0];
+  const trackId = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+  const calls = [];
+  const page = loadSong({
+    plan: 'basic',
+    me,
+    search: '?id=' + releaseId,
+    calls,
+    fetch(url, options) {
+      const method = (options && options.method) || 'GET';
+      let body = {};
+      if (options && typeof options.body === 'string') {
+        try { body = JSON.parse(options.body); } catch (err) { body = {}; }
+      }
+      if (method === 'POST' && /\/api\/tonegrid\/(releases|artists|tracks)$/.test(String(url).split('?')[0])) {
+        throw new Error('pending title edit must not remint');
+      }
+      if (method === 'PUT' && String(url).split('?')[0] === '/api/tonegrid/tracks/' + trackId) {
+        const hasTitle = body.title !== undefined && String(body.title || '').trim();
+        const hasLanguage = body.language !== undefined && String(body.language || '').trim();
+        const hasExplicit = body.explicit === true || body.explicit === false;
+        if (!hasTitle && !hasLanguage && !hasExplicit) {
+          return Promise.resolve({
+            ok: false,
+            status: 400,
+            json: async () => ({ error: 'Provide title, language, or explicit.' }),
+          });
+        }
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({ ok: true, uuid: trackId, title: body.title, language: body.language, explicit: body.explicit }),
+        });
+      }
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => ({ ok: true, uuid: releaseId, status: 'pending', title: body.title || 'Fuvtu' }),
+      });
+    },
+  });
+  page.ids['edit-title'].value = 'Fuvtu';
+  page.ids['edit-genre'].value = 'Electronic';
+  page.ids['edit-language'].value = 'en';
+  page.ids['edit-release-date'].value = '2026-09-12';
+  page.api.openEdit({
+    me,
+    draft: {
+      release_id: releaseId,
+      title: 'Fuvtu',
+      submitted: true,
+      tonegrid_status: 'pending',
+      track_id: trackId,
+      made_how: 'no_ai',
+      legal_first: 'Ada',
+      legal_last: 'Night',
+      solo_owned_100: true,
+    },
+    release: {
+      uuid: releaseId,
+      title: 'Fuvtu',
+      status: 'pending',
+      genre: 'Electronic',
+      language: 'en',
+      artist: 'Ada Night',
+      artwork_url: 'https://cdn.example/fuvtu.jpg',
+      tracks: [{ uuid: trackId, title: 'Fuvtu', audio_url: 'https://cdn.example/fuvtu.wav' }],
+    },
+  });
+  page.ids['edit-title'].value = 'Fuvtu Edit';
+  page.ids['edit-genre'].value = 'Electronic';
+  page.ids['edit-language'].value = 'es';
+  page.ids['edit-release-date'].value = '2026-09-12';
+  return page.api.submitEdit().then(function (result) {
+    assert.ok(result.ok, 'pending single-track title edit must save');
+    assert.strictEqual(result.applied, true, 'pending title edit stays on the song');
+    assert.ok(!/Provide title, language, or explicit/.test(String(page.nodes['[data-edit-error]'].textContent || '')), 'pending title edit must not hit the empty track payload error');
+    const trackPut = calls.find((row) => row.method === 'PUT' && String(row.url).split('?')[0] === '/api/tonegrid/tracks/' + trackId);
+    assert.ok(trackPut, 'pending single-track edit PUTs the existing track');
+    let trackBody = {};
+    try { trackBody = JSON.parse(trackPut.body); } catch (err) { trackBody = {}; }
+    assert.strictEqual(trackBody.title, 'Fuvtu Edit', 'pending track PUT must include the edited title');
+    assert.strictEqual(trackBody.language, 'es', 'pending track PUT must include the edited language');
+    assert.strictEqual(trackBody.explicit, false, 'pending track PUT must include explicit');
+    assert.ok(Array.isArray(trackBody.contributors) && trackBody.contributors.length, 'pending track PUT still sends contributors');
+    assert.ok(!calls.some((row) => row.method === 'POST' && /\/api\/tonegrid\/(releases|artists|tracks)$/.test(String(row.url).split('?')[0])), 'pending title edit must not mint a new store release');
+    assert.strictEqual(page.nodes['[data-song-title]'].textContent, 'Fuvtu Edit', 'pending title edit must update the song title');
+  });
+}
+
 function testRemovedCatalogUntouched() {
   const me = {
     artist: 'Ada Night',
@@ -2653,6 +2751,13 @@ function run() {
     assert.strictEqual(result.releaseId, 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
     const mutating = editCalls.filter((row) => row.method && row.method !== 'GET');
     assert.ok(mutating.some((row) => row.method === 'PUT' && /\/api\/tonegrid\/releases\//.test(row.url)), 'pending edit hops record label');
+    const pendingTrackPut = mutating.find((row) => row.method === 'PUT' && /\/api\/tonegrid\/tracks\/cccccccc-cccc-4ccc-8ccc-cccccccccccc$/.test(String(row.url).split('?')[0]));
+    assert.ok(pendingTrackPut, 'pending single-track edit PUTs the existing track');
+    let pendingTrackBody = {};
+    try { pendingTrackBody = JSON.parse(pendingTrackPut.body); } catch (err) { pendingTrackBody = {}; }
+    assert.strictEqual(pendingTrackBody.title, 'Fuvtu Edit', 'pending track PUT must include the edited title');
+    assert.strictEqual(pendingTrackBody.language, 'es', 'pending track PUT must include the edited language');
+    assert.strictEqual(pendingTrackBody.explicit, false, 'pending track PUT must include explicit');
     assert.ok(!mutating.some((row) => row.method === 'POST' && /\/api\/tonegrid\/(releases|artists|tracks)$/.test(row.url)), 'pending edit must not mint a new store release');
     assert.ok(mutating.some((row) => row.method === 'POST' && /\/api\/me\/artists$/.test(row.url)), 'pending edit records the Plaiground release');
     assert.ok(!mutating.some((row) => row.method === 'POST' && /\/submit$/.test(row.url)), 'pending edit must not wait on a second store submit');
@@ -3217,7 +3322,7 @@ function run() {
                 assert.strictEqual(pendingGone.context.location.href, 'releases.html');
                 assert.ok(!goneCalls.some((row) => /ToneGrid|DistroKid/i.test(String(row.confirm || ''))));
                 assert.ok(!/ToneGrid|DistroKid/i.test(pendingGone.nodes['[data-song-status]'].textContent));
-                return testEditSubmitLeftovers().then(testSongLoadHangRetry).then(testEditLiveStoreCount).then(testDraftArtworkNeverBlob).then(testDraftAudioReplace).then(testPendingAudioReplace).then(testPendingMissingAudioBlocksSave).then(testPendingStoreTracksAudioAllowsSaveWithoutFile).then(testPendingAudioResolvesHiddenTrack).then(testPendingCoverAttach).then(testPendingCoverFailLoudly).then(testPendingIgnoresLeftoverTrackId).then(testPendingPickedCoverStillPosts).then(testRemovedCatalogUntouched).then(function () {
+                return testEditSubmitLeftovers().then(testSongLoadHangRetry).then(testEditLiveStoreCount).then(testDraftArtworkNeverBlob).then(testDraftAudioReplace).then(testPendingAudioReplace).then(testPendingMissingAudioBlocksSave).then(testPendingStoreTracksAudioAllowsSaveWithoutFile).then(testPendingAudioResolvesHiddenTrack).then(testPendingCoverAttach).then(testPendingCoverFailLoudly).then(testPendingIgnoresLeftoverTrackId).then(testPendingPickedCoverStillPosts).then(testPendingTrackTitlePut).then(testRemovedCatalogUntouched).then(function () {
                   console.log('song.page.test.js ok');
                 });
               });
@@ -3250,6 +3355,7 @@ if (require.main === module) {
     testPendingCoverFailLoudly: testPendingCoverFailLoudly,
     testPendingIgnoresLeftoverTrackId: testPendingIgnoresLeftoverTrackId,
     testPendingPickedCoverStillPosts: testPendingPickedCoverStillPosts,
+    testPendingTrackTitlePut: testPendingTrackTitlePut,
     testRemovedCatalogUntouched: testRemovedCatalogUntouched,
   };
 }

@@ -34,6 +34,10 @@ function run() {
     assert.ok(!BANNED.test(html), file + ' does not name a banned partner');
     assert.ok(!BAD_COLOR.test(html), file + ' stays on brand-board colors');
     assert.ok(!/href="\/blog"/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' keeps Blog out of the top nav');
+    assert.ok(/href="\/featured"/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' keeps Listen in the top nav');
+    assert.ok(/href="\/plai\.html"/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' keeps Talk to Plai in the top nav');
+    assert.ok(html.includes('data-home-featured'), file + ' wires the featured songs row');
+    assert.ok(html.includes('home-featured.js'), file + ' loads the featured songs row');
     assert.ok(html.includes('id="released-playlist"'), file + ' wires the released playlist section');
     assert.ok(/id="released-playlist"[^>]*hidden/.test(html), file + ' playlist stays hidden until real tracks exist');
   });

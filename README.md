@@ -204,3 +204,7 @@ Signup confirmation mail (same `api/auth.js` function; no `api/signup-confirm.js
 - Missing `RESEND_API_KEY` or a Resend failure keeps the row pending and returns `mail_sent: false`. Signup does not 500 and does not claim the email was sent.
 - From address is `CONFIRM_FROM` (docs default `PLAIGROUND <confirm@wannaplai.com>`). Resend rejects Gmail from-addresses.
 - HMAC uses `CONFIRM_SECRET` or `SIGNUP_CONFIRM_SECRET` (about 24 hours)
+
+## Featured player
+
+The public mini player and `/featured` read `data/featured-player.json`. An empty array keeps the player hidden. `label_class` may be null, and the chip stays hidden for that track. See `data/featured-player.md`. Test songs live only in `lib/fixtures/featured-player.json`.

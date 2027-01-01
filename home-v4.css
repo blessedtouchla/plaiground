@@ -301,7 +301,8 @@ body.home-v4 .hero-scroll {
 
 body.home-v4 .how,
 body.home-v4 .playlist,
-body.home-v4 .close-band {
+body.home-v4 .close-band,
+body.home-v4 .home-featured {
   padding: 72px 20px;
   max-width: 1120px;
   margin: 0 auto;
@@ -309,7 +310,8 @@ body.home-v4 .close-band {
 
 body.home-v4 .how h2,
 body.home-v4 .playlist h2,
-body.home-v4 .close-band h2 {
+body.home-v4 .close-band h2,
+body.home-v4 .home-featured h2 {
   margin: 0 0 28px;
   text-align: center;
   font-family: "Space Grotesk", Inter, sans-serif;
@@ -350,6 +352,47 @@ body.home-v4 .how-card.is-magenta b { color: var(--v4-magenta); }
 body.home-v4 .how-card.is-purple b { color: #782FB1; }
 
 body.home-v4 .playlist[hidden] { display: none !important; }
+
+body.home-v4 .home-featured {
+  width: auto;
+  background: #050505;
+  border: 1px solid rgba(120, 47, 177, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 0 24px rgba(120, 47, 177, 0.28);
+  text-align: left;
+}
+
+body.home-v4 .home-featured[hidden] { display: none !important; }
+
+body.home-v4 .home-featured-kicker {
+  color: #F3CB47 !important;
+}
+
+body.home-v4 .home-featured h2 {
+  color: #ffffff !important;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+body.home-v4 .home-featured-lead,
+body.home-v4 .home-featured-artist {
+  color: rgba(247, 247, 247, 0.72) !important;
+}
+
+body.home-v4 .home-featured-all {
+  background: #782FB1;
+  border-color: #D03083;
+  color: #fff !important;
+}
+
+body.home-v4 .home-featured-card {
+  background: #12081c;
+  border-color: rgba(208, 48, 131, 0.45);
+}
+
+body.home-v4 .home-featured-card h3 {
+  color: #ffffff !important;
+}
 
 body.home-v4 .playlist-list {
   display: grid;
@@ -595,7 +638,8 @@ body.home-v4 main,
 body.home-v4 .hero,
 body.home-v4 .how,
 body.home-v4 .playlist,
-body.home-v4 .close-band {
+body.home-v4 .close-band,
+body.home-v4 .home-featured {
   background: #050505 !important;
   background-color: #050505 !important;
   background-image: none !important;
@@ -691,6 +735,8 @@ body.home-v4 .how-card.is-purple b { color: #782FB1 !important; }
     width: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+    flex-wrap: wrap;
+    gap: 8px 14px;
   }
   body.home-v4 .nav-inner > .lang-switch {
     grid-area: lang;

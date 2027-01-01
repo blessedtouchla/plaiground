@@ -29,7 +29,8 @@
   <link rel="stylesheet" href="site.css?v=20261023menu2" />
   <link rel="stylesheet" href="plai-bubble.css" />
   <link rel="stylesheet" href="apply.css" />
-  <link rel="stylesheet" href="home-v4.css?v=20261229logo" />
+  <link rel="stylesheet" href="home-featured.css?v=20270101listen" />
+  <link rel="stylesheet" href="home-v4.css?v=20270101v4listen" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PLAIGROUND","url":"https://www.wannaplai.com/","logo":"https://www.wannaplai.com/assets/plaiground-logo.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PLAIGROUND","url":"https://www.wannaplai.com/"}</script>
 </head>
@@ -41,6 +42,8 @@
       </a>
       <nav class="nav-links" aria-label="Primary" data-nav-sections="1" data-home-groups="1" data-clean-nav="1" data-home-v4="1">
         <a href="/how-it-works" data-i18n="home.v4.how">How It Works</a>
+        <a href="/featured">Listen</a>
+        <a href="/plai.html">Talk to Plai</a>
       </nav>
       <div class="public-header-tools">
         <a class="login public-header-login" href="login.html" data-i18n="nav.login">Log in</a>
@@ -94,6 +97,14 @@
       </div>
     </section>
 
+    <section class="home-featured" data-home-featured hidden>
+      <p class="home-featured-kicker" data-i18n="nav.listen">Listen</p>
+      <h2 data-i18n="home.v4.listenTitle">Featured songs</h2>
+      <p class="home-featured-lead" data-i18n="home.v4.listenLead">Play a few songs that are already out.</p>
+      <a class="home-featured-all" href="/featured" data-i18n="home.v4.listenAll">See all featured songs</a>
+      <div class="home-featured-row" data-home-featured-row></div>
+    </section>
+
     <section class="playlist" id="released-playlist" hidden>
       <h2 data-i18n="home.v4.playlist">Released on PLAIGROUND</h2>
       <div class="playlist-list" id="released-playlist-list"></div>
@@ -113,8 +124,10 @@
       <a href="/song-lab" data-i18n="nav.songLab">Song Lab</a>
       <a href="/cover-art" data-i18n="nav.coverArt">Cover Art</a>
       <a href="/epk-maker" data-i18n="footer.epk">EPK</a>
+      <a href="/featured">Listen</a>
       <a href="/charts" data-i18n="home.v4.charts">Charts</a>
       <a href="/blog" data-i18n="nav.blog">Blog</a>
+      <a href="/plai.html">Talk to Plai</a>
       <a href="/terms" data-i18n="home.v4.terms">Terms</a>
       <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
     </div>
@@ -137,6 +150,8 @@
   <script src="membership.js?v=20261017free"></script>
   <script src="/meta-pixel.js?v=20261222ads"></script>
   <script src="site.js?v=20261024acc1"></script>
+  <script src="/lib/featured-player.js"></script>
+  <script src="/home-featured.js"></script>
   <script src="plai-bubble.js" defer></script>
   <script src="apply.js" defer></script>
   <script src="home-v4.js?v=20261228v4c" defer></script>

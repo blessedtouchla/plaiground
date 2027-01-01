@@ -246,7 +246,7 @@ function run() {
   assert.ok(siqa && /SIQA Charts/.test(siqa[0]), 'Listen section keeps SIQA Charts');
   assert.ok(siqa && /href="\/charts"/.test(siqa[0]), 'SIQA Charts goes to /charts');
   assert.ok(siqa && /#F3CB47/.test(siqa[0]), 'SIQA Charts is gold');
-  assert.ok(/data-nav-group="listen"[\s\S]*SIQA Charts[\s\S]*data-nav-group="stories"/.test(nav[0]), 'SIQA Charts stays in Listen, before Stories');
+  assert.ok(/data-nav-group="listen"[\s\S]*href="\/featured">Listen<\/a>[\s\S]*SIQA Charts[\s\S]*data-nav-group="stories"/.test(nav[0]), 'Listen goes to /featured, then SIQA Charts, before Stories');
 
   const chartPages = [
     ['charts.html', html],

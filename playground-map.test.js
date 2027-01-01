@@ -72,6 +72,8 @@ function resolve(start) {
     const rel = current.replace(/^\//, '');
     const abs = path.join(root, rel);
     if (fs.existsSync(abs) && fs.statSync(abs).isFile()) return { ok: true, file: rel };
+    const indexFile = path.join(root, rel, 'index.html');
+    if (rel && fs.existsSync(indexFile) && fs.statSync(indexFile).isFile()) return { ok: true, file: rel + '/index.html' };
     return { ok: false, reason: 'missing', path: current };
   }
   return { ok: false, reason: 'hops', path: current };

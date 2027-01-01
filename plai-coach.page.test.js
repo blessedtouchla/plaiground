@@ -84,19 +84,16 @@ function runStatic() {
   const bubbleJs = read('plai-bubble.js');
   const bubbleCss = read('plai-bubble.css');
 
-  assert.ok(page.includes('class="plai-coach-identity"'), 'coach page has the Plai identity');
+  assert.ok(page.includes('class="talk-stage"'), 'Talk to Plai page has the chat stage');
   assert.ok(/<h1>\s*Plai\s*<\/h1>/.test(page), 'written name is Plai');
   assert.ok(!/<h1>\s*PLAY\s*<\/h1>/.test(page), 'do not rename her PLAY on the page');
-  assert.ok(page.includes('Your Release Coach'), 'subtitle is Your Release Coach');
-  assert.ok(page.includes('class="card plai-coach-chat"'), 'chat shell reuses the site card');
-  assert.ok(page.includes('data-plai-coach-talk'), 'coach page has a Talk control');
-  assert.ok(page.includes('data-plai-coach-form'), 'coach page has the text form');
-  assert.ok(/src="plai-coach\.js(?:\?[^"]*)?"/.test(page), 'coach page loads the coach session client');
-  assert.ok(page.includes('plai-bubble.js'), 'Talk/Text Plai still load on the coach page');
-  assert.ok(page.includes('class="card plai-coach-plan"'), 'Action Plan reuses the site card');
-  assert.ok(page.includes('id="plai-action-plan-title">Action Plan</h2>'), 'Action Plan is labeled');
-  const plan = page.match(/class="card plai-coach-plan"[\s\S]*?<\/section>/)[0];
-  assert.ok(!/<li\b/.test(plan) && !/Once we talk/i.test(plan), 'Action Plan stays empty for later');
+  assert.ok(page.includes('Pronounced PLAY'), 'page says the name sounds like PLAY');
+  assert.ok(page.includes('data-talk-form'), 'Talk to Plai page has the text form');
+  assert.ok(page.includes('data-talk-mic'), 'Talk to Plai page has a mic control');
+  assert.ok(/src="talk-to-plai\.js(?:\?[^"]*)?"/.test(page), 'Talk to Plai page loads the chat client');
+  assert.ok(!page.includes('plai-bubble.js'), 'dedicated chat page does not also mount the floating bubble');
+  assert.ok(page.includes('/assets/plai/plai-girl-loop.mp4'), 'living face slot points at the loop clip');
+  assert.ok(page.includes('plai-girl.jpg'), 'still face uses plai-girl.jpg');
 
   assert.ok(page.includes('header class="nav"'), 'logged-out chrome uses the public header');
   assert.ok(page.includes('class="side"'), 'signed-in chrome-swap keeps the app sidebar');
@@ -114,9 +111,8 @@ function runStatic() {
   assert.ok(coachJs.includes("topic === 'release-week'") && coachJs.includes('Help me plan posts for release week.'), 'release week opens with a local Plai context');
   assert.ok(coachJs.includes('What day does the song come out?'), 'release week asks for the date without calling the voice session');
   assert.ok(page.includes('href="/release-week">Plan the posts for release week</a>'), 'Plai page links the release week ideas');
-  const planEnd = page.indexOf('id="plai-action-plan-title">Action Plan</h2>');
   const weekLink = page.indexOf('href="/release-week">Plan the posts for release week</a>');
-  assert.ok(planEnd !== -1 && weekLink > planEnd, 'release week link sits after the empty Action Plan');
+  assert.ok(weekLink !== -1, 'release week link stays on the Talk to Plai page');
   assert.ok(!/I help people release the music they made with AI tools/.test(read('plai-coach.js')), 'coach chat does not ship the old AI-tools greeting');
   assert.ok(coachJs.includes('OLD_COACH_GREETING'), 'coach chat rewrites the old voice-agent hello');
   assert.ok(coachJs.includes('isOldHelloStream'), 'coach chat hides the old hello while it streams');
@@ -161,7 +157,7 @@ function runStatic() {
   assert.ok(/Plai:\s*'PLAY'/.test(coachJs), 'spoken Plai is PLAY');
   assert.ok(bubbleCss.includes('.plai-bubble-pill.is-text'), 'Talk/Text chrome file was not replaced');
 
-  assert.ok(page.includes('assets/plai-avatar.png') && index.includes('assets/plai-avatar.png'), 'avatar slot points at plai-avatar.png');
+  assert.ok(page.includes('plai-girl.jpg') && index.includes('assets/plai-avatar.png'), 'Talk to Plai uses the Plai Girl still');
   assert.ok(!/linear-gradient/.test(coach), 'do not add a second gradient system for Plai');
   assert.ok(!/#d03083|#782fb1|#f3cb47|#0a0a0f|#12121a|#1e1e2e/.test(coach), 'do not paste her standalone palette');
 

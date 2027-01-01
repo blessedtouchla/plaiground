@@ -2468,6 +2468,9 @@
             credits.featured = fields.featured;
             credits.featured_list = String(fields.featured).split(',').map(function (part) { return part.trim(); }).filter(Boolean);
           }
+          if (fields.title) credits.title = fields.title;
+          if (fields.language) credits.language = fields.language;
+          if (fields.explicit === true || fields.explicit === false) credits.explicit = fields.explicit;
           var trackId = String(fields.trackId || '').trim();
           var creditSend = trackId
             ? sendJson('/api/tonegrid/tracks/' + encodeURIComponent(trackId), 'PUT', credits)
@@ -2662,6 +2665,7 @@
           featured: featured,
           genre: genre,
           language: language,
+          explicit: selectedExplicit(),
           lyrics: lyrics,
           price: price,
           release_date: date,

@@ -244,6 +244,8 @@ function run() {
     assert.ok(nav, file + ' must keep the public nav');
     if (file === 'index.html') {
       assert.ok(nav[0].includes('How It Works'), 'homepage nav lists How It Works');
+      assert.ok(nav[0].includes('href="/featured">Listen</a>'), 'homepage nav lists Listen');
+      assert.ok(nav[0].includes('href="/plai.html">Talk to Plai</a>'), 'homepage nav lists Talk to Plai');
       assert.ok(!/href="\/blog"/.test(nav[0]), 'homepage top nav keeps Blog out');
       const headerV4 = html.match(/<header class="nav">[\s\S]*?<\/header>/);
       assert.ok(headerV4 && /Log in/.test(headerV4[0]), 'homepage Log in stays a top header link');
@@ -260,8 +262,9 @@ function run() {
     assert.ok(nav[0].includes('href="/artist-services.html">Artist services</a>'), file + ' Release menu lists Artist services');
     assert.ok(!/Prompt Generator|Style Generator|Make it human|What's hot|All free|Route map|Roadmap/.test(nav[0]), file + ' public menu drops the old bloat links');
     assert.ok(!/public-plans-submenu/.test(nav[0]), file + ' Pricing is not a Basic / Creator / Pro submenu');
-    assert.ok(/data-nav-group="song-lab"[\s\S]*data-nav-group="cover-art"[\s\S]*data-nav-group="battle-bot"[\s\S]*data-nav-group="contracts"[\s\S]*data-nav-group="release"[\s\S]*data-nav-group="listen"[\s\S]*data-nav-group="stories"/.test(nav[0]), file + ' public nav is Song Lab, Cover Art, Battle the Bot, Contracts, Release, Charts, Blog');
-    assert.ok(/data-nav-group="listen"[\s\S]*SIQA Charts/.test(nav[0]), file + ' Listen keeps SIQA Charts');
+    assert.ok(/data-nav-group="song-lab"[\s\S]*data-nav-group="cover-art"[\s\S]*data-nav-group="battle-bot"[\s\S]*data-nav-group="contracts"[\s\S]*data-nav-group="release"[\s\S]*data-nav-group="listen"[\s\S]*data-nav-group="stories"/.test(nav[0]), file + ' public nav is Song Lab, Cover Art, Battle the Bot, Contracts, Release, Listen, Blog');
+    assert.ok(/data-nav-group="listen"[\s\S]*href="\/featured">Listen<\/a>/.test(nav[0]), file + ' Listen goes to /featured');
+    assert.ok(/SIQA Charts/.test(nav[0]), file + ' public nav keeps SIQA Charts');
     assert.ok(/data-nav-group="stories"[\s\S]*href="\/blog"[^>]*>Blog<\/a>/.test(nav[0]), file + ' Stories is Blog');
     assert.ok(!/href="[^"]*video-collect\.html"/.test(nav[0]) && !/href="[^"]*sync\.html"/.test(nav[0]), file + ' public nav does not add Sync or Video Collect');
     assert.ok(!nav[0].includes('Learn more: Basic') && !nav[0].includes('Learn more: Creator') && !nav[0].includes('Learn more: Pro'), file + ' Product nav does not nest Basic / Creator / Pro as plan heroes');
@@ -271,7 +274,7 @@ function run() {
     assert.ok(!/href="boost.html">Marketing Boost<\/a>/.test(nav[0]), file + ' must not put Marketing Boost in the public header');
     const navLinks = nav[0].match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || [];
     const lastNav = navLinks[navLinks.length - 1] || '';
-    assert.ok(/Blog/.test(lastNav), file + ' last public nav item is Blog under Stories');
+    assert.ok(/Talk to Plai/.test(lastNav), file + ' last public nav item is Talk to Plai');
     const siqa = nav[0].match(/<a\b[^>]*class="[^"]*nav-siqa[^"]*"[^>]*>[\s\S]*?<\/a>/);
     assert.ok(siqa && /SIQA Charts/.test(siqa[0]), file + ' SIQA Charts stays in the public nav');
     assert.ok(siqa && /href="\/charts"/.test(siqa[0]), file + ' SIQA Charts goes to /charts');

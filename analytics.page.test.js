@@ -135,11 +135,38 @@ function run() {
   assert.ok(html.indexOf('analytics.js') !== -1);
   assert.ok(html.indexOf('plai-bubble.js') !== -1);
   assert.ok(html.indexOf(['t', 'g', 'k', '_'].join('')) === -1);
+  assert.ok(html.indexOf('<h1>My stats</h1>') !== -1);
+  assert.ok(html.indexOf('Updated nightly') !== -1);
+  assert.ok(html.indexOf('Your store dashboards') !== -1);
+  assert.ok(html.indexOf('Your songs') !== -1);
+  assert.ok(html.indexOf('All stores in one view (coming soon)') !== -1);
+  assert.ok(html.indexOf('data-stats-all-stores hidden') !== -1);
+  assert.ok(html.indexOf('Use exactly the same artist name on every store as on your release.') !== -1);
+  assert.ok(html.indexOf('https://artists.spotify.com') !== -1);
+  assert.ok(html.indexOf('https://artists.apple.com') !== -1);
+  assert.ok(html.indexOf('https://artists.amazonmusic.com') !== -1);
+  assert.ok(html.indexOf('https://studio.youtube.com') !== -1);
+  assert.ok(html.indexOf('https://artists.tiktok.com') !== -1);
+  assert.ok(html.indexOf('Sign in with your Spotify account, search for your artist name and claim your profile. Then invite emailplaiground@gmail.com to your team so we can help you read your numbers.') !== -1);
+  assert.ok(html.indexOf('Sign in with your Apple ID, search for your artist name and request access.') !== -1);
+  assert.ok(html.indexOf('Sign in with your Amazon account or use the Amazon Music for Artists app, and claim your artist profile.') !== -1);
+  assert.ok(html.indexOf("Send us your YouTube channel link and we'll ask about upgrading it to an Official Artist Channel. That puts your music and videos in one place, with stats in YouTube Studio.") !== -1);
+  assert.ok(html.indexOf('Once your song is live on TikTok, get your TikTok account certified as an Artist Account, then sign in at artists.tiktok.com. It shows views on videos using your songs, how many posts use each track, and your follower activity. Only you can claim it, but you can add PLAIGROUND to your team so we can see it too.') !== -1);
+  assert.ok(html.indexOf('0 of 5 claimed') !== -1);
+  assert.ok(html.indexOf('\u2014') === -1, 'My stats copy must not use an em dash');
+  assert.ok(!/ToneGrid|TooLost|Suno|DistroKid|Flossy/i.test(html), 'My stats must not name store partners');
+  assert.ok(html.indexOf('stats-hub.css') !== -1);
+  assert.ok(read('stats-hub.css').indexOf('#F3CB47') !== -1);
+  assert.ok(read('stats-hub.css').indexOf('#D03083') !== -1);
+  assert.ok(read('stats-hub.css').indexOf('#782FB1') !== -1);
 
   const js = read('analytics.js');
   assert.ok(js.indexOf('/api/tonegrid/analytics') !== -1);
   assert.ok(js.indexOf('No plays yet') !== -1);
   assert.ok(js.indexOf(['t', 'g', 'k', '_'].join('')) === -1);
+  assert.ok(js.indexOf('SHOW_ALL_STORES_IN_ONE_VIEW = false') !== -1);
+  assert.ok(js.indexOf('plaiground.stats.claimed') !== -1);
+  assert.ok(js.indexOf('open.spotify.com/embed/track/') !== -1);
 
   const loaded = loadClient({ plan: 'creator' });
   loaded.api.render({
@@ -204,6 +231,41 @@ function run() {
   const dspRows = basic.nodes['[data-analytics-dsps]'].children;
   assert.strictEqual(dspRows[dspRows.length - 1].children[2].textContent, '4');
   assert.strictEqual(basic.nodes['[data-metric-top-dsp]'].hidden, true);
+
+  const scoped = loadClient({ plan: 'creator' });
+  const scope = scoped.api.artistScope(
+    { artist: 'Night Artist' },
+    { releases: [{ uuid: 'rel-1', title: 'Night Drive', artist: 'Night Artist', isrc: 'USAAA2600001', tracks: [{ title: 'Night Drive', isrc: 'USAAA2600001' }] }] }
+  );
+  assert.strictEqual(scoped.api.rowBelongs({ isrc: 'USAAA2600001', artist: 'Someone Else', streams: 4 }, scope), true);
+  assert.strictEqual(scoped.api.rowBelongs({ artist: 'Night Artist', streams: 4 }, scope), true);
+  assert.strictEqual(scoped.api.rowBelongs({ isrc: 'USZZZ2600099', artist: 'Other Act', streams: 90 }, scope), false);
+  const kept = scoped.api.recordingRows({
+    tracks: [
+      { title: 'Night Drive', artist: 'Night Artist', isrc: 'USAAA2600001', streams: 4 },
+      { title: 'Other Song', artist: 'Other Act', isrc: 'USZZZ2600099', streams: 90 },
+    ],
+  }, scope, { releases: [] });
+  assert.strictEqual(kept.length, 1);
+  assert.strictEqual(kept[0][0], 'Night Drive');
+  assert.strictEqual(kept[0][3], '4');
+  const missing = scoped.api.recordingRows({ releases: [{ release_uuid: 'rel-1', title: 'Night Drive' }] }, scope, {
+    releases: [{ uuid: 'rel-1', title: 'Night Drive', artist: 'Night Artist', tracks: [{ title: 'Night Drive', isrc: 'USAAA2600001' }] }],
+  });
+  assert.strictEqual(missing[0][2], 'USAAA2600001');
+  assert.strictEqual(missing[0][3], 'Not reported yet');
+
+  const tracks = scoped.api.collectSpotifyTracks({
+    releases: [{ title: 'Night Drive', spotify_url: 'https://open.spotify.com/track/3nQ9pJoja9LQ2AKpg20hx1' }],
+  });
+  assert.strictEqual(tracks.length, 1);
+  assert.strictEqual(tracks[0].embed, 'https://open.spotify.com/embed/track/3nQ9pJoja9LQ2AKpg20hx1');
+  assert.strictEqual(scoped.api.collectSpotifyTracks({
+    releases: [{ title: 'Album only', spotify_url: 'https://open.spotify.com/album/7v0Ytestalbumid00001' }],
+  }).length, 0);
+
+  assert.strictEqual(scoped.api.claimProgressText({ spotify: true, apple: true }), '2 of 5 claimed');
+  assert.strictEqual(scoped.api.SHOW_ALL_STORES_IN_ONE_VIEW, false);
 
   console.log('analytics.page.test.js ok');
 }
