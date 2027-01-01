@@ -357,6 +357,17 @@ body.charts-page {
     #1a1622;
 }
 
+.charts-static-source,
+.charts-missing {
+  color: rgba(247, 247, 247, 0.72);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.charts-static-source {
+  margin: 0 0 12px;
+}
+
 .charts-meta {
   display: flex;
   flex-direction: column;

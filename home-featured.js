@@ -8,16 +8,31 @@
 
   var HOME_COUNT = 3;
 
+  function slug(value) {
+    return String(value || '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'untitled';
+  }
+
   function card(track) {
     var article = document.createElement('article');
     article.className = 'home-featured-card';
 
     var title = document.createElement('h3');
-    title.textContent = track.title;
+    var titleLink = document.createElement('a');
+    titleLink.href = '/release/' + slug(track.artist) + '-' + slug(track.title);
+    titleLink.textContent = track.title;
+    title.appendChild(titleLink);
 
     var artist = document.createElement('p');
     artist.className = 'home-featured-artist';
-    artist.textContent = track.artist;
+    var artistLink = document.createElement('a');
+    artistLink.href = '/artist/' + slug(track.artist);
+    artistLink.textContent = track.artist;
+    artist.appendChild(artistLink);
 
     var frame = document.createElement('iframe');
     frame.setAttribute('title', 'Spotify player for ' + track.title);
