@@ -100,5 +100,14 @@ body.stats-hub .bar-row { grid-template-columns: minmax(72px, 110px) 1fr auto au
     grid-template-columns: 1fr;
   }
   body.stats-hub .page { padding-left: 16px; padding-right: 16px; }
-  body.stats-hub .stats-table { font-size: 13px; }
+  body.stats-hub .stats-table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+  body.stats-hub .stats-table th,
+  body.stats-hub .stats-table td {
+    padding: 6px 4px;
+    overflow-wrap: anywhere;
+  }
 }
