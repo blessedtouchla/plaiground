@@ -954,6 +954,136 @@
     reader.readAsDataURL(file);
   }
 
+  function readHookText() {
+    var found = '';
+    function take(value) {
+      if (found) return;
+      var text = String(value || '').replace(/\s+/g, ' ').trim();
+      if (text) found = text;
+    }
+    pageSections.forEach(function (row) {
+      var label = String(row.label || '').toLowerCase();
+      if (row.kind === 'hook' || label === 'hook' || label === 'chorus' || /hook|chorus/.test(label)) take(row.text);
+    });
+    var hookLine = $('sh-hook-line');
+    if (hookLine) take(hookLine.value);
+    var pin = $('sh-hook-pin-text');
+    if (pin) take(pin.textContent);
+    document.querySelectorAll('#sh-v2-fields [data-field="line"]').forEach(function (el) { take(el.value); });
+    if (lastDraft && lastDraft.sections) {
+      lastDraft.sections.forEach(function (part) {
+        var label = String(part.label || '').toLowerCase();
+        if (/hook|chorus/.test(label)) {
+          take((part.lines || []).map(function (row) { return row && row.text; }).join(' '));
+        }
+      });
+    }
+    return found;
+  }
+
+  function copyVersionText(text, button) {
+    function mark() {
+      button.textContent = 'Copied';
+      window.setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(mark).catch(function () {
+        var area = button.parentNode && button.parentNode.querySelector('textarea');
+        if (area) {
+          area.focus();
+          area.select();
+        }
+      });
+      return;
+    }
+    var area = button.parentNode && button.parentNode.querySelector('textarea');
+    if (area) {
+      area.focus();
+      area.select();
+    }
+  }
+
+  function mountVersionCard(parent, readHook) {
+    if (!parent || !window.VersionMaker) return null;
+    var card = document.createElement('section');
+    card.className = 'sh-version';
+    card.setAttribute('aria-label', 'Second version');
+    var make = document.createElement('button');
+    make.type = 'button';
+    make.className = 'sh-version-make';
+    make.textContent = 'Make the version';
+    var out = document.createElement('div');
+    out.className = 'sh-version-out';
+    out.hidden = true;
+    make.addEventListener('click', function () {
+      var made = window.VersionMaker.make(readHook());
+      out.hidden = false;
+      out.textContent = '';
+      if (!made.ok) {
+        var miss = document.createElement('p');
+        miss.className = 'sh-version-note';
+        miss.textContent = made.message;
+        out.appendChild(miss);
+        return;
+      }
+      var title = document.createElement('h3');
+      title.textContent = 'Second version';
+      var echoLabel = document.createElement('p');
+      echoLabel.className = 'sh-version-label';
+      echoLabel.textContent = 'Echo lines';
+      var echo = document.createElement('p');
+      echo.className = 'sh-version-echo';
+      echo.textContent = made.echo;
+      var promptLabel = document.createElement('p');
+      promptLabel.className = 'sh-version-label';
+      promptLabel.textContent = 'Words for the second track';
+      var box = document.createElement('textarea');
+      box.className = 'sh-version-box';
+      box.readOnly = true;
+      box.rows = Math.max(8, made.prompt.split('\n').length + 2);
+      box.value = made.prompt;
+      box.setAttribute('aria-label', 'Words for the second track');
+      var copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'sh-version-copy';
+      copy.textContent = 'Copy';
+      copy.addEventListener('click', function () { copyVersionText(box.value, copy); });
+      box.style.height = 'auto';
+      out.appendChild(title);
+      out.appendChild(echoLabel);
+      out.appendChild(echo);
+      out.appendChild(promptLabel);
+      out.appendChild(box);
+      box.style.height = (box.scrollHeight + 8) + 'px';
+      out.appendChild(copy);
+    });
+    card.appendChild(make);
+    card.appendChild(out);
+    parent.appendChild(card);
+    return card;
+  }
+
+  function paintVersionSlot() {
+    var page = $('sh-page');
+    if (!page) return;
+    var show = partStop === 'done';
+    if (!show && basedGuideOn && window.SongFlow && window.SongFlow.basedGuide) {
+      var guide = window.SongFlow.basedGuide(pageSections);
+      show = !!(guide && guide.section === 'Done');
+    }
+    var old = page.querySelector('.sh-version');
+    if (!show || page.hidden) {
+      if (old) old.remove();
+      return;
+    }
+    if (old) return;
+    var card = mountVersionCard(page, readHookText);
+    var meter = $('sh-meter');
+    if (card && meter && meter.parentNode === page && meter.nextSibling !== card) {
+      page.insertBefore(card, meter.nextSibling);
+    }
+  }
+
   function paintRiddimRoad(host) {
     var boxHost = host || document.getElementById('sh-v2-fields');
     if (!boxHost || !modes || !modes.RIDDIM_STOPS) return;
@@ -1134,6 +1264,9 @@
         block.appendChild(strong);
         block.appendChild(document.createTextNode(String(riddimState.parts[id] || '').trim() || 'This part is still open.'));
         box.appendChild(block);
+      });
+      mountVersionCard(box, function () {
+        return String(riddimState.parts.hook || '').trim() || readHookText();
       });
     }
     var index = riddimIndex(stop.id);
@@ -1514,6 +1647,9 @@
         var open = id === 'bridge' ? 'Optional. You can leave this open.' : 'This part is still open.';
         block.appendChild(document.createTextNode(written || open));
         box.appendChild(block);
+      });
+      mountVersionCard(box, function () {
+        return String(cumbiaState.parts.hook || '').trim() || readHookText();
       });
     }
     var index = cumbiaIndex(stop.id);
@@ -4739,6 +4875,7 @@
     var fill = $('sh-meter-fill');
     if (fill) fill.style.width = Math.min(100, Math.round((Math.min(meter.count, meter.max) / meter.max) * 100)) + '%';
     if (window.SongHelperPage && window.SongHelperPage.lyricsOpen && window.SongHelperPage.lyricsOpen()) paintCleanLyrics();
+    paintVersionSlot();
   }
 
   function paintCleanLyrics() {
@@ -6061,6 +6198,7 @@
       if (!following) {
         partStop = 'done';
         refreshRoad('done');
+        paintVersionSlot();
         var meter = $('sh-meter');
         if (meter && meter.scrollIntoView) {
           try { meter.scrollIntoView({ block: 'center', behavior: quietMotion() }); } catch (err) {}
@@ -6337,6 +6475,11 @@
     anchor.appendChild(tools);
     partStop = 'done';
     refreshRoad('done');
+    paintVersionSlot();
+    var pageCard = $('sh-page');
+    if (!(pageCard && !pageCard.hidden && pageCard.querySelector('.sh-version'))) {
+      mountVersionCard(tools, readHookText);
+    }
   }
 
   window.SongHelperExperience = {
