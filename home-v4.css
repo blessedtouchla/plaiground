@@ -561,7 +561,7 @@ body.home-v4 .plai-drawer-close {
 }
 
 @media (max-width: 720px) {
-  :root { --v4-nav-h: 108px; }
+  :root { --v4-nav-h: 156px; }
   body.home-v4 .nav-inner {
     flex-wrap: wrap;
     gap: 8px 10px;
@@ -719,7 +719,8 @@ body.home-v4 .how-card.is-purple b { color: #782FB1 !important; }
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas:
       "logo start start"
-      "how lang login";
+      "lang lang login"
+      "how how how";
     align-items: center;
     gap: 10px 12px;
     padding: 12px 14px 14px !important;
@@ -732,15 +733,16 @@ body.home-v4 .how-card.is-purple b { color: #782FB1 !important; }
   }
   body.home-v4 .nav-links {
     grid-area: how;
-    width: auto !important;
+    width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     flex-wrap: wrap;
-    gap: 8px 14px;
+    justify-content: flex-start;
+    gap: 4px 16px;
   }
   body.home-v4 .nav-inner > .lang-switch {
     grid-area: lang;
-    justify-self: end;
+    justify-self: start;
     margin: 0 !important;
   }
   body.home-v4 .public-header-tools {
