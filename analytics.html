@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Analytics on PLAIGROUND. Free to join. Artists keep 100% of their recording royalties. All free, all ways." />
-  <meta property="og:title" content="Analytics – PLAIGROUND" />
-  <meta property="og:description" content="Analytics on PLAIGROUND. Free to join. Artists keep 100% of their recording royalties. All free, all ways." />
+  <meta name="description" content="My stats on PLAIGROUND. Free to join. Artists keep 100% of their recording royalties. All free, all ways." />
+  <meta property="og:title" content="My stats – PLAIGROUND" />
+  <meta property="og:description" content="My stats on PLAIGROUND. Free to join. Artists keep 100% of their recording royalties. All free, all ways." />
   <meta property="og:image" content="https://www.wannaplai.com/assets/plaiground-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Analytics – PLAIGROUND" />
-  <meta name="twitter:description" content="Analytics on PLAIGROUND. Free to join. Artists keep 100% of their recording royalties. All free, all ways." />
+  <meta name="twitter:title" content="My stats – PLAIGROUND" />
+  <meta name="twitter:description" content="My stats on PLAIGROUND. Free to join. Artists keep 100% of their recording royalties. All free, all ways." />
   <meta name="twitter:image" content="https://www.wannaplai.com/assets/plaiground-logo.png" />
-  <title>Analytics – PLAIGROUND</title>
+  <title>My stats – PLAIGROUND</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=20261222stores" />
+  <link rel="stylesheet" href="stats-hub.css?v=20270101stats" />
   <link rel="stylesheet" href="plai-bubble.css" />
 </head>
-<body class="app">
+<body class="app stats-hub">
   <aside class="side">
     <a class="logo" href="dashboard.html"><img src="assets/plaiground-logo.png" alt="PLAIGROUND" /></a>
     <nav class="side-nav">
@@ -61,49 +62,162 @@
     <div class="page">
       <div class="page-head">
         <p class="kicker">Insights</p>
-        <h1>Analytics</h1>
+        <h1>My stats</h1>
+        <p class="hint">Your recordings, stores, and countries live here on plai, with the store dashboards you claim.</p>
+        <p class="hint" data-stats-freshness>Updated nightly</p>
         <p class="hint" data-analytics-status hidden></p>
         <p class="hint" data-analytics-empty hidden>No plays yet. New uploads will show here when the store has numbers.</p>
       </div>
-      <div class="metric-row" data-analytics-metrics>
-        <div class="metric"><strong data-metric="streams">Not reported yet</strong><span>Total streams</span></div>
-        <div class="metric"><strong class="stat-g" data-metric="revenue">Not reported yet</strong><span>Royalties paid</span></div>
-        <div class="metric" data-metric-top-release data-analytics-advanced hidden>
-          <strong data-metric="top-release">-</strong>
-          <span data-metric-top-release-note>Top release</span>
+
+      <section class="stats-block" data-stats-distributor aria-labelledby="stats-store-numbers">
+        <h2 id="stats-store-numbers">Your recordings</h2>
+        <div class="metric-row" data-analytics-metrics>
+          <div class="metric"><strong data-metric="streams">Not reported yet</strong><span>Total streams</span></div>
+          <div class="metric"><strong class="stat-g" data-metric="revenue">Not reported yet</strong><span>Royalties paid</span></div>
+          <div class="metric" data-metric-top-release data-analytics-advanced hidden>
+            <strong data-metric="top-release">-</strong>
+            <span data-metric-top-release-note>Top release</span>
+          </div>
+          <div class="metric" data-metric-top-dsp data-analytics-advanced hidden>
+            <strong class="stat-p" data-metric="top-dsp">-</strong>
+            <span>Top DSP</span>
+          </div>
         </div>
-        <div class="metric" data-metric-top-dsp data-analytics-advanced hidden>
-          <strong class="stat-p" data-metric="top-dsp">-</strong>
-          <span>Top DSP</span>
+        <div class="metric-row stats-engage-row">
+          <div class="metric"><strong data-metric="curated">Not reported yet</strong><span>Spotify curated playlists</span></div>
+          <div class="metric"><strong data-metric="mobile">Not reported yet</strong><span>Mobile plays</span></div>
+          <div class="metric"><strong data-metric="played-90">Not reported yet</strong><span>Played past 90 seconds</span></div>
+          <div class="metric"><strong data-metric="momentum">Not reported yet</strong><span>Roster momentum</span></div>
         </div>
-      </div>
-      <div class="two-col" data-analytics-advanced>
         <div class="panel">
+          <h3>Top recordings</h3>
+          <div class="stats-table-wrap" data-stats-recordings>
+            <p class="hint">Not reported yet</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>First 7 and first 28 days</h3>
+          <div class="stats-table-wrap" data-stats-windows>
+            <p class="hint">Not reported yet</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Weekly streams</h3>
+          <div data-stats-weekly>
+            <p class="hint">Not reported yet</p>
+          </div>
+        </div>
+        <div class="two-col" data-analytics-advanced>
+          <div class="panel">
+            <div class="lock-cover" data-analytics-lock hidden>
+              <h3 class="y">Waiting on stores</h3>
+              <p class="y">DSP breakdown shows when stores send it.</p>
+            </div>
+            <h3>Top stores</h3>
+            <div data-analytics-dsps></div>
+          </div>
+          <div class="panel">
+            <div class="lock-cover" data-analytics-lock hidden>
+              <h3 class="y">Waiting on stores</h3>
+              <p class="y">Location breakdown shows when stores send it.</p>
+            </div>
+            <h3>Top markets</h3>
+            <div data-analytics-territories></div>
+          </div>
+        </div>
+        <div class="panel" data-analytics-chart data-analytics-advanced hidden>
           <div class="lock-cover" data-analytics-lock hidden>
             <h3 class="y">Waiting on stores</h3>
-            <p class="y">DSP breakdown shows when stores send it.</p>
+            <p class="y">History shows when stores send it.</p>
           </div>
-          <h3>Revenue by DSP</h3>
-          <div data-analytics-dsps></div>
+          <h3>Monthly revenue history</h3>
+          <div class="chart" data-analytics-chart-bars aria-hidden="true"></div>
+          <div class="chart-labels" data-analytics-chart-labels></div>
         </div>
-        <div class="panel">
-          <div class="lock-cover" data-analytics-lock hidden>
-            <h3 class="y">Waiting on stores</h3>
-            <p class="y">Location breakdown shows when stores send it.</p>
-          </div>
-          <h3>Top streaming locations</h3>
-          <div data-analytics-territories></div>
+      </section>
+
+      <section class="stats-block" data-stats-stores aria-labelledby="stats-store-dashboards">
+        <h2 id="stats-store-dashboards">Your store dashboards</h2>
+        <p class="hint" data-stats-claim-progress>0 of 5 claimed</p>
+        <p class="stats-tip">Use exactly the same artist name on every store as on your release.</p>
+        <div class="stats-store-grid">
+          <article class="stats-store-card is-gold" data-stats-store="spotify">
+            <h3>Spotify for Artists</h3>
+            <p>Streams, listeners, and where people play your songs on Spotify.</p>
+            <a class="btn btn-gold btn-sm stats-open" href="https://artists.spotify.com" target="_blank" rel="noopener noreferrer">Open</a>
+            <details class="stats-claim-help">
+              <summary>How to claim</summary>
+              <p>Sign in with your Spotify account, search for your artist name and claim your profile. Then invite emailplaiground@gmail.com to your team so we can help you read your numbers.</p>
+            </details>
+            <label class="stats-claimed">
+              <input type="checkbox" data-stats-claimed="spotify" />
+              I've claimed it
+            </label>
+          </article>
+          <article class="stats-store-card is-purple" data-stats-store="apple">
+            <h3>Apple Music for Artists</h3>
+            <p>Plays, listeners, and Shazam counts for your music on Apple Music.</p>
+            <a class="btn btn-gold btn-sm stats-open" href="https://artists.apple.com" target="_blank" rel="noopener noreferrer">Open</a>
+            <details class="stats-claim-help">
+              <summary>How to claim</summary>
+              <p>Sign in with your Apple ID, search for your artist name and request access.</p>
+            </details>
+            <label class="stats-claimed">
+              <input type="checkbox" data-stats-claimed="apple" />
+              I've claimed it
+            </label>
+          </article>
+          <article class="stats-store-card is-magenta" data-stats-store="amazon">
+            <h3>Amazon Music for Artists</h3>
+            <p>Streams and listener activity for your music on Amazon Music.</p>
+            <a class="btn btn-gold btn-sm stats-open" href="https://artists.amazonmusic.com" target="_blank" rel="noopener noreferrer">Open</a>
+            <details class="stats-claim-help">
+              <summary>How to claim</summary>
+              <p>Sign in with your Amazon account or use the Amazon Music for Artists app, and claim your artist profile.</p>
+            </details>
+            <label class="stats-claimed">
+              <input type="checkbox" data-stats-claimed="amazon" />
+              I've claimed it
+            </label>
+          </article>
+          <article class="stats-store-card is-gold" data-stats-store="youtube">
+            <h3>YouTube Studio</h3>
+            <p>Views, watch time, and audience for your channel and music videos.</p>
+            <a class="btn btn-gold btn-sm stats-open" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">Open</a>
+            <details class="stats-claim-help">
+              <summary>How to claim</summary>
+              <p>Send us your YouTube channel link and we'll ask about upgrading it to an Official Artist Channel. That puts your music and videos in one place, with stats in YouTube Studio.</p>
+            </details>
+            <label class="stats-claimed">
+              <input type="checkbox" data-stats-claimed="youtube" />
+              I've claimed it
+            </label>
+          </article>
+          <article class="stats-store-card is-purple" data-stats-store="tiktok">
+            <h3>TikTok for Artists</h3>
+            <p>Views on videos that use your songs, and how those posts perform.</p>
+            <a class="btn btn-gold btn-sm stats-open" href="https://artists.tiktok.com" target="_blank" rel="noopener noreferrer">Open</a>
+            <details class="stats-claim-help">
+              <summary>How to claim</summary>
+              <p>Once your song is live on TikTok, get your TikTok account certified as an Artist Account, then sign in at artists.tiktok.com. It shows views on videos using your songs, how many posts use each track, and your follower activity. Only you can claim it, but you can add PLAIGROUND to your team so we can see it too.</p>
+            </details>
+            <label class="stats-claimed">
+              <input type="checkbox" data-stats-claimed="tiktok" />
+              I've claimed it
+            </label>
+          </article>
         </div>
-      </div>
-      <div class="panel" data-analytics-chart data-analytics-advanced hidden>
-        <div class="lock-cover" data-analytics-lock hidden>
-          <h3 class="y">Waiting on stores</h3>
-          <p class="y">History shows when stores send it.</p>
-        </div>
-        <h3>Monthly revenue history</h3>
-        <div class="chart" data-analytics-chart-bars aria-hidden="true"></div>
-        <div class="chart-labels" data-analytics-chart-labels></div>
-      </div>
+      </section>
+
+      <section class="stats-block" data-stats-songs hidden aria-labelledby="stats-your-songs">
+        <h2 id="stats-your-songs">Your songs</h2>
+        <div class="stats-song-list" data-stats-song-list></div>
+      </section>
+
+      <section class="stats-block stats-all-stores" data-stats-all-stores hidden aria-labelledby="stats-all-stores">
+        <h2 id="stats-all-stores">All stores in one view (coming soon)</h2>
+        <p class="hint">This view will gather your store dashboards in one place. It does not show numbers yet.</p>
+      </section>
     </div>
   </div>
   <script src="lib/release-status.js?v=20260910r3"></script>
