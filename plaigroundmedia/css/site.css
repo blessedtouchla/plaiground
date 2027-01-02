@@ -255,6 +255,12 @@ h3 {
   padding: 28px 0;
 }
 
+#events,
+#tools,
+#artists {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
 .section-label {
   margin: 0 0 16px;
   font-family: "Oswald", "Arial Narrow", sans-serif;
@@ -358,6 +364,12 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 
+.archive-item[hidden],
+.archive-list[hidden],
+.section-kicker[hidden] {
+  display: none;
+}
+
 .archive-item .story-media {
   max-width: 420px;
 }
@@ -369,6 +381,40 @@ h3 {
 
 .archive-item a:hover {
   color: var(--magenta);
+}
+
+.section-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 8px;
+}
+
+.section-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #555;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-jump a:hover {
+  border-color: var(--magenta);
+  color: var(--magenta);
+}
+
+.coming-soon {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.92rem;
 }
 
 .page-hero {
