@@ -244,8 +244,10 @@ function run() {
     assert.ok(nav, file + ' must keep the public nav');
     if (file === 'index.html') {
       assert.ok(nav[0].includes('How It Works'), 'homepage nav lists How It Works');
+      assert.ok(nav[0].includes('href="/free" data-i18n="home.v4.freeNav">How it\'s free</a>'), 'homepage nav lists How it\'s free');
       assert.ok(nav[0].includes('href="/featured">Listen</a>'), 'homepage nav lists Listen');
       assert.ok(nav[0].includes('href="/plai.html">Talk to Plai</a>'), 'homepage nav lists Talk to Plai');
+      assert.ok(!/#pricing/.test(nav[0]), 'homepage nav does not link the old pricing hash');
       assert.ok(!/href="\/blog"/.test(nav[0]), 'homepage top nav keeps Blog out');
       const headerV4 = html.match(/<header class="nav">[\s\S]*?<\/header>/);
       assert.ok(headerV4 && /Log in/.test(headerV4[0]), 'homepage Log in stays a top header link');

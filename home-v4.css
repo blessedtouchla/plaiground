@@ -56,6 +56,7 @@ body.home-v4 .nav-links {
   align-items: center;
   margin-left: auto !important;
   flex: 0 0 auto !important;
+  flex-wrap: wrap;
   gap: 18px;
 }
 

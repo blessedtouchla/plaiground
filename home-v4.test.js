@@ -36,6 +36,8 @@ function run() {
     assert.ok(!/href="\/blog"/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' keeps Blog out of the top nav');
     assert.ok(/href="\/featured"/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' keeps Listen in the top nav');
     assert.ok(/href="\/plai\.html"/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' keeps Talk to Plai in the top nav');
+    assert.ok(/href="\/free"/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' nav links How it\'s free to /free');
+    assert.ok(!/#pricing/.test(html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]), file + ' nav does not point at the old pricing hash');
     assert.ok(html.includes('data-home-featured'), file + ' wires the featured songs row');
     assert.ok(html.includes('home-featured.js'), file + ' loads the featured songs row');
     assert.ok(html.includes('id="released-playlist"'), file + ' wires the released playlist section');
@@ -43,6 +45,7 @@ function run() {
   });
 
   const index = read('index.html');
+  assert.ok(index.includes('href="/free" data-i18n="home.v4.freeNav">How it\'s free</a>'), 'English homepage nav says How it\'s free');
   assert.ok(index.includes('Release your music free.'), 'English hero headline is locked');
   assert.ok(index.includes('HUMAN · AI-ASSISTED · FULL AI'), 'English eyebrow is locked');
   assert.ok(index.includes('Keep 100% of your royalties · BMI-Approved Publisher · All free, all ways'), 'trust bar is locked');
