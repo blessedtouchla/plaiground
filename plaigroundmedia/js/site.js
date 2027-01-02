@@ -83,4 +83,71 @@
       window.print();
     });
   }
+
+  var demoVideos = document.querySelectorAll("video[data-demo]");
+  if (demoVideos.length) {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function silence(video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
+      video.setAttribute("muted", "");
+    }
+
+    function attachSource(video) {
+      if (video.getAttribute("src") || video.dataset.loaded === "true") return;
+      var src = video.getAttribute("data-src");
+      if (!src) return;
+      video.src = src;
+      video.dataset.loaded = "true";
+    }
+
+    demoVideos.forEach(function (video) {
+      silence(video);
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.loop = true;
+      if (reduceMotion) {
+        video.removeAttribute("autoplay");
+        video.pause();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var video = entry.target;
+            silence(video);
+            if (entry.isIntersecting) {
+              attachSource(video);
+              if (!reduceMotion) {
+                var playAttempt = video.play();
+                if (playAttempt && typeof playAttempt.catch === "function") {
+                  playAttempt.catch(function () {});
+                }
+              }
+            } else if (!video.paused) {
+              video.pause();
+            }
+          });
+        },
+        { rootMargin: "120px 0px", threshold: 0.2 }
+      );
+      demoVideos.forEach(function (video) {
+        observer.observe(video);
+      });
+    } else {
+      demoVideos.forEach(function (video) {
+        attachSource(video);
+        if (!reduceMotion) {
+          var playAttempt = video.play();
+          if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.catch(function () {});
+          }
+        }
+      });
+    }
+  }
 })();
