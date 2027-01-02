@@ -326,8 +326,8 @@ function run() {
   assert.ok(!/Don’t miss out on your publishing revenue/.test(index), 'homepage does not close on the publishing scare');
   assert.ok(!/The same product as Pro/i.test(index), 'Creator card must not say same as Pro');
   assert.ok(!/grow a release/i.test(index), 'do not sell Creator as a different product');
-  assert.ok(index.includes('id="how-it-works"'), 'logged-out landing shows the three-step strip');
-  assert.ok(index.includes('01 Plan and upload') && index.includes('02 Protect and publish') && index.includes('03 Distribute everywhere'), 'homepage keeps the three release steps');
+  assert.ok(index.includes('id="how-it-works"'), 'logged-out landing shows the how it works path');
+  assert.ok(index.includes('Release free') && index.includes('Publish and register') && index.includes('Get paid and track') && index.includes('>Grow<'), 'homepage keeps the four musician steps');
   assert.ok(read('qualify.html').includes('<title>Qualify my song - PLAIGROUND</title>'), 'Qualify page title stays');
   assert.ok(read('qualify.html').includes('A quick check on whether your song is ready for copyright, publishing, sync and a clean release.'), 'Qualify page leads with the plain explainer');
   assert.ok(read('login.html').includes('href="/qualify">Is my song ready?</a>'), 'What\'s new uses the qualify check label');

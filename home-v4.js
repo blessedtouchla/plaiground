@@ -189,9 +189,24 @@
     if (actions) inner.appendChild(actions);
   }
 
+  function wireHowStart() {
+    var button = document.querySelector('[data-how-start-free]');
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var detail = { place: 'how-it-works', href: button.getAttribute('href') || '/signup' };
+      try {
+        document.dispatchEvent(new CustomEvent('plaiground:how-start-free', { detail: detail }));
+      } catch (err) {}
+      if (window.PlaigroundEvents && typeof window.PlaigroundEvents.track === 'function') {
+        window.PlaigroundEvents.track('how_start_free', detail);
+      }
+    });
+  }
+
   function boot() {
     placeNav();
     wirePlai();
+    wireHowStart();
     loadPlaylist();
     placeNav();
     var tries = 0;
