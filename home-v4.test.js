@@ -42,10 +42,14 @@ function run() {
     assert.ok(html.includes('home-featured.js'), file + ' loads the featured songs row');
     assert.ok(html.includes('id="released-playlist"'), file + ' wires the released playlist section');
     assert.ok(/id="released-playlist"[^>]*hidden/.test(html), file + ' playlist stays hidden until real tracks exist');
+    assert.ok(html.includes('href="/distribution"') && html.includes('href="/publishing"') && html.includes('href="/royalties"') && html.includes('href="/charts"'), file + ' how steps link the real pages');
+    assert.ok(html.includes('data-how-start-free') && html.includes('href="/signup"'), file + ' how section Start free goes to signup');
+    assert.ok(html.includes('href="/artists"') && html.includes('href="/research"') && html.includes('href="/ar"') && html.includes('href="/epk-maker"'), file + ' more free tools link working pages');
   });
 
   const index = read('index.html');
   assert.ok(index.includes('href="/free" data-i18n="home.v4.freeNav">How it\'s free</a>'), 'English homepage nav says How it\'s free');
+  assert.ok(index.includes('Made with AI? You\'re welcome here.'), 'release step welcomes AI-made music');
   assert.ok(index.includes('Release your music free.'), 'English hero headline is locked');
   assert.ok(index.includes('HUMAN · AI-ASSISTED · FULL AI'), 'English eyebrow is locked');
   assert.ok(index.includes('Keep 100% of your royalties · BMI-Approved Publisher · All free, all ways'), 'trust bar is locked');

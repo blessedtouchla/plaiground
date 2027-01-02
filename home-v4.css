@@ -336,21 +336,42 @@ body.home-v4 .home-featured h2 {
 
 body.home-v4 .how-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
 body.home-v4 .how-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 168px;
   padding: 22px 20px;
   border: 1px solid var(--v4-line);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.02);
+  text-decoration: none;
+  color: inherit;
+}
+
+body.home-v4 .how-n {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+body.home-v4 .how-ico {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
 }
 
 body.home-v4 .how-card b {
   display: block;
   margin-bottom: 8px;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
@@ -361,9 +382,71 @@ body.home-v4 .how-card p {
   line-height: 1.45;
 }
 
+body.home-v4 .how-note {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--v4-gold);
+}
+
+body.home-v4 .how-card.is-gold,
+body.home-v4 .how-card.is-gold .how-n,
+body.home-v4 .how-card.is-gold .how-ico { color: var(--v4-gold); }
+body.home-v4 .how-card.is-magenta,
+body.home-v4 .how-card.is-magenta .how-n,
+body.home-v4 .how-card.is-magenta .how-ico { color: var(--v4-magenta); }
+body.home-v4 .how-card.is-purple,
+body.home-v4 .how-card.is-purple .how-n,
+body.home-v4 .how-card.is-purple .how-ico { color: #c9a0ff; }
+
 body.home-v4 .how-card.is-gold b { color: var(--v4-gold); }
 body.home-v4 .how-card.is-magenta b { color: var(--v4-magenta); }
-body.home-v4 .how-card.is-purple b { color: #782FB1; }
+body.home-v4 .how-card.is-purple b { color: #c9a0ff; }
+
+body.home-v4 .how-start {
+  margin: 28px 0 0;
+  text-align: center;
+}
+
+body.home-v4 .how-more {
+  margin-top: 36px;
+}
+
+body.home-v4 .how-more h3 {
+  margin: 0 0 14px;
+  text-align: center;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+body.home-v4 .how-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body.home-v4 .how-tools a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 88px;
+  padding: 12px 8px;
+  border: 1px solid var(--v4-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #f7f7f7;
+  text-decoration: none;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body.home-v4 .how-tools a svg { color: var(--v4-gold); }
 
 body.home-v4 .playlist[hidden] { display: none !important; }
 
@@ -570,6 +653,7 @@ body.home-v4 .plai-drawer-close {
 
 @media (max-width: 800px) {
   body.home-v4 .how-grid { grid-template-columns: 1fr; }
+  body.home-v4 .how-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.home-v4 .track { grid-template-columns: 56px 1fr; }
   body.home-v4 .track-actions { grid-column: 1 / -1; justify-content: flex-start; }
 }
@@ -687,6 +771,7 @@ body.home-v4 .hero-define,
 body.home-v4 .hero-sub,
 body.home-v4 .hero-trust,
 body.home-v4 .how-card p,
+body.home-v4 .how-tools a,
 body.home-v4 .plai-pill,
 body.home-v4 .plai-drawer-panel p,
 body.home-v4 .v4-copy,
@@ -721,12 +806,20 @@ body.home-v4 header.nav .public-header-tools { order: 4 !important; }
 body.home-v4 header.nav .nav-actions { order: 5 !important; }
 body.home-v4 header.nav .nav-links { margin-left: auto !important; flex: 0 0 auto !important; }
 
-body.home-v4 .how-card.is-gold b { color: #F3CB47 !important; }
-body.home-v4 .how-card.is-magenta b { color: #D03083 !important; }
+body.home-v4 .how-card.is-gold,
+body.home-v4 .how-card.is-gold b,
+body.home-v4 .how-card.is-gold .how-n { color: #F3CB47 !important; }
+body.home-v4 .how-card.is-magenta,
+body.home-v4 .how-card.is-magenta b,
+body.home-v4 .how-card.is-magenta .how-n { color: #D03083 !important; }
 body.home-v4 .how-card.is-purple {
   border-color: #782FB1 !important;
 }
-body.home-v4 .how-card.is-purple b { color: #782FB1 !important; }
+body.home-v4 .how-card.is-purple,
+body.home-v4 .how-card.is-purple b,
+body.home-v4 .how-card.is-purple .how-n { color: #c9a0ff !important; }
+body.home-v4 .how-note { color: #F3CB47 !important; }
+body.home-v4 .how-more h3 { color: #ffffff !important; }
 
 @media (max-width: 720px) {
   body.home-v4 .nav-inner {
