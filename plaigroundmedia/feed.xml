@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>PLAIGROUND Media</title>
+    <link>https://plaigroundmedia.com/</link>
+    <description>Independent reporting on AI music, AI film, and creator rights.</description>
+    <language>en-us</language>
+    <item>
+      <title>What to watch at CES 2027 for AI music</title>
+      <link>https://plaigroundmedia.com/articles/ces-2027-ai-music-preview</link>
+      <guid>https://plaigroundmedia.com/articles/ces-2027-ai-music-preview</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Confirmed CES 2027 music sessions and booths, from the official schedule.</description>
+    </item>
+    <item>
+      <title>Who Made This? Timothy McGregor on Building Screen Time With AI</title>
+      <link>https://plaigroundmedia.com/articles/who-made-this-tim-mcgregor</link>
+      <guid>https://plaigroundmedia.com/articles/who-made-this-tim-mcgregor</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Who Made This? interview with Timothy McGregor on Screen Time, recorded at AIFF Hollywood.</description>
+    </item>
+    <item>
+      <title>Who Made This? Megan Gámez on Cleanliness Is Next to Godliness</title>
+      <link>https://plaigroundmedia.com/articles/who-made-this-megan-gamez</link>
+      <guid>https://plaigroundmedia.com/articles/who-made-this-megan-gamez</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Who Made This? interview with Megan Gámez, recorded at AIFF Hollywood.</description>
+    </item>
+    <item>
+      <title>WAIFF Cannes 2027 Preview: Dates, Competitions, and How U.S. Filmmakers Enter</title>
+      <link>https://plaigroundmedia.com/articles/waiff-cannes-2027-preview</link>
+      <guid>https://plaigroundmedia.com/articles/waiff-cannes-2027-preview</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Dates, competitions, and the U.S. entry path for WAIFF Cannes 2027.</description>
+    </item>
+    <item>
+      <title>What AI Filmmakers Actually Said on the Red Carpet at the AI International Film Festival in Hollywood</title>
+      <link>https://plaigroundmedia.com/articles/aiff-hollywood-red-carpet</link>
+      <guid>https://plaigroundmedia.com/articles/aiff-hollywood-red-carpet</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Red carpet reporting from the AI International Film Festival in Hollywood on December 12, 2026.</description>
+    </item>
+  </channel>
+</rss>

@@ -77,6 +77,47 @@
     });
   }
 
+  var latestList = document.querySelector("[data-latest-list]");
+  var pieces = window.PM_PIECES || [];
+  if (latestList && pieces.length) {
+    latestList.innerHTML = "";
+    pieces.forEach(function (piece) {
+      var item = document.createElement("li");
+      item.className = "latest-item";
+      var link = document.createElement("a");
+      link.href = piece.href;
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = piece.dateLabel + " · " + piece.section;
+      var title = document.createElement("h2");
+      title.textContent = piece.title;
+      link.appendChild(meta);
+      link.appendChild(title);
+      item.appendChild(link);
+      latestList.appendChild(item);
+    });
+  }
+
+  var authorList = document.querySelector("[data-author-pieces]");
+  if (authorList && pieces.length) {
+    var authorKey = authorList.getAttribute("data-author-pieces");
+    var prefix = authorList.getAttribute("data-href-prefix") || "";
+    authorList.innerHTML = "";
+    pieces.forEach(function (piece) {
+      if (piece.author !== authorKey && piece.video !== authorKey) return;
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = prefix + piece.href;
+      link.textContent = piece.title;
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = piece.dateLabel + " · " + piece.section;
+      item.appendChild(meta);
+      item.appendChild(link);
+      authorList.appendChild(item);
+    });
+  }
+
   var printBtn = document.querySelector("[data-print-kit]");
   if (printBtn) {
     printBtn.addEventListener("click", function () {
