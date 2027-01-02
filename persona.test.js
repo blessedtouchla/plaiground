@@ -274,7 +274,7 @@ async function runHttp() {
     method: 'POST',
     url: '/api/auth/signup',
     headers: {},
-    body: { email: 'vicki@example.com', password: 'password1', artist: 'Vicki G', heard_about: 'google' },
+    body: { email: 'vicki@example.com', password: 'password1', artist: 'Vicki G' },
   }, signup);
   assert.strictEqual(signup.statusCode, 200, signup.body);
   await accounts.confirmEmail('vicki@example.com');

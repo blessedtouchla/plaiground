@@ -53,22 +53,6 @@ const marketing = require('../lib/marketing');
 const signupGuard = require('../lib/signup-guard');
 const { normalizeHeardAbout } = require('../lib/heard-about');
 
-function requestHost(req) {
-  const headers = (req && req.headers) || {};
-  return String(headers.origin || headers.referer || headers.host || '').toLowerCase();
-}
-
-/** Wannaplai signups must answer. plainow and plaipals may omit the field. */
-function requiresHeardAbout(req, body) {
-  const source = String((body && (body.signup_source || body.source)) || '').trim().toLowerCase();
-  if (source === 'plainow' || source === 'plaipals') return false;
-  const heard = String((body && body.heard_about) || '').trim().toLowerCase();
-  if (heard === 'plainow' || heard === 'plaipals') return false;
-  const host = requestHost(req);
-  if (host.indexOf('plainow') !== -1 || host.indexOf('plaipals') !== -1) return false;
-  return true;
-}
-
 const HELD_MAIL_COPY = 'We are double checking this signup. Tap Resend on the next page to get your confirmation email.';
 
 function authAction(req) {
@@ -196,10 +180,6 @@ async function signup(req, res) {
   try {
     let attribution = normalizeAttribution(body && body.attribution);
     const heard = normalizeHeardAbout(body && body.heard_about, body && body.heard_about_other);
-    if (!heard && requiresHeardAbout(req, body)) {
-      sendJson(res, 400, { error: 'Please tell us how you heard about us.', code: 'HEARD_ABOUT_REQUIRED' });
-      return;
-    }
     if (heard) attribution = Object.assign({}, attribution || {}, heard);
     const role = normalizeRole(body && (body.role || body.i_am));
     const base = signupGuard.plusBase(email);

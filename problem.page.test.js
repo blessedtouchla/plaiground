@@ -406,7 +406,7 @@ async function run() {
     await authApi(Object.assign({ url: '/api/auth/signup' }, {
       method: 'POST',
       headers: {},
-      body: { email: 'ada@example.com', password: 'password1', artist: 'Ada Night', plan: 'basic', heard_about: 'google' },
+      body: { email: 'ada@example.com', password: 'password1', artist: 'Ada Night', plan: 'basic' },
     }), created);
     assert.strictEqual(created.statusCode, 200);
     const confirmed = mockRes();
@@ -473,7 +473,7 @@ async function run() {
       await authApi(Object.assign({ url: '/api/auth/signup' }, {
         method: 'POST',
         headers: {},
-        body: { email: 'ada@example.com', password: 'password1', artist: 'Ada Night', plan: 'basic', heard_about: 'google' },
+        body: { email: 'ada@example.com', password: 'password1', artist: 'Ada Night', plan: 'basic' },
       }), created);
       await authApi(Object.assign({ url: '/api/auth/confirm' }, {
         method: 'POST',
