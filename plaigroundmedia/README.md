@@ -24,7 +24,7 @@ From this folder:
 python3 -m http.server 4173
 ```
 
-Then open `http://127.0.0.1:4173/`.
+Then open `http://127.0.0.1:4173/`. Local preview uses `.html` files. On Vercel, `cleanUrls` in `vercel.json` also serves `/ai-music`, `/ai-media`, `/coverage`, `/press`, `/about`, and `/interviews`.
 
 ## Press email
 
